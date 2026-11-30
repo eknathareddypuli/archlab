@@ -59,7 +59,7 @@ Describe an architecture (or pick a template) and get an editable, animated diag
 
 ## Watermarks
 
-Everything that leaves the app carries a visible "ArchLab · arch.eknathalabs.com" mark: SVG, PNG, PDF/print (tiled), design doc, DSL, project files and every IaC scaffold. A watermark is a deterrent and attribution, not protection — it cannot stop screenshots.
+Everything that leaves the app carries a visible "ArchLab · arch.eknathalabs.com" mark: SVG, PNG, animated SVG, GIF and WebM (every frame), PDF/print (tiled), design doc, DSL, project files, draw.io / Excalidraw files, every IaC scaffold and every report (load, availability, scorecard, failure scope, plan impact, story). A watermark is a deterrent and attribution, not protection — it cannot stop screenshots.
 
 ## Privacy & security
 
@@ -92,7 +92,18 @@ Vanilla HTML / CSS / JS, inline SVG. No framework, no bundler, no runtime depend
 
 ## Changelog
 
-### v3.2 (current)
+### v3.3 (current)
+- **Load simulation** — an RPS slider (log scale) pushes traffic through the graph. Every component gets a capacity (service table, or `capacity` on the node), a fill bar and a replica badge; stateless tiers autoscale, databases don't. Saturated nodes glow and show a queue, particles wait in front of them and release in bursts (backpressure); edge thickness follows flow. A daily-curve slider replays 24 h of traffic. Reports the req/s where the first component saturates.
+- **Availability math** — composite availability of the weakest request path (series multiply, parallel replicas combine as 1−(1−a)²), downtime per month/year, the weakest links, and what a second replica would buy. Override any component with `sla` (percent) on the node.
+- **Well-Architected radar** — Reliability, Security, Cost, Performance and Operability scored from evidence in the diagram (every point is explained). The radar animates between the current design, a baseline you set, or any saved library version.
+- **Failure scope** — fail an availability zone or a whole region; an RTO/RPO timeline plays recovery on a scrubber (standby promotion, rescheduling, restore-from-backup, rebuild-from-IaC) with the diagram repainting at each step.
+- **Plan drift** — import `terraform show -json` output; creates, updates, destroys, replacements and out-of-band drift overlay on the diagram (green / amber / red / violet / dashed). With no diagram open, one is drawn from the plan.
+- **Semantic zoom (C4)** — System context → Containers → Detail, with nodes merging into and expanding out of their boundary. Click a container to open it, Esc to fold it back; optional "zoom changes level". The diagram itself is never modified; exports show the level on screen.
+- **Animation touches** — organic force-directed layout; story recorder (capture lens / zoom / failure / load / C4 as keyframes and replay with eased camera moves); cinematic present mode (eased camera, depth-of-field); chaos game (a failure is announced, add redundancy before the outage bar fills); keyboard and screen-reader traversal with a live-text cascade narration; large-diagram mode (pooled particles, no shadows) above 300 components.
+- **Animated exports** — animated SVG (SMIL), GIF and WebM of the build-up or the failure cascade, recorded locally. The watermark is drawn on every frame.
+- **Every export is watermarked** — images, PDFs, reports, project files and animation frames. A safety net stamps any text file that would otherwise leave the app unmarked.
+
+### v3.2
 - Motion system (tokens, reduced-motion), build-up choreography, typewriter prompt, generate progress + skeleton
 - Magnetic connect, alignment guides, hover path trace, delete / undo animation
 - Cascading failure with heal and timeline scrubber; lens wipe; risk pulse; animated cost bars; compliance ring

@@ -1395,6 +1395,76 @@ body.density-compact .tmenu-item{padding-top:5px;padding-bottom:5px}
 @keyframes pinchL{0%,100%{transform:translateX(-7px)}50%{transform:translateX(9px)}}@keyframes pinchR{0%,100%{transform:translateX(7px)}50%{transform:translateX(-9px)}}
 @keyframes hold{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.4)}}
 
+/* ═══ v3.3 — load, availability, radar, scope, plan drift, C4, chaos, story, keyboard, exports ═══ */
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* load simulation */
+.ld-rps{font:700 22px 'JetBrains Mono',monospace;color:var(--accent);margin:2px 0 6px}
+.ld-opts{display:flex;flex-direction:column;gap:3px;margin:8px 0;font-size:11.5px;color:var(--text2)} .ld-opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.ld-hour{display:flex;gap:8px;align-items:center} .ld-hour input{flex:1}
+#ld-slider,#sc-range,#ld-hour{width:100%;accent-color:var(--accent)}
+.ld-fill{transition:width var(--m-slow,420ms) var(--ease-out,ease)} .ld-bar .ld-pct{opacity:.9}
+.ld-rep.pop{animation:ld-pop .5s var(--ease-spring,cubic-bezier(.34,1.56,.64,1)) both;transform-box:fill-box;transform-origin:center}
+@keyframes ld-pop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.node.ld-hot{animation:ld-glow 1.1s ease-in-out infinite} .node.ld-warn{filter:drop-shadow(0 0 5px rgba(251,191,36,.55))}
+@keyframes ld-glow{0%,100%{filter:drop-shadow(0 0 4px rgba(248,113,113,.5))}50%{filter:drop-shadow(0 0 14px rgba(248,113,113,.95))}}
+.ld-qd{fill:#f87171;opacity:.85;animation:ld-q 1.2s ease-in-out infinite} @keyframes ld-q{0%,60%{transform:translateX(0);opacity:.85}80%{transform:translateX(18px);opacity:.2}100%{transform:translateX(0);opacity:.85}}
+.particles circle.bp{fill:#f87171}
+/* availability */
+.av-big{font:800 34px 'JetBrains Mono',monospace;margin:2px 0} .av-meter{height:6px;border-radius:3px;background:rgba(127,127,127,.2);overflow:hidden;margin:4px 0}
+.av-meter i{display:block;height:100%;width:0;transition:width .9s var(--ease-out,ease)} .av-sub{font-size:11.5px;color:var(--text2)}
+.node.av-weak{filter:drop-shadow(0 0 7px rgba(251,191,36,.85))}
+/* radar */
+.wa-chart{color:var(--text2);margin:4px auto;max-width:300px} .wa-svg{width:100%;height:auto}
+.wa-legend{display:flex;gap:14px;font-size:11px;color:var(--text2);justify-content:center} .wa-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#wa-ev summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px} #wa-ev details p{margin:4px 0 0}
+/* scope */
+.sc-scrub{display:flex;gap:8px;align-items:center} .sc-scrub input{flex:1}
+#sc-events .sp-item.now{outline:2px solid var(--accent);outline-offset:-2px}
+.node.sc-rec{animation:sc-rec .9s ease-out 1} @keyframes sc-rec{0%{filter:drop-shadow(0 0 0 #4ade80)}40%{filter:drop-shadow(0 0 16px #4ade80)}100%{filter:none}}
+/* plan drift */
+.node.diff-del rect:first-of-type,.node.diff-del .nbox{stroke:#f87171!important;stroke-width:3!important;stroke-dasharray:6 4} .node.diff-del{filter:drop-shadow(0 0 8px #f87171);opacity:.78}
+.node.diff-rep rect:first-of-type,.node.diff-rep .nbox{stroke:#c084fc!important;stroke-width:3!important} .node.diff-rep{filter:drop-shadow(0 0 8px #c084fc)}
+.node.diff-drift rect:first-of-type,.node.diff-drift .nbox{stroke:#94a3b8!important;stroke-width:3!important;stroke-dasharray:3 3}
+.node.plan-anim{animation:plan-pop .55s var(--ease-spring,cubic-bezier(.34,1.56,.64,1)) both;animation-delay:var(--pd,0ms);transform-box:fill-box;transform-origin:center}
+@keyframes plan-pop{0%{transform:scale(.82);opacity:.2}100%{transform:scale(1);opacity:1}}
+/* C4 */
+.c4bar{position:absolute;top:10px;left:50%;transform:translate(-50%,-14px);display:none;align-items:center;gap:6px;background:var(--panel,rgba(20,24,34,.95));border:1px solid var(--border,#2a3142);border-radius:12px;padding:6px 8px;z-index:30;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:12px;opacity:0;transition:opacity .22s,transform .22s}
+.c4bar.open{display:flex;opacity:1;transform:translate(-50%,0)}
+.c4-tag{font:700 11px 'JetBrains Mono',monospace;color:var(--accent);padding:0 4px} .c4-b{border:1px solid var(--border,#2a3142);background:transparent;color:var(--text2);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:12px}
+.c4-b.on{background:var(--accent);color:#06210f;border-color:var(--accent);font-weight:700} .c4-lvl{color:var(--text3);font-size:11px;margin:0 4px} .c4-auto{display:flex;align-items:center;gap:4px;color:var(--text2);font-size:11px}
+.c4-x{background:none;border:0;color:var(--text2);cursor:pointer;padding:2px} body.c4-on .node{cursor:zoom-in}
+/* chaos */
+.chaos-hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:12px;background:rgba(40,12,16,.94);border:1px solid #7f1d1d;color:#fecaca;border-radius:12px;padding:7px 12px;z-index:31;font:12px 'JetBrains Mono',monospace}
+.chaos-hud.on{display:flex} .ch-bar{width:120px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden} .ch-bar i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f87171);transition:width .4s}
+.ch-tok{color:#4ade80;letter-spacing:2px} .ch-msg{max-width:300px;color:#fca5a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node.chz-target{animation:chz-t var(--chz-ms,4s) linear 1 both} @keyframes chz-t{0%{filter:drop-shadow(0 0 2px #f87171)}100%{filter:drop-shadow(0 0 18px #ef4444) saturate(1.6)}}
+.node.chz-target rect:first-of-type{stroke:#ef4444!important;stroke-width:3!important;stroke-dasharray:8 5;animation:chz-dash 1s linear infinite} @keyframes chz-dash{to{stroke-dashoffset:-26}}
+.node.chz-hard rect:first-of-type{stroke:#4ade80!important;stroke-width:3!important} .node.chz-hard{filter:drop-shadow(0 0 8px rgba(74,222,128,.7))}
+.node.chz-pop{animation:ld-pop .45s var(--ease-spring,cubic-bezier(.34,1.56,.64,1)) both;transform-box:fill-box;transform-origin:center}
+.node.chz-hit{animation:chz-hit .5s ease-out 2} @keyframes chz-hit{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.node.chz-save{animation:sc-rec .9s ease-out 1} body.chaos-over #diag-out{filter:grayscale(.6)}
+/* story */
+.story-cap{position:absolute;left:50%;bottom:92px;transform:translate(-50%,14px);max-width:70%;padding:10px 18px;border-radius:12px;background:rgba(8,10,15,.88);color:#e6edf7;font-size:15px;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:32;text-align:center}
+.story-cap.on{opacity:1;transform:translate(-50%,0)} .st-del{float:right;padding:0 6px;font-size:11px}
+/* keyboard focus ring */
+.kbring{fill:none;stroke:#60a5fa;stroke-width:3;stroke-dasharray:7 4;transition:transform .2s cubic-bezier(.2,.9,.3,1)} .kbring.hop{animation:kb-hop .28s ease-out}
+@keyframes kb-hop{0%{stroke-width:7;opacity:.4}100%{stroke-width:3;opacity:1}} body.kb-on #diag-out .node.kbf{filter:drop-shadow(0 0 8px #60a5fa)}
+/* cinematic present */
+body.cine-on #diag-out svg.cine.spot .node:not(.hl){filter:blur(1.8px) saturate(.55);opacity:.55;transition:filter .5s,opacity .5s} body.cine-on #diag-out svg.cine.spot .edge{opacity:.35;transition:opacity .5s} body.cine-on #diag-out svg.cine.spot .edge.hl{opacity:1}
+/* large diagrams */
+svg.big *{transition:none!important} svg.big .node,svg.big .node.hl{filter:none!important} svg.big .elabel{display:none}
+@media (prefers-reduced-motion:reduce){.ld-qd,.node.ld-hot,.node.chz-target,.node.chz-target rect:first-of-type,.kbring.hop,.node.plan-anim,.node.sc-rec{animation:none!important}.ld-fill,.av-meter i,.c4bar,.story-cap,.kbring{transition:none!important}}
+
+@media (max-width:640px){.c4bar{max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center;gap:4px}.c4-lvl,.c4-auto{display:none}.c4-b{padding:4px 7px;font-size:11.5px}}
+
+body.no-motion .ld-qd,body.no-motion .node.ld-hot,body.no-motion .node.chz-target,body.no-motion .node.chz-target rect:first-of-type,body.no-motion .node.chz-hit,body.no-motion .node.chz-save,body.no-motion .node.chz-pop,body.no-motion .kbring.hop,body.no-motion .node.plan-anim,body.no-motion .node.sc-rec,body.no-motion .ld-rep.pop{animation:none!important}body.no-motion .ld-fill,body.no-motion .av-meter i,body.no-motion .c4bar,body.no-motion .story-cap,body.no-motion .kbring{transition:none!important}
+
+.storybar{position:absolute;left:50%;bottom:14px;transform:translate(-50%,16px);display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 20px);background:var(--panel,rgba(20,24,34,.96));border:1px solid var(--border,#2a3142);border-radius:12px;padding:7px 10px;z-index:33;box-shadow:0 8px 28px rgba(0,0,0,.35);opacity:0;transition:opacity .22s,transform .22s}
+.storybar.open{display:flex;opacity:1;transform:translate(-50%,0)} .st-tag{font:700 11px 'JetBrains Mono',monospace;color:var(--accent)} .storybar #story-cap-in{width:210px;max-width:100%}
+.story-chips{display:flex;gap:5px;flex-wrap:wrap;max-width:420px} .st-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border,#2a3142);border-radius:999px;padding:2px 4px 2px 8px;font-size:11px;color:var(--text2);cursor:pointer}
+.st-chip.now{background:var(--accent);color:#06210f;border-color:var(--accent)} .st-chip b{font-family:'JetBrains Mono',monospace} .st-empty{font-size:11px;color:var(--text3)}
+.st-del{background:none;border:0;color:inherit;cursor:pointer;padding:0 4px;opacity:.6;font-size:10px} .st-del:hover{opacity:1}
+
 [data-theme="light"] header { background: rgba(255,255,255,.92); }
 .lens-opt { display:inline-flex; align-items:center; gap:5px; }
 .lens-opt .ico { width:13px; height:13px; }
@@ -1531,6 +1601,12 @@ Press Ctrl+Enter to generate."></textarea>
         <button class="tmenu-item needs-dx" id="btn-sim" onclick="toggleSim()" disabled><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="grow">Failure simulation</span><span class="kbd">S</span></button>
         <button class="tmenu-item needs-dx" id="btn-present" onclick="startPresent()" disabled><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="grow">Present full-screen</span><span class="kbd">P</span></button>
         <button class="tmenu-item needs-dx" id="btn-quiz" onclick="openQuiz()" disabled><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg><span class="grow">Quiz me on this design</span></button>
+        <button class="tmenu-item needs-dx" id="btn-c4" onclick="toggleC4()" disabled><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span class="grow">Semantic zoom (C4)</span></button>
+        <button class="tmenu-item needs-dx" id="btn-story" onclick="toggleStory()" disabled><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="grow">Story recorder</span></button>
+        <button class="tmenu-item needs-dx" id="btn-chaos" onclick="V33.chaos.on?chaosStop():chaosStart()" disabled><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="grow">Chaos game</span></button>
+        <button class="tmenu-item needs-dx" id="btn-kb" onclick="toggleKb()" disabled><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span class="grow">Keyboard &amp; screen-reader navigation</span></button>
+        <button class="tmenu-item needs-dx" id="btn-organic" onclick="organicLayout()" disabled><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><span class="grow">Organic layout (force-directed)</span></button>
+        <button class="tmenu-item needs-dx" id="btn-big" onclick="toggleLarge()" disabled><svg class="ico" aria-hidden="true"><use href="#i-fit"/></svg><span class="grow">Large-diagram mode</span></button>
         <div class="tmenu-sep"></div>
         <button class="tmenu-item" id="btn-flowitem" onclick="toggleFlow()"><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><span class="grow">Flowing edges</span></button>
       </div></div>
@@ -1541,6 +1617,11 @@ Press Ctrl+Enter to generate."></textarea>
         <button class="tmenu-item needs-dx" id="btn-thr" onclick="toggleThreat()" disabled><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span class="grow">Threat model (STRIDE)</span></button>
         <button class="tmenu-item needs-dx" id="btn-cost" onclick="toggleCost()" disabled><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span class="grow">Cost estimate</span></button>
         <button class="tmenu-item needs-dx" id="btn-comp" onclick="toggleCompliance()" disabled><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="grow">Compliance checklist</span></button>
+        <button class="tmenu-item needs-dx" id="btn-load" onclick="toggleLoad()" disabled><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="grow">Load simulation</span></button>
+        <button class="tmenu-item needs-dx" id="btn-avail" onclick="toggleAvail()" disabled><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span class="grow">Availability math</span></button>
+        <button class="tmenu-item needs-dx" id="btn-radar" onclick="toggleRadar()" disabled><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="grow">Well-Architected radar</span></button>
+        <button class="tmenu-item needs-dx" id="btn-scope" onclick="toggleScope()" disabled><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span class="grow">Failure scope (AZ / region)</span></button>
+        <button class="tmenu-item" id="btn-plan" onclick="openPlanDrift()"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><span class="grow">Plan drift (terraform plan JSON)…</span></button>
         <button class="tmenu-item needs-dx" id="btn-diff" onclick="openLibrary(true)" disabled><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="grow">Compare with saved version</span></button>
       </div></div>
 
@@ -1560,6 +1641,13 @@ Press Ctrl+Enter to generate."></textarea>
         <button class="tmenu-item needs-dx" onclick="openPrintOpts()" disabled><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg><span class="grow">Print layout…</span></button>
         <button class="tmenu-item needs-dx" onclick="exportDrawio()" disabled><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="grow">Download draw.io file</span></button>
         <button class="tmenu-item needs-dx" onclick="exportExcalidraw()" disabled><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="grow">Download Excalidraw file</span></button>
+        <div class="tmenu-sep"></div>
+        <button class="tmenu-item needs-dx" id="btn-asvg" onclick="exportAnimSVG()" disabled><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="grow">Animated SVG (build-up)</span></button>
+        <button class="tmenu-item needs-dx" id="btn-gif1" onclick="exportAnimGIF('build')" disabled><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="grow">Animation GIF · build-up</span></button>
+        <button class="tmenu-item needs-dx" id="btn-gif2" onclick="exportAnimGIF('cascade')" disabled><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="grow">Animation GIF · failure cascade</span></button>
+        <button class="tmenu-item needs-dx" id="btn-webm1" onclick="exportAnimWebM('build')" disabled><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="grow">Animation WebM · build-up</span></button>
+        <button class="tmenu-item needs-dx" id="btn-webm2" onclick="exportAnimWebM('cascade')" disabled><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="grow">Animation WebM · failure cascade</span></button>
+        <div class="tmenu-sep"></div>
         <button class="tmenu-item needs-dx" id="btn-copy" onclick="copyDSL()" disabled><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="grow">Copy DSL</span></button>
         <div class="tmenu-sep"></div>
         <button class="tmenu-item needs-dx" onclick="copyShareLink()" disabled><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span class="grow">Copy share link</span></button>
@@ -4155,7 +4243,7 @@ function classifyNode(n, ctx) {
   }
 
   // redundancy: heuristic — clusters/ASG/replicas/LB-fronted imply redundancy
-  const redundant = n.redundant ?? has('cluster','asg','replica','statefulset','deployment','load balanc','alb','nlb','fargate','aurora','multi-az','ha');
+  const redundant = n.redundant ?? (has('cluster','replica','statefulset','deployment','load balanc','fargate','aurora','multi-az') || /\b(asg|alb|nlb|ha)\b/.test(t));
 
   return { tier, stateful, pii, public: publicFacing, cost, redundant,
            blast: ctx.blast[n.id] || 0, depth: ctx.depth[n.id] || 0 };
@@ -5758,7 +5846,7 @@ toggleExpandMode = function () { if (!expandModeActive) exitModes('expand'); _to
 //  self-contained copies. No third-party requests are ever made by this file.
 // ═══════════════════════════════════════════════════════════════════
 const OFFLINE_ONLY = false;
-const APP_VERSION = "6fcaa05160";
+const APP_VERSION = "451b644dad";
 let swWaiting = null;
 
 function setChip(cls, text, title) {
@@ -5906,6 +5994,8 @@ function validateAndRepair(data) {
     if (['edge', 'compute', 'data', 'obs', 'security'].includes(n.tier)) on.tier = n.tier;
     ['stateful', 'pii', 'public', 'redundant'].forEach(k => { if (typeof n[k] === 'boolean') on[k] = n[k]; });
     if (Number.isFinite(+n.cost) && n.cost !== null && n.cost !== '') on.cost = clamp(Math.round(+n.cost), 1, 5);
+    if (n.sla !== null && n.sla !== '' && Number.isFinite(+n.sla) && +n.sla > 0 && +n.sla <= 100) on.sla = Math.round(+n.sla * 10000) / 10000;       // published availability %, used by Availability math
+    if (n.capacity !== null && n.capacity !== '' && Number.isFinite(+n.capacity) && +n.capacity >= 1) on.capacity = clamp(Math.round(+n.capacity), 1, 1e9);   // req/s per instance, used by Load simulation
     if (typeof n.x === 'number' && typeof n.y === 'number' && isFinite(n.x) && isFinite(n.y)) { on.x = clamp(Math.round(n.x), -5000, 20000); on.y = clamp(Math.round(n.y), -5000, 20000); }
     if (typeof n.iconKey === 'string' && /^[a-z0-9_]{1,24}$/i.test(n.iconKey)) on.iconKey = n.iconKey;
     out.nodes.push(on);
@@ -8910,6 +9000,966 @@ function initMotion() {
   if (currentData) { document.body.classList.add('has-dx'); moCtxUpdate(); }
 }
 window.addEventListener('DOMContentLoaded', () => setTimeout(initMotion, 0));
+
+// ═════════════════════════════════════════════════════════════════
+//  ArchLab v3.3 — arch.js: load simulation, availability math, Well-Architected radar,
+//  failure scope (AZ / region, RTO / RPO), plan drift, C4 semantic zoom
+//  Every report, image and file produced here carries the ArchLab watermark.
+// ═════════════════════════════════════════════════════════════════
+const V33 = {
+  panel: null, closers: {}, tick: 0,
+  load: { on: false, slider: 40, auto: true, daily: false, hour: 14, prev: {}, playT: null },
+  wa: { base: null, drawn: null, raf: 0 },
+  scope: { kind: 'az-a', step: 0, ev: [], playT: null, model: null },
+  plan: null,
+  c4: { active: false, level: 3, exp: new Set(), auto: false, data: null, rep: {}, fitting: false },
+};
+const WM_LINE = 'Generated by ArchLab · arch.eknathalabs.com';
+const wmMd = (title, body) => `> ⬡ ${WM_LINE}\n\n# ${title}\n\n${body}\n\n---\n⬡ ${WM_LINE} — free, offline architecture diagrams. Estimates are heuristics from the diagram, not measurements.\n`;
+const fmtDur = m => { m = Math.max(0, m); if (m < 1 / 60) return '< 1s'; if (m < 1) return Math.round(m * 60) + 's'; if (m < 120) { const s = Math.round((m % 1) * 60); return Math.floor(m) + 'm' + (s && m < 30 ? ' ' + s + 's' : ''); } if (m < 2880) return (m / 60).toFixed(1).replace(/\.0$/, '') + 'h'; return (m / 1440).toFixed(1).replace(/\.0$/, '') + 'd'; };
+const fmtN = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(Math.round(n));
+const ACTOR_RE = /^(users?|clients?|browser|internet|mobile( app)?|developers?|partners?|customers?|external|end ?users?|admins?|web client|visitors?)\b/i;
+
+// ── panel plumbing ──
+function v33Open(key, title, sum, items, foot) {
+  if (V33.c4.active && key !== 'c4') c4Exit(true);
+  closeAllPanels(true); V33.panel = key; mineOpen(title, sum, items, foot);
+  const x = $('#sp-x'); if (x) x.onclick = () => v33Close();
+}
+function v33Close() { const k = V33.panel; if (!k) return; V33.panel = null; closeSide(); try { (V33.closers[k] || (() => { }))(); } catch (e) { } v33MenuState(); }
+function v33MenuState() { [['load', 'btn-load'], ['avail', 'btn-avail'], ['radar', 'btn-radar'], ['scope', 'btn-scope'], ['plan', 'btn-plan']].forEach(([k, id]) => { const b = $('#' + id); b && b.classList.toggle('on', V33.panel === k); }); }
+{
+  const _cap33 = closeAllPanels;
+  closeAllPanels = function (q) { _cap33(q); if (V33.panel) v33Close(); };
+  const _os33 = openSide;
+  openSide = function () { if (!window._mine && V33.panel) { const k = V33.panel; V33.panel = null; try { (V33.closers[k] || (() => { }))(); } catch (e) { } v33MenuState(); } return _os33.apply(this, arguments); };
+}
+const needDiagram = () => { if (!currentData) { toast('Open or generate a diagram first', 'info'); return false; } return true; };
+function countUp(el, to, fmt, ms) {
+  if (!el) return; if (prefersReduced()) { el.textContent = fmt(to); return; }
+  const from = +el.dataset.v || 0, t0 = performance.now(); el.dataset.v = to; cancelAnimationFrame(el._r);
+  const st = now => { const k = Math.min(1, (now - t0) / (ms || 700)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) el._r = requestAnimationFrame(st); else el.textContent = fmt(to); };
+  el._r = requestAnimationFrame(st);
+}
+
+// ═════════════════════════════════════════════════════
+//  1 · LOAD SIMULATION
+// ═════════════════════════════════════════════════════
+const LD_CAP = [
+  [/^(users?|clients?|browser|internet|mobile|developers?|partners?|customers?|external|end ?users?)/i, 1e12],
+  [/cloudfront|\bcdn\b|front door|cloudflare|akamai/i, 100000], [/route ?53|\bdns\b/i, 1e6],
+  [/\balb\b|\bnlb\b|load balanc|application gateway|ingress|\belb\b/i, 25000], [/api gateway|\bapim\b|api management|apigee/i, 10000],
+  [/\bwaf\b|shield|firewall/i, 50000], [/aurora/i, 8000], [/dynamo|cosmos|firestore|bigtable|spanner/i, 20000],
+  [/redis|elasticache|memorystore|memcached|\bcache\b/i, 80000], [/opensearch|elasticsearch|\belk\b/i, 2000],
+  [/kinesis|kafka|\bmsk\b|event ?hub|stream/i, 50000], [/\bsqs\b|\bsns\b|pub\/?sub|service bus|eventbridge|queue|topic|event grid/i, 30000],
+  [/\bs3\b|blob|bucket|cloud storage|\bgcs\b|object storage|data lake/i, 50000], [/\brds\b|cloud sql|azure sql|postgres|mysql|mariadb|database|\bdb\b|oracle|sql server/i, 3000],
+  [/sagemaker|vertex|bedrock|openai|\bllm\b|\bgpu\b|inference/i, 50], [/\beks\b|\baks\b|\bgke\b|kubernetes|k8s|openshift/i, 8000],
+  [/lambda|azure functions|cloud functions|serverless|function/i, 1000], [/fargate|\becs\b|cloud run|container|app service|beanstalk|pod/i, 1500],
+  [/\bec2\b|virtual machine|\bvm\b|instance|compute engine/i, 800], [/cognito|entra|okta|auth0|keycloak|identity|\bidp\b|\bsso\b|\biam\b|auth/i, 3000],
+];
+const LD_TIER = { edge: 20000, compute: 1000, data: 3000, obs: 5000, security: 3000 };
+const LD_SPLIT = /balanc|\balb\b|\bnlb\b|route ?53|\bdns\b|gateway|ingress|proxy|mesh|\belb\b/i, LD_CDN = /cloudfront|\bcdn\b|front door|cloudflare|akamai/i, LD_CACHE = /redis|elasticache|memorystore|memcached|\bcache\b/i;
+const dayFactor = h => { const g = (x, m, s) => Math.exp(-Math.pow(((x - m + 36) % 24) - 12, 2) / (2 * s * s)); return +(0.15 + 0.85 * Math.min(1, g(h, 13, 3.6) * 0.8 + g(h, 20, 2.6) * 0.55)).toFixed(3); };
+const sliderRps = v => Math.round(Math.pow(10, 1 + v * 0.04));
+const capOf = (n, C) => { const lab = String(n.label || '').replace(/\n/g, ' ').trim(); const r = LD_CAP.find(r => r[0].test(lab)); return n.capacity > 0 ? +n.capacity : r ? r[1] : (LD_TIER[C.tier] || 1000); };
+function loadModel(rps, auto, A) {
+  A = A || analysisCtx(); const { C, out, inn } = A, N = currentData.nodes, load = {}, flow = {};
+  N.forEach(n => load[n.id] = 0);
+  let srcs = N.filter(n => !inn[n.id].length && out[n.id].length); if (!srcs.length && N.length) srcs = [N[0]];
+  const userLike = srcs.filter(n => ACTOR_RE.test(String(n.label).trim()));
+  srcs.forEach(s => { load[s.id] = rps * (userLike.length ? (userLike.includes(s) ? 1 : 0.05) : 1); });
+  const indeg = {}; N.forEach(n => indeg[n.id] = inn[n.id].length); const q = srcs.map(s => s.id), done = new Set();
+  const order = []; const left = new Set(N.map(n => n.id));
+  const visit = id => {
+    if (done.has(id)) return; done.add(id); left.delete(id); order.push(id);
+    const n = nodeById(id), lab = String(n.label || '').replace(/\n/g, ' '), ch = out[id].filter(t => C[t].tier !== 'obs'); if (!ch.length) return;
+    const caches = ch.filter(t => LD_CACHE.test(String(nodeById(t).label)));
+    ch.forEach(t => {
+      let f = 1;
+      if (LD_SPLIT.test(lab) && ch.length > 1) f = 1 / ch.length;
+      if (LD_CDN.test(lab)) f = 0.3 / Math.max(1, ch.length > 1 ? ch.length : 1) * (ch.length > 1 ? 1 : 1);
+      if (caches.length && !caches.includes(t) && C[t].tier === 'data' && !LD_CACHE.test(String(nodeById(t).label))) f = 0.25;
+      const amt = load[id] * f; flow[id + '>' + t] = amt; load[t] += amt;
+    });
+  };
+  // Kahn-style: process a node only when all parents are done (cycles fall through in id order)
+  let guard = 0;
+  while (done.size < N.length && guard++ < N.length * 3) {
+    let progressed = false;
+    N.forEach(n => { if (done.has(n.id)) return; if (inn[n.id].every(p => done.has(p))) { visit(n.id); progressed = true; } });
+    if (!progressed) { const n = N.find(x => !done.has(x.id)); if (!n) break; visit(n.id); }
+  }
+  const rows = N.map(n => {
+    const c = C[n.id], cap = capOf(n, c), base = c.redundant ? 2 : 1, st = c.stateful; let rep = base;
+    if (auto && !st && cap < 1e11 && c.tier !== 'obs') rep = clamp(Math.ceil(load[n.id] / (cap * 0.7)), base, 60);
+    const fill = cap >= 1e11 ? 0 : load[n.id] / (cap * rep);
+    return { id: n.id, name: labelOf(n.id), load: load[n.id], cap, rep, base, fill, stateful: st, tier: c.tier };
+  });
+  const hot = rows.filter(r => r.fill >= 1).sort((a, b) => b.fill - a.fill);
+  return { rows, flow, hot, max: Math.max(0, ...rows.map(r => r.fill)), rps };
+}
+function loadBreakpoint(auto, A) {
+  A = A || analysisCtx(); let lo = 1, hi = 5e6; if (loadModel(hi, auto, A).hot.length === 0) return Infinity;
+  for (let i = 0; i < 28; i++) { const mid = Math.sqrt(lo * hi); if (loadModel(mid, auto, A).hot.length) hi = mid; else lo = mid; }
+  return Math.round(hi);
+}
+function loadEffRps() { const L = V33.load; return Math.round(sliderRps(L.slider) * (L.daily ? dayFactor(L.hour) : 1)); }
+function loadClear() {
+  const svg = $('#diag-out svg'); if (!svg) return;
+  $$('.ldx,.ldq', svg).forEach(e => e.remove()); $$('.node.ld-hot,.node.ld-warn', svg).forEach(n => n.classList.remove('ld-hot', 'ld-warn'));
+  $$('.edge path', svg).forEach(p => p.style.removeProperty('stroke-width')); svg.classList.remove('ld-on');
+}
+function loadPaint() {
+  const svg = $('#diag-out svg'); if (!svg || !currentData || !V33.load.on || V33.c4.active) return;
+  const rps = loadEffRps(), M = loadModel(rps, V33.load.auto), pos = window._lastPositions || {};
+  loadClear(); svg.classList.add('ld-on');
+  const g = svgEl('g', { class: 'ldx', 'pointer-events': 'none', 'aria-hidden': 'true' }), q = svgEl('g', { class: 'ldq', 'pointer-events': 'none', 'aria-hidden': 'true' });
+  const prev = V33.load.prev, next = {}; let mx = 1;
+  Object.values(M.flow).forEach(v => { if (v > mx) mx = v; });
+  M.rows.forEach((r, i) => {
+    const p = pos[r.id], el = $(`.node[data-id="${CSS.escape(r.id)}"]`, svg); next[r.id] = r.rep; if (!p || !el || r.cap >= 1e11 || r.tier === 'obs') return;
+    const col = r.fill >= 1 ? '#f87171' : r.fill >= 0.85 ? '#fbbf24' : '#4ade80', w = 112;
+    el.classList.toggle('ld-hot', r.fill >= 1); el.classList.toggle('ld-warn', r.fill >= 0.85 && r.fill < 1);
+    g.insertAdjacentHTML('beforeend', `<g class="ld-bar" data-id="${escX(r.id)}" data-fill="${r.fill.toFixed(3)}" data-rep="${r.rep}"><rect x="${p.x - 56}" y="${p.y + 25}" width="${w}" height="5" rx="2.5" fill="rgba(0,0,0,.45)"/><rect class="ld-fill" x="${p.x - 56}" y="${p.y + 25}" width="${(w * Math.min(1, r.fill)).toFixed(1)}" height="5" rx="2.5" fill="${col}"/>${r.rep > 1 || r.stateful ? `<g class="ld-rep${prev[r.id] !== undefined && prev[r.id] !== r.rep ? ' pop' : ''}"><rect x="${p.x + 34}" y="${p.y - 42}" width="26" height="15" rx="7.5" fill="${col}"/><text x="${p.x + 47}" y="${p.y - 31}" text-anchor="middle" font-size="9" font-weight="700" fill="#06210f" font-family="monospace">×${r.rep}</text></g>` : ''}<text class="ld-pct" x="${p.x + 56}" y="${p.y + 40}" text-anchor="end" font-size="8.5" fill="${col}" font-family="monospace">${r.fill >= 10 ? '≥1000' : Math.round(r.fill * 100)}%</text></g>`);
+    if (r.fill >= 1) for (let k = 0; k < 5; k++) q.insertAdjacentHTML('beforeend', `<circle class="ld-qd" cx="${p.x - 70 - k * 7}" cy="${p.y}" r="2.6" style="animation-delay:${k * 120}ms"/>`);
+  });
+  V33.load.prev = next; svg.appendChild(g); svg.appendChild(q);
+  $$('.edge', svg).forEach(e => { const f = M.flow[e.dataset.from + '>' + e.dataset.to] || 0, p = $('path', e); if (p) p.style.strokeWidth = (1.4 + 3.4 * Math.sqrt(f / mx)).toFixed(2); });
+  const A = $('#ld-list'); if (A) loadPanelRows(M);
+}
+function loadPanelRows(M) {
+  const rows = M.rows.filter(r => r.cap < 1e11 && r.tier !== 'obs').sort((a, b) => b.fill - a.fill).slice(0, 10);
+  $('#ld-list').innerHTML = rows.map(r => `<div class="sp-item sev-${r.fill >= 1 ? 'critical' : r.fill >= .85 ? 'medium' : 'low'}" data-id="${escX(r.id)}" tabindex="0" role="button"><h4>${escX(r.name)}<span class="tag">${r.fill >= 10 ? '≥1000' : Math.round(r.fill * 100)}%</span></h4><div class="cost-row"><div class="cost-bar"><i style="width:${Math.min(100, r.fill * 100)}%;background:${r.fill >= 1 ? '#f87171' : r.fill >= .85 ? '#fbbf24' : '#4ade80'}"></i></div></div><p>${fmtN(r.load)} req/s on ${r.rep} × ${fmtN(r.cap)} req/s${r.stateful ? ' · stateful — does not autoscale' : ''}</p></div>`).join('');
+  $$('#ld-list .sp-item').forEach(el => el.onclick = () => focusNodes([el.dataset.id]));
+  const hot = M.hot, bp = loadBreakpoint(V33.load.auto);
+  $('#ld-verdict').innerHTML = (hot.length ? `<b style="color:#f87171">${hot.length} saturated:</b> ${hot.slice(0, 3).map(r => escX(r.name)).join(', ')} — requests queue here (backpressure) and the upstream edges back up.` : `<b style="color:#4ade80">Headroom everywhere</b> at ${fmtN(M.rps)} req/s.`) + `<br>First component to saturate: ${bp === Infinity ? 'none up to 5M req/s' : '≈ <b>' + fmtN(bp) + ' req/s</b>'} ${V33.load.auto ? '(with autoscaling)' : '(fixed replicas)'}.`;
+  $('#ld-rps').textContent = fmtN(M.rps) + ' req/s' + (V33.load.daily ? ` · ${String(Math.floor(V33.load.hour)).padStart(2, '0')}:00 (×${dayFactor(V33.load.hour)})` : '');
+  V33.load.last = M; window._loadModel = M;
+}
+function loadReport() {
+  const M = loadModel(loadEffRps(), V33.load.auto), bp = loadBreakpoint(V33.load.auto);
+  return wmMd('Load simulation — ' + currentTitle, `Offered load: **${fmtN(M.rps)} req/s**; autoscaling ${V33.load.auto ? 'on' : 'off'}. First saturation: ${bp === Infinity ? 'none up to 5M req/s' : '≈ ' + fmtN(bp) + ' req/s'}.\n\n| Component | Load req/s | Capacity | Utilisation |\n|---|---|---|---|\n` + M.rows.filter(r => r.cap < 1e11 && r.tier !== 'obs').sort((a, b) => b.fill - a.fill).map(r => `| ${r.name} | ${fmtN(r.load)} | ${r.rep} × ${fmtN(r.cap)} | ${Math.round(r.fill * 100)}% |`).join('\n'));
+}
+function toggleLoad(force) {
+  if (!needDiagram()) return; const on = force === undefined ? V33.panel !== 'load' : !!force;
+  if (!on) { v33Close(); return; }
+  const L = V33.load;
+  v33Open('load', '⚡ LOAD SIMULATION', `<div class="ld-rps" id="ld-rps">—</div><input type="range" id="ld-slider" min="0" max="100" value="${L.slider}" aria-label="Requests per second (log scale)"><div class="ld-opts"><label><input type="checkbox" id="ld-auto" ${L.auto ? 'checked' : ''}> Autoscale stateless tiers</label><label><input type="checkbox" id="ld-daily" ${L.daily ? 'checked' : ''}> Daily traffic curve</label></div><div class="ld-hour" id="ld-hourbox" style="display:${L.daily ? '' : 'none'}"><button class="v3-btn" id="ld-play" aria-label="Play a day of traffic">▶</button><input type="range" id="ld-hour" min="0" max="24" step="0.25" value="${L.hour}" aria-label="Hour of day"></div><div id="ld-verdict" style="margin-top:6px;font-size:11.5px;color:var(--text2)"></div>`,
+    '<div id="ld-list"></div>', `<button class="v3-btn" id="ld-copy">${ic('copy')} Copy report</button><button class="v3-btn" id="ld-md">${ic('save')} Download report</button>`);
+  L.on = true; V33.closers.load = () => { L.on = false; clearInterval(L.playT); loadClear(); };
+  $('#ld-slider').oninput = e => { L.slider = +e.target.value; loadPaint(); };
+  $('#ld-auto').onchange = e => { L.auto = e.target.checked; loadPaint(); };
+  $('#ld-daily').onchange = e => { L.daily = e.target.checked; $('#ld-hourbox').style.display = L.daily ? '' : 'none'; loadPaint(); };
+  $('#ld-hour').oninput = e => { L.hour = +e.target.value; loadPaint(); };
+  $('#ld-play').onclick = () => { clearInterval(L.playT); L.daily = true; $('#ld-daily').checked = true; $('#ld-hourbox').style.display = ''; let h = 0; L.playT = setInterval(() => { h += 0.5; L.hour = h; $('#ld-hour').value = h; loadPaint(); if (h >= 24) clearInterval(L.playT); }, prefersReduced() ? 60 : 220); };
+  $('#ld-copy').onclick = () => copyText(loadReport(), 'Load report copied');
+  $('#ld-md').onclick = () => downloadText(slugName(currentTitle) + '-load-eknathalabs.md', loadReport(), 'text/markdown');
+  v33MenuState(); loadPaint();
+}
+
+// ═════════════════════════════════════════════════════
+//  2 · AVAILABILITY MATH
+// ═════════════════════════════════════════════════════
+// [pattern, availability, managed] — managed = the quoted figure already includes multi-AZ redundancy
+const AV_ROWS = [
+  [ACTOR_RE, 1, true], [/cloudfront/i, 0.999, true], [/route ?53|\bdns\b/i, 0.9999, true], [/\balb\b|\bnlb\b|\belb\b|load balanc|application gateway/i, 0.9999, true],
+  [/api gateway|\bapim\b|api management|apigee/i, 0.9995, true], [/\bwaf\b|shield|front door|cloudflare|akamai|\bcdn\b/i, 0.9995, true], [/lambda|azure functions|cloud functions/i, 0.9995, true],
+  [/aurora/i, 0.9999, true], [/dynamo|cosmos|firestore|spanner|bigtable/i, 0.9999, true], [/\bs3\b|blob|bucket|cloud storage|\bgcs\b/i, 0.999, true],
+  [/\beks\b|\baks\b|\bgke\b|kubernetes|k8s/i, 0.9995, true], [/fargate|\becs\b|cloud run|app service|beanstalk/i, 0.9995, true],
+  [/\brds\b|cloud sql|azure sql|postgres|mysql|mariadb|database|\bdb\b|sql server|oracle/i, 0.995, false],
+  [/elasticache|memorystore|redis|memcached|\bcache\b/i, 0.995, false], [/\bsqs\b|\bsns\b|pub\/?sub|service bus|eventbridge|event grid|kinesis|\bmsk\b|event ?hub/i, 0.999, true],
+  [/opensearch|elasticsearch/i, 0.995, false], [/\bec2\b|virtual machine|\bvm\b|instance|compute engine/i, 0.995, false], [/cognito|entra|okta|auth0|identity|\bidp\b/i, 0.999, true],
+];
+function nodeAvail(n, C) {
+  const lab = String(n.label || '').replace(/\n/g, ' ').trim(), row = AV_ROWS.find(r => r[0].test(lab));
+  let base = n.sla > 0 ? n.sla / 100 : row ? row[1] : 0.999, managed = n.sla > 0 ? true : row ? row[2] : false;
+  if (/multi-?az|multi-?region|zone[- ]redundant|global/i.test(lab) && !managed) { base = Math.max(base, 0.9995); managed = true; }
+  const dbl = 1 - Math.pow(1 - base, 2);
+  return { base, eff: (!managed && C.redundant) ? dbl : base, managed, redundant: !!C.redundant && !managed, actor: base === 1 };
+}
+function availModel(A, over) {
+  A = A || analysisCtx(); const { C, out, inn } = A, N = currentData.nodes.filter(n => C[n.id].tier !== 'obs'), ids = new Set(N.map(n => n.id)); over = over || {};
+  const o = {}, i = {}; N.forEach(n => { o[n.id] = out[n.id].filter(x => ids.has(x)); i[n.id] = inn[n.id].filter(x => ids.has(x)); });
+  const av = {}; N.forEach(n => { const a = nodeAvail(n, C[n.id]); if (over[n.id]) a.eff = 1 - Math.pow(1 - a.base, 2); av[n.id] = a; });
+  const srcs = N.filter(n => !i[n.id].length && o[n.id].length).map(n => n.id), sinks = N.filter(n => !o[n.id].length && i[n.id].length).map(n => n.id);
+  const reachFrom = (s, adj, skip) => { const seen = new Set(); if (s === skip) return seen; seen.add(s); const q = [s]; while (q.length) { const u = q.shift(); (adj[u] || []).forEach(v => { if (v !== skip && !seen.has(v)) { seen.add(v); q.push(v); } }); } return seen; };
+  const pairs = []; let weakest = {};
+  srcs.slice(0, 8).forEach(s => {
+    const down = reachFrom(s, o); sinks.slice(0, 12).forEach(t => {
+      if (!down.has(t) || s === t) return; const up = reachFrom(t, i), sub = new Set([...down].filter(x => up.has(x)));
+      const sOf = v => reachFrom(s, o, v);
+      const M = [s, ...[...sub].filter(v => v !== s && v !== t && !sOf(v).has(t)), t];
+      // order mandatory nodes along the path
+      const dist = {}; { const q = [s]; dist[s] = 0; while (q.length) { const u = q.shift(); o[u].forEach(v => { if (sub.has(v) && dist[v] === undefined) { dist[v] = dist[u] + 1; q.push(v); } }); } }
+      M.sort((a, b) => (dist[a] || 0) - (dist[b] || 0));
+      let A_ = 1; const chain = [];
+      M.forEach(m => { A_ *= av[m].eff; if (av[m].eff < 1) chain.push(m); });
+      for (let k = 0; k + 1 < M.length; k++) {
+        const a = M[k], b = M[k + 1], R = reachFrom(a, o, null), Anc = reachFrom(b, i, null);
+        const seg = [...sub].filter(x => x !== a && x !== b && R.has(x) && Anc.has(x) && !M.includes(x)).sort((x, y) => (dist[x] || 0) - (dist[y] || 0));
+        if (!seg.length) continue; const r = { [a]: 1 };
+        seg.forEach(v => { let fail = 1; i[v].forEach(p => { if (r[p] !== undefined) fail *= (1 - r[p]); }); r[v] = av[v].eff * (1 - fail); });
+        let fail = 1; i[b].forEach(p => { if (r[p] !== undefined) fail *= (1 - r[p]); }); A_ *= (1 - fail);
+      }
+      chain.forEach(m => { weakest[m] = Math.min(weakest[m] === undefined ? 1 : weakest[m], av[m].eff); });
+      pairs.push({ s, t, a: A_, path: M });
+    });
+  });
+  const worst = pairs.length ? pairs.reduce((m, p) => p.a < m.a ? p : m, pairs[0]) : null, A_all = worst ? worst.a : 1;
+  const bySink = {}; pairs.forEach(p => { if (!bySink[p.t] || p.a < bySink[p.t].a) bySink[p.t] = p; });
+  const pairA = (s, t) => { const p = pairs.find(x => x.s === s && x.t === t); return p ? p.a : null; };
+  const worstWeak = worst ? worst.path.filter(id => av[id].eff < 1).sort((x, y) => av[x].eff - av[y].eff).map(id => ({ id, a: av[id].eff })) : [];
+  return { A: A_all, pairs, worst, bySink, av, pairA, worstWeak, weakest: Object.entries(weakest).sort((a, b) => a[1] - b[1]).map(([id, a]) => ({ id, a })) };
+}
+const nines = a => a >= 1 - 1e-12 ? '∞' : (-Math.log10(1 - a)).toFixed(2);
+const pctStr = a => a >= 0.99999 ? (a * 100).toFixed(4) + '%' : (a * 100).toFixed(a >= 0.9999 ? 3 : 2) + '%';
+const monthlyMin = a => (1 - a) * 30 * 24 * 60;
+function availReport(M) {
+  return wmMd('Availability — ' + currentTitle, `Composite availability of the weakest request path: **${pctStr(M.A)}** (${nines(M.A)} nines) → about **${fmtDur(monthlyMin(M.A))}** of downtime per 30 days.\n\n| Component | Availability used | Notes |\n|---|---|---|\n` + M.worstWeak.slice(0, 12).map(w => `| ${labelOf(w.id)} | ${pctStr(w.a)} | ${M.av[w.id].redundant ? 'redundant pair assumed' : M.av[w.id].managed ? 'published SLA (multi-AZ included)' : 'single instance'} |`).join('\n') + `\n\nMethod: series components multiply; parallel replicas combine as 1−(1−a)². Failures are assumed independent and exclude correlated outages, deploys and human error.`);
+}
+function toggleAvail(force) {
+  if (!needDiagram()) return; const on = force === undefined ? V33.panel !== 'avail' : !!force; if (!on) { v33Close(); return; }
+  const M = availModel(), col = M.A >= 0.9995 ? '#4ade80' : M.A >= 0.995 ? '#fbbf24' : '#f87171';
+  const gain = M.worstWeak.slice(0, 4).map(w => { if (M.av[w.id].redundant || M.av[w.id].managed) return null; const M2 = availModel(null, { [w.id]: true }); return { id: w.id, from: M.worst.a, to: M2.pairA(M.worst.s, M.worst.t) }; }).filter(Boolean);
+  v33Open('avail', '∑ AVAILABILITY', `<div class="av-big" id="av-big" style="color:${col}">—</div><div class="av-meter"><i id="av-meter-i" style="background:${col}"></i></div><div class="av-sub"><span id="av-nines"></span> nines · ≈ <b id="av-down"></b> downtime / month · <b id="av-year"></b> / year</div><div style="margin-top:6px;font-size:11px;color:var(--text3)">Series path multiplies, parallel replicas combine. Uses typical published SLAs; independent failures assumed — real availability is lower once deploys and human error count.</div>`,
+    (M.worstWeak.length ? M.worstWeak.slice(0, 8).map(w => { const a = M.av[w.id]; return `<div class="sp-item sev-${w.a < 0.998 ? 'high' : 'low'}" data-id="${escX(w.id)}" tabindex="0" role="button"><h4>${escX(labelOf(w.id))}<span class="tag">${pctStr(w.a)}</span></h4><p>${a.redundant ? 'Redundant pair assumed.' : a.managed ? 'Published SLA, redundancy included.' : 'Single instance — nothing covers for it.'}</p></div>`; }).join('') : '<div class="sp-item sev-good"><h4>No chain to measure</h4><p>Add connected components to see composite availability.</p></div>') +
+    (gain.length ? '<div class="sp-item sev-good"><h4>What a second replica buys on the weakest path</h4>' + gain.map(g => `<p>${escX(labelOf(g.id))}: ${pctStr(g.from)} → <b>${pctStr(g.to)}</b></p>`).join('') + '</div>' : ''),
+    `<button class="v3-btn" id="av-copy">${ic('copy')} Copy report</button><button class="v3-btn" id="av-md">${ic('save')} Download report</button>`);
+  V33.closers.avail = () => { const svg = $('#diag-out svg'); svg && $$('.node.av-weak', svg).forEach(n => n.classList.remove('av-weak')); };
+  countUp($('#av-big'), M.A * 100, v => (v >= 99.99 ? v.toFixed(4) : v.toFixed(3)) + '%', 900);
+  $('#av-meter-i').style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { const mi = $('#av-meter-i'); if (!mi) return; mi.style.width = Math.max(2, Math.min(100, (nines(M.A) === '∞' ? 6 : +nines(M.A)) / 5 * 100)) + '%'; }));
+  $('#av-nines').textContent = nines(M.A); $('#av-down').textContent = fmtDur(monthlyMin(M.A)); $('#av-year').textContent = fmtDur(monthlyMin(M.A) * 12);
+  const svg = $('#diag-out svg'); svg && M.worstWeak.slice(0, 3).forEach(w => { const el = $(`.node[data-id="${CSS.escape(w.id)}"]`, svg); el && el.classList.add('av-weak'); });
+  $$('#sidepanel .sp-item[data-id]').forEach(el => el.onclick = () => focusNodes([el.dataset.id]));
+  $('#av-copy').onclick = () => copyText(availReport(M), 'Availability report copied'); $('#av-md').onclick = () => downloadText(slugName(currentTitle) + '-availability-eknathalabs.md', availReport(M), 'text/markdown');
+  window._availModel = M; v33MenuState();
+}
+
+// ═════════════════════════════════════════════════════
+//  3 · WELL-ARCHITECTED RADAR
+// ═════════════════════════════════════════════════════
+const WA_PILLARS = ['Reliability', 'Security', 'Cost', 'Performance', 'Operability'];
+function waScore(data) {
+  const real = currentData; if (data) currentData = data;
+  try {
+    const A = analysisCtx(), { C, out, inn } = A, N = currentData.nodes, ev = [], lab = n => String(n.label || '').replace(/\n/g, ' ');
+    const has = re => N.some(n => re.test(lab(n))), S = { Reliability: 30, Security: 20, Cost: 70, Performance: 35, Operability: 25 };
+    const add = (p, d, t) => { S[p] += d; ev.push({ p, d: Math.round(d), t }); };
+    const core = N.filter(n => ['compute', 'data'].includes(C[n.id].tier) && !ACTOR_RE.test(lab(n).trim())), red = core.filter(n => C[n.id].redundant);
+    if (core.length) add('Reliability', 30 * red.length / core.length, `${red.length}/${core.length} core components are redundant`);
+    let surv = 0, tot = 0; core.slice(0, 40).forEach(n => { tot++; const down = new Set([n.id]); if (simEval(down, A).avail === 100) surv++; });
+    if (tot) add('Reliability', 25 * surv / tot, `${surv}/${tot} single-component failures leave every request path working`);
+    if (has(/queue|sqs|sns|kafka|event|pub\/?sub|bus|stream/i)) add('Reliability', 5, 'An async buffer decouples producers from consumers');
+    if (has(/load balanc|\balb\b|\bnlb\b|gateway|ingress|front door/i)) add('Reliability', 5, 'A load balancer or gateway fronts the services');
+    if (has(/replica|standby|backup|snapshot|failover|multi-?az/i)) add('Reliability', 5, 'Replicas / backups are drawn');
+    const F = detectAnti(), hi = F.filter(f => f.sev === 'critical' || f.sev === 'high').length; if (hi) add('Reliability', -Math.min(16, hi * 4), `${hi} high-severity anti-pattern(s)`);
+    let comp = null; try { comp = complianceChecks(); } catch (e) { }
+    if (comp && comp.length) { const r = comp.reduce((s, c) => s + (c.status === 'pass' ? 1 : c.status === 'review' ? 0.5 : 0), 0) / comp.length; add('Security', 60 * r, `Compliance mapping scores ${Math.round(r * 100)}%`); }
+    if (has(/cognito|entra|okta|auth0|keycloak|identity|\bidp\b|\bsso\b|oauth|oidc/i)) add('Security', 5, 'An identity provider is shown');
+    if (has(/vault|secret|key vault|\bkms\b|parameter store/i)) add('Security', 5, 'Secrets / key management is shown');
+    const th = detectThreats().T.filter(t => t.sev === 'high').length; if (th) add('Security', -Math.min(15, th * 1.5), `${th} high-severity threat(s) identified`);
+    let cr = null; try { cr = costReport(); } catch (e) { }
+    if (cr && cr.rows.length) { const mid = (cr.lo + cr.hi) / 2, top = cr.rows[0], share = top ? ((top.lo + top.hi) / 2) / Math.max(1, mid) : 0; if (share > 0.5 && cr.rows.length > 3) add('Cost', -10, `${top.name} is over half of the estimated spend`); if (mid / Math.max(1, N.length) > 450) add('Cost', -15, 'High average spend per component'); else add('Cost', 8, 'Spend per component is moderate'); }
+    if (has(/cdn|cloudfront|front door|cloudflare|cache|redis|memcached/i)) add('Cost', 8, 'A CDN / cache offloads expensive tiers');
+    if (has(/lambda|functions|serverless|fargate|cloud run|autoscal|asg/i)) add('Cost', 8, 'Serverless or autoscaled compute avoids idle capacity');
+    if (has(/s3|blob|bucket|object storage/i)) add('Cost', 3, 'Object storage is used for bulk data');
+    if (has(/cache|redis|memcached|elasticache/i)) add('Performance', 18, 'A cache absorbs repeat reads'); if (has(/cdn|cloudfront|front door|cloudflare|akamai/i)) add('Performance', 15, 'A CDN serves content close to users');
+    if (has(/queue|sqs|sns|kafka|event|pub\/?sub|stream/i)) add('Performance', 10, 'Async messaging keeps request paths short'); if (has(/load balanc|\balb\b|\bnlb\b|gateway|ingress/i)) add('Performance', 8, 'Load is spread across instances');
+    const depth = Math.max(0, ...N.map(n => C[n.id].depth || 0)); if (depth <= 4) add('Performance', 10, `Request depth is ${depth} hops`); else if (depth > 7) add('Performance', -10, `Request depth is ${depth} hops — latency stacks up`);
+    F.filter(f => /synchronous|shared database|god component/i.test(f.title)).slice(0, 2).forEach(f => add('Performance', -5, f.title));
+    if (has(/prometheus|grafana|cloudwatch|datadog|splunk|loki|jaeger|monitor|observ|otel|trace|metric/i)) add('Operability', 20, 'Observability is shown'); if (has(/pagerduty|alert|opsgenie|on-?call/i)) add('Operability', 8, 'Alerting / on-call is shown');
+    if (has(/github|gitlab|jenkins|actions|pipeline|argo|flux|\bci\b|\bcd\b|codepipeline/i)) add('Operability', 12, 'A CI/CD pipeline is shown'); if (has(/terraform|cloudformation|pulumi|bicep|\biac\b|helm/i)) add('Operability', 5, 'Infrastructure as code is shown');
+    if (has(/registry|\becr\b|\bacr\b|artifact/i)) add('Operability', 3, 'An artifact registry is shown'); if ((currentData.groups || []).length >= 2) add('Operability', 5, 'Boundaries make the structure legible');
+    if (N.length > 60) add('Operability', -10, `${N.length} components — hard to operate as one diagram`); else if (N.length <= 25) add('Operability', 5, 'Small enough to reason about');
+    const score = {}; WA_PILLARS.forEach(p => score[p] = clamp(Math.round(S[p]), 0, 100));
+    return { score, ev };
+  } finally { currentData = real; }
+}
+function waDraw(vec, cmp) {
+  const R = 92, cx = 130, cy = 120, pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [cx + Math.cos(a) * R * v / 100, cy + Math.sin(a) * R * v / 100]; };
+  const poly = v => WA_PILLARS.map((p, i) => pt(i, v[p]).map(n => n.toFixed(1)).join(',')).join(' ');
+  const rings = [20, 40, 60, 80, 100].map(r => `<polygon points="${WA_PILLARS.map((p, i) => pt(i, r).map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-opacity=".14"/>`).join('');
+  const axes = WA_PILLARS.map((p, i) => { const [x, y] = pt(i, 100), [lx, ly] = pt(i, 122); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity=".18"/><text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="currentColor" font-family="monospace">${p}</text><text class="wa-val" x="${lx.toFixed(1)}" y="${(ly + 14).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#4ade80" font-family="monospace">${vec[p]}</text>`; }).join('');
+  return `<svg viewBox="0 0 260 250" class="wa-svg" role="img" aria-label="Well-Architected radar">${rings}${axes}${cmp ? `<polygon points="${poly(cmp)}" fill="rgba(129,140,248,.10)" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}<polygon class="wa-poly" points="${poly(vec)}" fill="rgba(74,222,128,.22)" stroke="#4ade80" stroke-width="2"/>${WA_PILLARS.map((p, i) => { const [x, y] = pt(i, vec[p]); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#4ade80"/>`; }).join('')}<text x="130" y="244" text-anchor="middle" font-size="7.5" fill="currentColor" fill-opacity=".55" font-family="monospace">⬡ ArchLab · arch.eknathalabs.com</text></svg>`;
+}
+function waAnimate(to, cmp) {
+  const box = $('#wa-chart'); if (!box) return; const from = V33.wa.drawn || Object.fromEntries(WA_PILLARS.map(p => [p, 0])); cancelAnimationFrame(V33.wa.raf);
+  if (prefersReduced()) { box.innerHTML = waDraw(to, cmp); V33.wa.drawn = { ...to }; return; }
+  const t0 = performance.now(), step = now => { const k = Math.min(1, (now - t0) / 800), e = 1 - Math.pow(1 - k, 3), cur = {}; WA_PILLARS.forEach(p => cur[p] = Math.round(from[p] + (to[p] - from[p]) * e)); box.innerHTML = waDraw(cur, cmp); V33.wa.drawn = cur; if (k < 1) V33.wa.raf = requestAnimationFrame(step); else V33.wa.drawn = { ...to }; };
+  V33.wa.raf = requestAnimationFrame(step);
+}
+function waReport(R, base) {
+  return wmMd('Well-Architected scorecard — ' + currentTitle, `| Pillar | Score |${base ? ' Baseline |' : ''}\n|---|---|${base ? '---|' : ''}\n` + WA_PILLARS.map(p => `| ${p} | ${R.score[p]} |${base ? ' ' + base[p] + ' |' : ''}`).join('\n') + '\n\n## Evidence\n' + R.ev.map(e => `- ${e.p}: ${e.d >= 0 ? '+' : ''}${e.d} — ${e.t}`).join('\n') + '\n\nScores are transparent heuristics over what the diagram shows. They are not an AWS/Azure/GCP review.');
+}
+async function toggleRadar(force) {
+  if (!needDiagram()) return; const on = force === undefined ? V33.panel !== 'radar' : !!force; if (!on) { v33Close(); return; }
+  const R = waScore(); window._waLast = R; let cmp = V33.wa.base ? V33.wa.base.score : null;
+  v33Open('radar', '◎ WELL-ARCHITECTED RADAR', `<div id="wa-chart" class="wa-chart"></div><div class="wa-legend"><span><i style="background:#4ade80"></i>Current</span><span id="wa-lg2" style="display:${cmp ? '' : 'none'}"><i style="background:#818cf8"></i><span id="wa-lg2t">Baseline</span></span></div><div class="btn-row"><button class="v3-btn" id="wa-snap">Set current as baseline</button><select class="v3-input" id="wa-ver" aria-label="Compare with saved version"><option value="">Compare with saved version…</option></select></div>`,
+    `<div id="wa-ev">${WA_PILLARS.map(p => `<details class="sp-item sev-low" ${p === 'Reliability' ? 'open' : ''}><summary><b>${p}</b> <span class="tag" id="wa-s-${p}">${R.score[p]}</span></summary>${R.ev.filter(e => e.p === p).map(e => `<p>${e.d >= 0 ? '+' : '−'}${Math.abs(e.d)} · ${escX(e.t)}</p>`).join('') || '<p>No evidence either way.</p>'}</details>`).join('')}</div>`,
+    `<button class="v3-btn" id="wa-copy">${ic('copy')} Copy scorecard</button><button class="v3-btn" id="wa-svg">${ic('image')} Download radar</button>`);
+  V33.closers.radar = () => cancelAnimationFrame(V33.wa.raf);
+  V33.wa.drawn = null; waAnimate(R.score, cmp);
+  $('#wa-snap').onclick = () => { V33.wa.base = { score: { ...R.score }, label: 'Baseline' }; cmp = V33.wa.base.score; $('#wa-lg2').style.display = ''; $('#wa-lg2t').textContent = 'Baseline'; waAnimate(R.score, cmp); toast('Baseline set — change the diagram and reopen to see the shift'); };
+  $('#wa-copy').onclick = () => copyText(waReport(R, cmp), 'Scorecard copied');
+  $('#wa-svg').onclick = () => { let s = $('#wa-chart svg').outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="520" height="500" style="background:#0b0e14;color:#cbd5e1" '); const out = buildWatermarkedSVG(s); if (!/wm_tile/.test(out)) { toast('Watermark failed', 'err'); return; } downloadText(slugName(currentTitle) + '-radar-eknathalabs.svg', out, 'image/svg+xml'); };
+  try { const es = (await libAll()).filter(e => e.versions && e.versions.length), sel = $('#wa-ver'); if (sel && V33.panel === 'radar') { es.forEach(e => e.versions.forEach((v, i) => { const o = document.createElement('option'); o.value = e.id + ':' + i; o.textContent = `${e.title} · v${i + 1}`; sel.appendChild(o); })); sel.onchange = async () => { if (!sel.value) return; const [id, i] = sel.value.split(':'), en = await libGet(id), d = en && en.versions[+i] && en.versions[+i].d; if (!d) return; const S = waScore(cloneData(d)); cmp = S.score; $('#wa-lg2').style.display = ''; $('#wa-lg2t').textContent = `${en.title} v${+i + 1}`; WA_PILLARS.forEach(p => { const el = $('#wa-s-' + p); if (el) el.title = 'was ' + cmp[p]; }); waAnimate(R.score, cmp); }; } } catch (e) { }
+  v33MenuState();
+}
+
+// ═════════════════════════════════════════════════════
+//  4 · FAILURE SCOPE — AZ / region, RTO · RPO
+// ═════════════════════════════════════════════════════
+const SC_GLOBAL = /cloudfront|route ?53|\bcdn\b|front door|cloudflare|akamai|traffic manager|\bdns\b|global/i, SC_XREG = /\b(dr|secondary|failover|standby region|cross-?region|region ?b|region ?2|backup region)\b/i, SC_AUTO = /kubernetes|\beks\b|\baks\b|\bgke\b|\basg\b|auto ?scal|fargate|\becs\b|lambda|functions|cloud run|deployment|pod/i;
+function explicitZone(n) {
+  const gl = (n.group && (currentData.groups || []).find(g => g.id === n.group)), t = String(n.label || '') + ' ' + (gl ? gl.label : '');
+  const m = t.match(/\b(?:az|zone)[ -]?([a-c1-3])\b/i) || t.match(/\b[a-z]{2}-[a-z]+-\d([a-c])\b/i); if (!m) return null; return { a: 'a', b: 'b', c: 'c', 1: 'a', 2: 'b', 3: 'c' }[m[1].toLowerCase()] || null;
+}
+function zoneOfNode(n) {
+  const gl = (n.group && (currentData.groups || []).find(g => g.id === n.group)), t = String(n.label || '') + ' ' + (gl ? gl.label : '');
+  const m = t.match(/\b(?:az|zone)[ -]?([a-c1-3])\b/i) || t.match(/\b[a-z]{2}-[a-z]+-\d([a-c])\b/i); if (m) { const z = m[1].toLowerCase(); return { a: 'a', b: 'b', c: 'c', 1: 'a', 2: 'b', 3: 'c' }[z] || 'a'; }
+  let h = 0; for (const ch of n.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return 'abc'[h % 3];
+}
+function scopeModel(kind, A) {
+  A = A || analysisCtx(); const { C } = A, N = currentData.nodes, lab = n => String(n.label || '').replace(/\n/g, ' ');
+  const isRegion = kind === 'region', zone = kind.replace('az-', ''), hasIac = N.some(n => /terraform|cloudformation|pulumi|bicep|\biac\b/i.test(lab(n))), hasBackup = N.some(n => /backup|snapshot|replica|standby|dr\b/i.test(lab(n))), hasObs = N.some(n => C[n.id].tier === 'obs'), xreg = N.some(n => SC_XREG.test(lab(n)));
+  const down = new Set(), degr = new Set(); const info = {};
+  N.forEach(n => {
+    const c = C[n.id], L = lab(n); if (ACTOR_RE.test(L.trim()) || c.tier === 'obs') return;
+    const global = SC_GLOBAL.test(L), cross = SC_XREG.test(L);
+    if (isRegion) { if (!global && !cross) down.add(n.id); return; }
+    if (global) return; const ez = explicitZone(n); if (ez) { if (ez === zone) down.add(n.id); return; } if (c.redundant) { degr.add(n.id); return; } if (zoneOfNode(n) === zone) down.add(n.id);
+  });
+  const rtoOf = (n) => {
+    const c = C[n.id], L = lab(n), stat = c.stateful && c.tier === 'data';
+    if (isRegion) { if (xreg) return { rto: stat ? 30 : 15, rpo: stat ? (hasBackup ? 5 : 60) : 0, why: 'cross-region standby takes over' }; if (stat) return { rto: hasIac ? 240 : 720, rpo: hasBackup ? 60 : 1440, why: 'rebuild in another region and restore the last backup' }; return { rto: hasIac ? 45 : 240, rpo: 0, why: hasIac ? 'redeploy from infrastructure-as-code' : 'rebuild by hand — no IaC shown' }; }
+    if (stat && N.some(x => x.id !== n.id && !down.has(x.id) && /standby|replica|secondary/i.test(lab(x)))) return { rto: 2, rpo: 0, why: 'a standby / replica in a surviving zone is promoted' };
+    if (stat) return { rto: hasBackup ? 60 : 180, rpo: hasBackup ? 15 : 1440, why: hasBackup ? 'restore from snapshot / replica' : 'restore from the last daily backup' };
+    if (SC_AUTO.test(L)) return { rto: 3, rpo: 0, why: 'orchestrator reschedules into a healthy zone' };
+    return { rto: 20, rpo: 0, why: 'relaunch from image — manual or scripted' };
+  };
+  const rec = {}; down.forEach(id => { const r = rtoOf(nodeById(id)); r.rto += hasObs ? 1 : 10; rec[id] = r; });
+  const A2 = { ...A, C: Object.fromEntries(Object.entries(A.C).map(([k, v]) => [k, down.has(k) ? { ...v, redundant: false } : v])) };
+  const ev = []; const times = [...new Set(Object.values(rec).map(r => r.rto))].sort((a, b) => a - b);
+  const evalAt = (t) => { const still = new Set([...down].filter(id => rec[id].rto > t)); const r = simEval(still, A2); degr.forEach(id => { if (r.st[id] === 'ok') r.st[id] = 'degraded'; }); return r; };
+  const r0 = evalAt(-1);
+  ev.push({ t: 0, label: isRegion ? 'Region goes dark' : `Zone ${zone.toUpperCase()} fails`, ids: [...down], avail: r0.avail });
+  times.forEach(t => { const ids = [...down].filter(id => rec[id].rto === t), r = evalAt(t); ev.push({ t, label: `Recovered: ${ids.slice(0, 3).map(labelOf).join(', ')}${ids.length > 3 ? ' +' + (ids.length - 3) : ''}`, ids, avail: r.avail }); });
+  const worstRto = Math.max(0, ...Object.values(rec).map(r => r.rto)), worstRpo = Math.max(0, ...Object.values(rec).map(r => r.rpo));
+  return { kind, down, degr, rec, ev, evalAt, worstRto, worstRpo, outage: r0.avail, hasObs, startAvail: r0.avail };
+}
+function scopePaint(step) {
+  const svg = $('#diag-out svg'); if (!svg) return; const M = V33.scope.model; if (!M) return; const e = M.ev[step], r = M.evalAt(e.t === 0 ? -1 : e.t), pos = window._lastPositions || {};
+  $$('.node', svg).forEach(n => { n.classList.remove('st-dead', 'st-down', 'st-degraded', 'sc-rec'); const s = r.st[n.dataset.id]; if (s && s !== 'ok') n.classList.add('st-' + s); if (step > 0 && M.rec[n.dataset.id] && M.rec[n.dataset.id].rto === e.t) { n.classList.add('sc-rec'); } });
+  $$('.edge', svg).forEach(x => { const a = r.st[x.dataset.from], b = r.st[x.dataset.to]; x.classList.toggle('dead', a === 'dead' || a === 'down' || b === 'dead' || b === 'down'); });
+  $$('.scx', svg).forEach(x => x.remove());
+  Object.entries(r.st).forEach(([id, s], i) => { if (s !== 'dead') return; const p = pos[id]; if (!p) return; const g = svgEl('g', { class: 'simx scx' }); g.style.setProperty('--rd', i * 30 + 'ms'); g.innerHTML = `<circle cx="${p.x}" cy="${p.y}" r="12" fill="#f87171" opacity=".92"/><path d="M${p.x - 4} ${p.y - 4}l8 8M${p.x + 4} ${p.y - 4}l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`; svg.appendChild(g); });
+  V33.scope.step = step; const b = $('#sc-bar i'); if (b) b.style.width = r.avail + '%';
+  const info = $('#sc-now'); if (info) info.innerHTML = `<b>${e.t === 0 ? 'T+0' : 'T+' + fmtDur(e.t)}</b> · ${escX(e.label)} · <b style="color:${r.avail >= 95 ? '#4ade80' : r.avail >= 60 ? '#fbbf24' : '#f87171'}">${r.avail}%</b> of request paths working`;
+  $$('#sc-events .sp-item').forEach((el, i) => el.classList.toggle('now', i === step));
+  window._scopeState = { step, avail: r.avail, st: r.st };
+}
+function scopeClear() { const svg = $('#diag-out svg'); if (!svg) return; $$('.scx', svg).forEach(x => x.remove()); $$('.node', svg).forEach(n => n.classList.remove('st-dead', 'st-down', 'st-degraded', 'sc-rec')); $$('.edge.dead', svg).forEach(e => e.classList.remove('dead')); }
+function scopeReport(M) {
+  return wmMd('Failure scope — ' + currentTitle, `Scenario: **${M.kind === 'region' ? 'whole region lost' : 'availability zone ' + M.kind.slice(-1).toUpperCase() + ' lost'}**. Request paths working at T+0: **${M.outage}%**. Worst RTO **${fmtDur(M.worstRto)}**, worst RPO **${M.worstRpo ? fmtDur(M.worstRpo) : 'zero'}**.\n\n| Time | Event | Paths working |\n|---|---|---|\n` + M.ev.map(e => `| ${e.t === 0 ? 'T+0' : 'T+' + fmtDur(e.t)} | ${e.label} | ${e.avail}% |`).join('\n') + '\n\n## Per component\n' + Object.entries(M.rec).map(([id, r]) => `- ${labelOf(id)}: RTO ${fmtDur(r.rto)}, RPO ${r.rpo ? fmtDur(r.rpo) : 'zero'} — ${r.why}`).join('\n') + '\n\nZones are inferred (labels, else spread deterministically) and recovery times are rules of thumb — validate against your runbooks.');
+}
+function toggleScope(force, kind) {
+  if (!needDiagram()) return; const on = force === undefined ? V33.panel !== 'scope' : !!force; if (!on) { v33Close(); return; }
+  const S = V33.scope; if (kind) S.kind = kind;
+  const build = () => {
+    const M = scopeModel(S.kind); S.model = M; S.step = 0; clearInterval(S.playT);
+    const sum = `<div class="btn-row"><select class="v3-input" id="sc-kind" aria-label="Failure scope">${[['az-a', 'Availability zone A'], ['az-b', 'Availability zone B'], ['az-c', 'Availability zone C'], ['region', 'Entire region']].map(([v, t]) => `<option value="${v}" ${S.kind === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div class="sim-stats"><div class="sim-stat"><b style="color:#f87171">${M.down.size}</b><span>components lost</span></div><div class="sim-stat"><b style="color:#fbbf24">${fmtDur(M.worstRto)}</b><span>worst RTO</span></div><div class="sim-stat"><b style="color:#818cf8">${M.worstRpo ? fmtDur(M.worstRpo) : '0'}</b><span>worst RPO</span></div></div>
+      <div class="sim-bar" id="sc-bar"><i style="width:100%"></i></div><div id="sc-now" style="font-size:11.5px;margin:6px 0"></div>
+      <div class="sc-scrub"><button class="v3-btn" id="sc-play" aria-label="Play recovery timeline">▶</button><input type="range" id="sc-range" min="0" max="${M.ev.length - 1}" value="0" aria-label="Recovery timeline"></div>`;
+    const items = `<div id="sc-events">${M.ev.map((e, i) => `<div class="sp-item sev-${i === 0 ? 'critical' : 'good'}" data-i="${i}" tabindex="0" role="button"><h4>${e.t === 0 ? 'T+0' : 'T+' + fmtDur(e.t)}<span class="tag">${e.avail}%</span></h4><p>${escX(e.label)}</p></div>`).join('')}</div>` +
+      (Object.keys(M.rec).length ? '<div class="sp-item sev-medium"><h4>Recovery objectives</h4>' + Object.entries(M.rec).slice(0, 8).map(([id, r]) => `<p><b>${escX(labelOf(id))}</b> — RTO ${fmtDur(r.rto)} · RPO ${r.rpo ? fmtDur(r.rpo) : 'zero'}<br><span style="color:var(--text3)">${escX(r.why)}</span></p>`).join('') + '</div>' : '<div class="sp-item sev-good"><h4>Nothing is lost</h4><p>Every component survives this scope.</p></div>');
+    v33Open('scope', '⛯ FAILURE SCOPE', sum, items, `<button class="v3-btn" id="sc-copy">${ic('copy')} Copy report</button><button class="v3-btn" id="sc-md">${ic('save')} Download report</button>`);
+    V33.closers.scope = () => { clearInterval(S.playT); scopeClear(); };
+    $('#sc-kind').onchange = e => { S.kind = e.target.value; build(); };
+    $('#sc-range').oninput = e => { clearInterval(S.playT); scopePaint(+e.target.value); };
+    $$('#sc-events .sp-item').forEach(el => el.onclick = () => { $('#sc-range').value = el.dataset.i; scopePaint(+el.dataset.i); });
+    $('#sc-play').onclick = () => { clearInterval(S.playT); let k = 0; $('#sc-range').value = 0; scopePaint(0); S.playT = setInterval(() => { k++; $('#sc-range').value = k; scopePaint(k); if (k >= M.ev.length - 1) clearInterval(S.playT); }, prefersReduced() ? 120 : 1100); };
+    $('#sc-copy').onclick = () => copyText(scopeReport(M), 'Failure-scope report copied'); $('#sc-md').onclick = () => downloadText(slugName(currentTitle) + '-failure-scope-eknathalabs.md', scopeReport(M), 'text/markdown');
+    scopePaint(0); v33MenuState();
+  };
+  build();
+}
+
+// ═════════════════════════════════════════════════════
+//  5 · PLAN DRIFT — terraform plan JSON overlay
+// ═════════════════════════════════════════════════════
+function planParse(text) {
+  let j; try { j = JSON.parse(text); } catch (e) { throw new Error('That is not JSON — run: terraform show -json tfplan > plan.json'); }
+  if (!j || (!Array.isArray(j.resource_changes) && !Array.isArray(j.resource_drift))) throw new Error('No resource_changes found — this is not `terraform show -json` plan output');
+  const kind = a => { a = (a || []).join(','); return a === 'create' ? 'create' : a === 'update' ? 'update' : a === 'delete' ? 'delete' : /delete.*create|create.*delete/.test(a) ? 'replace' : a === 'no-op' || a === 'read' || !a ? 'none' : 'update'; };
+  const ch = (j.resource_changes || []).map(r => ({ addr: r.address, type: r.type, name: r.name || (r.address || '').split('.').pop(), mode: r.mode, kind: kind(r.change && r.change.actions) })).filter(r => r.mode !== 'data');
+  const dr = (j.resource_drift || []).map(r => ({ addr: r.address, type: r.type, name: r.name || (r.address || '').split('.').pop(), kind: 'drift' })).filter(r => r.type);
+  return { json: j, changes: ch, drift: dr, counts: ch.reduce((m, c) => { m[c.kind] = (m[c.kind] || 0) + 1; return m; }, {}) };
+}
+function fromTfPlan(P) {
+  const used = new Set(), nodes = [], idOf = {}, edges = [], j = P.json;
+  P.changes.filter(c => c.type && !TF_NOISE.test(c.type) && !TF_GROUP[c.type]).slice(0, IMP_MAX_NODES).forEach(c => {
+    const id = impId(c.type + '_' + c.name, used); idOf[c.type + '.' + c.name] = id;
+    nodes.push({ id, label: (TF_LABEL[c.type] || titleCase(c.type.replace(/^(aws|azurerm|google|kubernetes|helm|docker)_/, ''))) + '\n' + c.name, color: '#7b42f6', ...(/(_db_instance|_rds_cluster|_dynamodb|_sql_|_cosmosdb|_redis|_elasticache|_efs|_s3_bucket|storage_account|_storage_bucket)/.test(c.type) ? { stateful: true } : {}) });
+  });
+  const refsOf = (o, acc) => { if (!o || typeof o !== 'object') return acc; if (Array.isArray(o.references)) o.references.forEach(r => { const m = String(r).match(/([a-z][a-z0-9]*_[a-z0-9_]+)\.([A-Za-z0-9_-]+)/); if (m) acc.add(m[1] + '.' + m[2]); }); Object.values(o).forEach(v => refsOf(v, acc)); return acc; };
+  const walk = m => { (m.resources || []).forEach(r => { const from = idOf[r.type + '.' + r.name]; if (!from) return; refsOf(r.expressions, new Set()).forEach(k => { const to = idOf[k]; if (to && to !== from && !edges.some(e => e.from === from && e.to === to)) edges.push({ from, to, label: '' }); }); }); (m.module_calls ? Object.values(m.module_calls) : []).forEach(mc => mc.module && walk(mc.module)); (m.child_modules || []).forEach(walk); };
+  try { walk(((j.configuration || {}).root_module) || {}); } catch (e) { }
+  if (!nodes.length) throw new Error('The plan only contains networking / IAM resources — nothing to draw');
+  const top = {}; nodes.forEach(n => { const p = (P.changes.find(c => idOf[c.type + '.' + c.name] === n.id) || {}).type || ''; const k = p.split('_')[0]; top[k] = (top[k] || 0) + 1; });
+  const t = Object.entries(top).sort((a, b) => b[1] - a[1])[0];
+  return { title: 'Terraform Plan', platform: t ? ({ aws: 'aws', azurerm: 'azure', google: 'gcp', kubernetes: 'k8s' }[t[0]] || 'tf') : 'tf', nodes, edges, groups: [] };
+}
+function planMatch(P) {
+  const N = currentData.nodes, map = {}, norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const all = [...P.changes, ...P.drift];
+  all.forEach(c => {
+    const key = norm(c.type + '_' + c.name), nm = norm(c.name); let hit = N.find(n => norm(n.id) === key || norm(n.id).endsWith(key));
+    if (!hit && nm) hit = N.find(n => { const l = String(n.label || '').split('\n'); return l.length > 1 && norm(l[l.length - 1]) === nm; });
+    if (!hit && nm.length > 3) hit = N.find(n => norm(n.id).includes(nm) || norm(n.label).includes(nm));
+    c.node = hit ? hit.id : null; if (hit && !map[hit.id]) map[hit.id] = c; else if (hit && c.kind !== 'none' && (map[hit.id].kind === 'none')) map[hit.id] = c;
+  });
+  return map;
+}
+function planApply() {
+  const P = V33.plan; if (!P) return; const map = P.map, ids = k => Object.entries(map).filter(([, c]) => c.kind === k).map(([id]) => id), set = new Set(Object.keys(map));
+  const created = new Set(ids('create').concat(ids('replace')));
+  diffState = { added: ids('create'), changed: ids('update').concat(ids('drift')), removed: [], addedEdges: currentData.edges.filter(e => created.has(e.from) || created.has(e.to)), removedEdges: [], aNodes: new Map() };
+  paintDiff(); const svg = $('#diag-out svg'); if (!svg) return;
+  $$('.plan-anim', svg).forEach(n => n.classList.remove('plan-anim'));
+  ids('delete').forEach(id => { const el = $(`.node[data-id="${CSS.escape(id)}"]`, svg); el && el.classList.add('diff-del'); });
+  ids('replace').forEach(id => { const el = $(`.node[data-id="${CSS.escape(id)}"]`, svg); el && el.classList.add('diff-rep'); });
+  ids('drift').forEach(id => { const el = $(`.node[data-id="${CSS.escape(id)}"]`, svg); el && el.classList.add('diff-drift'); });
+  let i = 0; $$('.node', svg).forEach(n => { if (set.has(n.dataset.id) && map[n.dataset.id].kind !== 'none') { n.style.setProperty('--pd', (i++ * 70) + 'ms'); n.classList.add('plan-anim'); } });
+  $$('.edge', svg).forEach(e => { e.classList.toggle('diff-del', ids('delete').includes(e.dataset.from) || ids('delete').includes(e.dataset.to)); });
+}
+function planClear() { const svg = $('#diag-out svg'); if (svg) $$('.diff-del,.diff-rep,.diff-drift,.plan-anim', svg).forEach(e => e.classList.remove('diff-del', 'diff-rep', 'diff-drift', 'plan-anim')); diffState = null; try { paintDiff(); } catch (e) { } }
+function planReport(P) {
+  const L = { create: 'create', update: 'update in place', delete: 'destroy', replace: 'replace (destroy + create)', none: 'no change', drift: 'drifted outside Terraform' };
+  return wmMd('Terraform plan impact — ' + currentTitle, `Plan: ${Object.entries(P.counts).filter(([k]) => k !== 'none').map(([k, v]) => v + ' ' + k).join(', ') || 'no changes'}${P.drift.length ? `; ${P.drift.length} resource(s) drifted outside Terraform` : ''}.\n\n| Resource | Action | In diagram |\n|---|---|---|\n` + [...P.changes, ...P.drift].filter(c => c.kind !== 'none').map(c => `| ${c.addr} | ${L[c.kind]} | ${c.node ? labelOf(c.node) : '—'} |`).join('\n'));
+}
+function planDrift(text, name) {
+  const P = planParse(text); let drew = false;
+  if (!currentData) { const d = fromTfPlan(P); loadDiagramObject({ diagram: d, title: d.title, platform: d.platform, layoutDir: 'LR' }, 'IMPORT'); drew = true; }
+  else if (!currentData.nodes.length) throw new Error('The diagram is empty');
+  P.map = planMatch(P); V33.plan = P;
+  if (drew || !Object.keys(P.map).length) { const unmatched = P.changes.filter(c => !c.node && c.kind !== 'none').length; if (!drew && unmatched === P.changes.filter(c => c.kind !== 'none').length) { /* nothing overlaps */ } }
+  const cnt = P.counts, row = (k, t, col) => cnt[k] ? `<div class="sim-stat"><b style="color:${col}">${cnt[k]}</b><span>${t}</span></div>` : '';
+  const un = [...P.changes, ...P.drift].filter(c => !c.node && c.kind !== 'none' && !TF_NOISE.test(c.type || '') && !TF_GROUP[c.type || '']);
+  v33Open('plan', '△ PLAN DRIFT', `<div class="sim-stats">${row('create', 'to add', '#34d399')}${row('update', 'to change', '#f5b82e')}${row('delete', 'to destroy', '#f87171')}${row('replace', 'to replace', '#c084fc')}${P.drift.length ? `<div class="sim-stat"><b style="color:#94a3b8">${P.drift.length}</b><span>drifted</span></div>` : ''}</div><div style="margin-top:6px;font-size:11px;color:var(--text3)">${escX(name || 'plan.json')} overlaid on the diagram. Green = add · amber = change · red = destroy · violet = replace · dashed = drifted outside Terraform.</div>`,
+    [...P.changes, ...P.drift].filter(c => c.kind !== 'none' && c.node).map(c => `<div class="sp-item sev-${{ create: 'good', update: 'medium', delete: 'critical', replace: 'high', drift: 'low' }[c.kind]}" data-id="${escX(c.node)}" tabindex="0" role="button"><h4>${escX(labelOf(c.node))}<span class="tag">${c.kind}</span></h4><p>${escX(c.addr)}</p></div>`).join('') +
+    (un.length ? `<div class="sp-item sev-low"><h4>${un.length} resource(s) not in the diagram</h4><p>${un.slice(0, 8).map(c => escX(c.addr) + ' (' + c.kind + ')').join('<br>')}</p></div>` : '') || '<div class="sp-item sev-good"><h4>No changes</h4><p>The plan changes nothing that the diagram shows.</p></div>',
+    `<button class="v3-btn" id="pl-copy">${ic('copy')} Copy impact report</button><button class="v3-btn" id="pl-md">${ic('save')} Download report</button>`);
+  V33.closers.plan = () => { V33.plan = null; planClear(); };
+  $$('#sidepanel .sp-item[data-id]').forEach(el => el.onclick = () => focusNodes([el.dataset.id]));
+  $('#pl-copy').onclick = () => copyText(planReport(P), 'Impact report copied'); $('#pl-md').onclick = () => downloadText(slugName(currentTitle) + '-plan-impact-eknathalabs.md', planReport(P), 'text/markdown');
+  planApply(); v33MenuState(); toast(drew ? 'Drew the plan, then overlaid its changes' : 'Plan overlaid on the diagram', 'info', 3500);
+  return P;
+}
+function openPlanDrift() {
+  let f = $('#plan-file'); if (!f) { f = document.createElement('input'); f.type = 'file'; f.id = 'plan-file'; f.accept = '.json,application/json'; f.hidden = true; document.body.appendChild(f); f.onchange = () => { const file = f.files[0]; f.value = ''; if (!file) return; if (file.size > 12e6) { toast('That file is over 12 MB', 'err'); return; } const r = new FileReader(); r.onload = () => { try { planDrift(String(r.result), file.name); } catch (e) { toast(e.message, 'err', 6000); } }; r.readAsText(file); }; }
+  f.click();
+}
+
+// ═════════════════════════════════════════════════════
+//  6 · C4 SEMANTIC ZOOM
+// ═════════════════════════════════════════════════════
+const C4_EXT = /third[- ]party|external|stripe|paypal|twilio|sendgrid|saas|slack|github|salesforce|smtp|sms|payment gateway|partner/i;
+function c4Roots() { const G = currentData.groups || [], by = Object.fromEntries(G.map(g => [g.id, g])), root = id => { let g = by[id], guard = 0; while (g && g.parent && by[g.parent] && guard++ < 12) g = by[g.parent]; return g ? g.id : null; }; return { by, root }; }
+function c4Derive(level, exp) {
+  const { by, root } = c4Roots(), N = currentData.nodes, E = currentData.edges, A = analysisCtx(), rep = {}, nodes = [], mem = {};
+  const isActor = n => ACTOR_RE.test(String(n.label || '').trim()) || (!A.inn[n.id].length && A.C[n.id].tier === 'edge' && /user|client|browser|mobile|internet/i.test(n.label));
+  const isExt = n => !isActor(n) && !n.group && C4_EXT.test(String(n.label || ''));
+  const add = (id, label, color, members, extra) => { nodes.push({ id, label, color: color || '#5b8def', ...(extra || {}) }); mem[id] = members; members.forEach(m => rep[m] = id); };
+  let groups = [];
+  if (level === 1) {
+    N.filter(n => isActor(n) || isExt(n)).forEach(n => add(n.id, n.label, n.color, [n.id]));
+    add('c4_sys', `${currentTitle}\n[software system · ${N.length} components]`, '#5b8def', N.filter(n => !rep[n.id]).map(n => n.id), { c4: 'system' });
+  } else {
+    const keep = n => isActor(n) || isExt(n), ungrouped = N.filter(n => !n.group && !keep(n));
+    N.filter(keep).forEach(n => add(n.id, n.label, n.color, [n.id]));
+    const byRoot = {}; N.filter(n => n.group && !keep(n)).forEach(n => { const r = root(n.group) || n.group; (byRoot[r] = byRoot[r] || []).push(n.id); });
+    Object.entries(byRoot).forEach(([gid, ids]) => {
+      if (exp.has(gid)) { const g = by[gid]; groups.push({ ...g, parent: undefined }); ids.forEach(id => { const n = nodeById(id); add(id, n.label, n.color, [id], { group: gid }); }); }
+      else add('c4g_' + gid, `${by[gid] ? by[gid].label : gid}\n(${ids.length} component${ids.length === 1 ? '' : 's'})`, (by[gid] && by[gid].color) || '#5b8def', ids, { c4: 'container', gid });
+    });
+    if (ungrouped.length > 12) { const tiers = {}; ungrouped.forEach(n => (tiers[A.C[n.id].tier] = tiers[A.C[n.id].tier] || []).push(n.id)); Object.entries(tiers).forEach(([t, ids]) => { if (exp.has('t_' + t)) ids.forEach(id => { const n = nodeById(id); add(id, n.label, n.color, [id]); }); else add('c4t_' + t, `${({ edge: 'Edge tier', compute: 'Compute tier', data: 'Data tier', obs: 'Observability', security: 'Security' })[t] || t}\n(${ids.length} components)`, '#64748b', ids, { c4: 'container', gid: 't_' + t }); }); }
+    else ungrouped.forEach(n => add(n.id, n.label, n.color, [n.id]));
+  }
+  const seen = new Map(), edges = [];
+  E.forEach(e => { const a = rep[e.from], b = rep[e.to]; if (!a || !b || a === b) return; const k = a + '>' + b; if (seen.has(k)) { seen.get(k).n++; return; } const o = { from: a, to: b, label: '', n: 1 }; seen.set(k, o); edges.push(o); });
+  edges.forEach(e => { e.label = e.n > 1 ? e.n + ' links' : ''; delete e.n; });
+  if (level === 1) { const sys = 'c4_sys'; edges.forEach(e => { }); }
+  return { title: currentTitle + (level === 1 ? ' — System context' : ' — Containers'), platform, nodes, edges, groups, layout: layoutDir, _rep: rep, _mem: mem, _level: level };
+}
+function c4Render(prevPos, prevRep) {
+  const d = c4Derive(V33.c4.level, V33.c4.exp); V33.c4.data = d; window._noEnter = true;
+  try { $('#diag-out').innerHTML = renderSVG(d); } finally { window._noEnter = false; }
+  const svg = $('#diag-out svg'); if (svg) svg.style.width = (zoomLevel * 100) + '%';
+  if (prevPos && !prefersReduced()) {
+    const before = { n: {}, g: {} };
+    d.nodes.forEach(n => { const mem = d._mem[n.id] || [n.id], pts = mem.map(m => prevPos[prevRep && prevRep[m] ? prevRep[m] : m] || prevPos[m]).filter(Boolean); if (pts.length) before.n[n.id] = { x: pts.reduce((s, p) => s + p.x, 0) / pts.length, y: pts.reduce((s, p) => s + p.y, 0) / pts.length }; });
+    morphFrom(before);
+  }
+  c4Bind(); $('#code-out') && ($('#code-out').textContent = generateDSL(d, currentTitle, platform)); renderMinimap && renderMinimap();
+  const lv = $('#c4-lvl'); if (lv) lv.textContent = V33.c4.level === 1 ? 'Level 1 · System context' : V33.c4.exp.size ? 'Level 2 · Containers (expanded: ' + V33.c4.exp.size + ')' : 'Level 2 · Containers';
+  $$('#c4bar [data-l]').forEach(b => b.classList.toggle('on', +b.dataset.l === V33.c4.level));
+  window._a11yAnnounce && window._a11yAnnounce(`C4 view: ${d.nodes.length} elements`);
+}
+function c4Bind() {
+  const svg = $('#diag-out svg'); if (!svg) return; const d = V33.c4.data;
+  $$('.node', svg).forEach(n => {
+    const nd = d.nodes.find(x => x.id === n.dataset.id); if (!nd) return; n.style.cursor = nd.c4 ? 'zoom-in' : 'default';
+    n.setAttribute('role', 'button'); n.setAttribute('tabindex', '0'); n.setAttribute('aria-label', String(nd.label).replace(/\n/g, ' ') + (nd.c4 ? ' — activate to zoom in' : ''));
+    const go = ev => { ev && ev.stopPropagation(); if (nd.c4 === 'system') c4Set(2); else if (nd.c4 === 'container') { c4Expand(nd.gid); } else toast(String(nd.label).replace(/\n/g, ' ') + ' — switch to Detail for the full component view', 'info', 2500); };
+    n.onclick = go; n.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); } };
+  });
+  $$('.grp', svg).forEach(g => { g.style.cursor = 'zoom-out'; g.onclick = () => { const gid = g.dataset.gid; if (V33.c4.exp.has(gid)) c4Collapse(gid); }; });
+}
+function c4Snapshot() { return { pos: JSON.parse(JSON.stringify(window._lastPositions || {})), rep: V33.c4.data ? V33.c4.data._rep : null }; }
+function c4Expand(gid) { const s = c4Snapshot(); V33.c4.exp.add(gid); c4Render(s.pos, s.rep); }
+function c4Collapse(gid) { const s = c4Snapshot(); V33.c4.exp.delete(gid); c4Render(s.pos, s.rep); }
+function c4Set(level) {
+  if (!currentData) return; level = +level;
+  if (level >= 3) { c4Exit(); return; }
+  const s = V33.c4.active ? c4Snapshot() : { pos: JSON.parse(JSON.stringify(window._lastPositions || {})), rep: null };
+  if (!V33.c4.active) { closeAllPanels(true); exitModes(''); try { if (selection) select(null); } catch (e) { } if (editMode) setEditMode(false); }
+  if (level === 1) V33.c4.exp.clear();
+  V33.c4.active = true; V33.c4.level = level; document.body.classList.add('c4-on'); c4BarShow(true);
+  c4Render(s.pos, s.rep);
+  if (!V33.c4.fitting) { V33.c4.fitting = true; zoomFit(); V33.c4.fitting = false; }
+}
+function c4Exit(quiet) {
+  if (!V33.c4.active) return; const s = c4Snapshot(); V33.c4.active = false; V33.c4.level = 3; V33.c4.exp.clear(); document.body.classList.remove('c4-on'); c4BarShow(false);
+  const d = V33.c4.data; V33.c4.data = null;
+  window._noEnter = true; try { $('#diag-out').innerHTML = renderSVG(currentData); } finally { window._noEnter = false; }
+  if (!prefersReduced() && !quiet) { const before = { n: {}, g: {} }; currentData.nodes.forEach(n => { const r = d && d._rep[n.id]; if (r && s.pos[r]) before.n[n.id] = s.pos[r]; else if (s.pos[n.id]) before.n[n.id] = s.pos[n.id]; }); morphFrom(before); }
+  attachNodeClickHandlers(); $('#code-out') && ($('#code-out').textContent = generateDSL(currentData, currentTitle, platform));
+}
+function c4BarShow(on) {
+  let b = $('#c4bar');
+  if (!b) { b = document.createElement('div'); b.id = 'c4bar'; b.className = 'c4bar'; b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', 'C4 semantic zoom'); b.innerHTML = `<span class="c4-tag">C4</span><button data-l="1" class="c4-b">1 · Context</button><button data-l="2" class="c4-b">2 · Containers</button><button data-l="3" class="c4-b">3 · Detail</button><span id="c4-lvl" class="c4-lvl" aria-live="polite"></span><label class="c4-auto"><input type="checkbox" id="c4-auto"> zoom changes level</label><button class="c4-x" id="c4-x" aria-label="Close C4 view">${ic('close')}</button>`; $('#view-diagram').appendChild(b); $$('.c4-b', b).forEach(x => x.onclick = () => c4Set(+x.dataset.l)); $('#c4-x', b).onclick = () => c4Exit(); $('#c4-auto', b).onchange = e => { V33.c4.auto = e.target.checked; }; }
+  b.classList.toggle('open', on); if (!on) V33.c4.auto = false; const a = $('#c4-auto'); if (a && !on) a.checked = false;
+}
+function toggleC4() { if (!needDiagram()) return; if (V33.c4.active) c4Exit(); else c4Set(2); }
+{
+  const _ach = attachNodeClickHandlers;
+  attachNodeClickHandlers = function () {
+    if (V33.c4.active && V33.c4.data) { const svg = $('#diag-out svg'); if (svg) { svg.style.width = (zoomLevel * 100) + '%'; c4Bind(); } return; }
+    _ach.apply(this, arguments); v33Repaint();
+  };
+  const _za = zoomAt;
+  zoomAt = function () { const r = _za.apply(this, arguments); if (V33.c4.active && V33.c4.auto && !V33.c4.fitting) { const L = zoomLevel < 0.55 ? 1 : zoomLevel < 0.9 ? 2 : 3; if (L !== V33.c4.level) c4Set(L); } return r; };
+  const _sm = setEditMode; setEditMode = function (on) { if (V33.c4.active && on) { toast('Editing is off in C4 view — switch to Detail first', 'info'); return; } return _sm.apply(this, arguments); };
+  const _ess = exportSvgString;
+  exportSvgString = function (forPrint) { if (V33.c4.active && V33.c4.data) { const real = currentData, d = V33.c4.data; currentData = d; try { return _ess(forPrint); } finally { currentData = real; } } return _ess(forPrint); };
+}
+function v33Repaint() {
+  try { if (V33.load.on) loadPaint(); if (V33.plan) planApply(); if (V33.panel === 'scope' && V33.scope.model) scopePaint(V33.scope.step); if (V33.panel === 'avail') { const svg = $('#diag-out svg'), M = window._availModel; svg && M && M.worstWeak.slice(0, 3).forEach(w => { const el = $(`.node[data-id="${CSS.escape(w.id)}"]`, svg); el && el.classList.add('av-weak'); }); } } catch (e) { console.warn('v33 repaint', e); }
+}
+
+// ═════════════════════════════════════════════════════════════════
+//  ArchLab v3.3 — animx.js: backpressure, story recorder, cinematic present, chaos game,
+//  organic layout, keyboard + screen-reader mode, large-diagram mode, animated exports,
+//  and the export-watermark safety net (every file that leaves the app is stamped)
+// ═════════════════════════════════════════════════════════════════
+Object.assign(V33, {
+  big: false, bigForce: false, cine: true, kb: { on: false, id: null },
+  story: { frames: [], playing: false, t: 0 }, chaos: { on: false },
+  exportLog: [], wmCanvasStamps: 0,
+});
+
+// ── screen-reader live region ──
+function a11yAnnounce(t) {
+  let r = $('#a11y-live'); if (!r) { r = document.createElement('div'); r.id = 'a11y-live'; r.className = 'sr-only'; r.setAttribute('role', 'status'); r.setAttribute('aria-live', 'polite'); document.body.appendChild(r); }
+  r.textContent = ''; setTimeout(() => { r.textContent = String(t); }, 30); window._lastAnnounce = String(t);
+}
+window._a11yAnnounce = a11yAnnounce;
+
+// ═════════════════════════════════════════════════════
+//  WATERMARK — canvas stamp + safety net for text/file exports
+// ═════════════════════════════════════════════════════
+function stampCanvas(ctx, W, H, sc) {
+  sc = sc || 1; const bw = 190 * sc, bh = 29 * sc, bx = W - bw - 10 * sc, by = H - bh - 10 * sc;
+  ctx.save(); ctx.fillStyle = 'rgba(8,10,15,0.82)'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 6 * sc); else ctx.rect(bx, by, bw, bh); ctx.fill();
+  ctx.fillStyle = '#4ade80'; ctx.fillRect(bx, by, bw, 3 * sc); ctx.textBaseline = 'alphabetic';
+  ctx.font = `bold ${8 * sc}px monospace`; ctx.fillText('⬡ ArchLab', bx + 9 * sc, by + 14 * sc);
+  ctx.fillStyle = '#9aa7c7'; ctx.font = `${7 * sc}px monospace`; ctx.fillText('arch.eknathalabs.com', bx + 9 * sc, by + 24 * sc);
+  ctx.translate(W / 2, H / 2); ctx.rotate(-25 * Math.PI / 180); ctx.globalAlpha = .07; ctx.fillStyle = '#4ade80'; ctx.font = `bold ${Math.min(W, H) * .06}px monospace`; ctx.textAlign = 'center'; ctx.fillText('eknathalabs.com', 0, 0);
+  ctx.restore(); V33.wmCanvasStamps++;
+}
+const WM_EXT_HASH = /\.(tf|ya?ml|sh|py|toml|ini|conf|env|dockerfile|hcl|bicep)$/i, WM_EXT_SLASH = /\.(js|ts|go|java|cs|json5)$/i;
+function ensureWm(name, text, mime) {
+  text = String(text); if (/eknathalabs/i.test(text) && /ArchLab/i.test(text)) return text;
+  const n = String(name || '').toLowerCase(), line = '⬡ ' + WM_LINE;
+  if (/\.json$/.test(n) || /json/.test(mime || '')) { try { const o = JSON.parse(text); if (o && typeof o === 'object' && !Array.isArray(o)) { o._watermark = line; return JSON.stringify(o, null, 2); } } catch (e) { } return text + '\n'; }
+  if (/\.svg$/.test(n) || /svg/.test(mime || '')) { try { return buildWatermarkedSVG(text); } catch (e) { return text; } }
+  if (/\.html?$/.test(n) || /html/.test(mime || '')) { const foot = `<div style="position:fixed;right:8px;bottom:8px;font:11px monospace;color:#4ade80;background:rgba(8,10,15,.8);padding:4px 8px;border-radius:5px">${line}</div>`; return /<\/body>/i.test(text) ? text.replace(/<\/body>(?![\s\S]*<\/body>)/i, foot + '</body>') : text + foot; }
+  if (/\.(mmd|mermaid)$/.test(n)) return `%% ${line}\n` + text + `\n%% ${line}\n`;
+  if (WM_EXT_HASH.test(n)) return `# ${line}\n` + text + `\n# ${line}\n`;
+  if (WM_EXT_SLASH.test(n)) return `// ${line}\n` + text + `\n// ${line}\n`;
+  return text + `\n\n${line}\n`;
+}
+{
+  const _dt = downloadText;
+  downloadText = function (name, text, mime) { const t = ensureWm(name, text, mime); V33.exportLog.push({ name, wm: /eknathalabs/i.test(t) }); return _dt.call(this, name, t, mime); };
+}
+
+// ═════════════════════════════════════════════════════
+//  BACKPRESSURE + traffic-shaped particles + pooled particles (large diagrams)
+// ═════════════════════════════════════════════════════
+{
+  const _pp = paintParticles;
+  paintParticles = function () {
+    _pp.apply(this, arguments); const svg = $('#diag-out svg'); if (!svg || !currentData) return;
+    if (!$('.particles', svg) && flowOn && !prefersReduced() && !presenting && !(V33.c4.active)) {
+      const edges = $$('.edge', svg); if (edges.length > 90) {       // pooled: a fixed budget of particles, sampled evenly across the edges
+        const pool = 60, step = edges.length / pool, g = svgEl('g', { class: 'particles pooled', 'pointer-events': 'none', 'aria-hidden': 'true' });
+        for (let k = 0; k < pool; k++) { const el = edges[Math.floor(k * step)], p = $('path', el), d = p && p.getAttribute('d'); if (!d) continue; const c = svgEl('circle', { r: 2.4 }); c.setAttribute('data-ei', el.dataset.i); c.innerHTML = `<animateMotion dur="3.2s" begin="-${((k * 0.41) % 3.2).toFixed(2)}s" repeatCount="indefinite" path="${d}"/>`; g.appendChild(c); }
+        svg.appendChild(g);
+      }
+    }
+    if (V33.load.on && V33.load.last) {      // backpressure: particles queue in front of a saturated node, then release in a burst
+      const M = V33.load.last, hot = new Set(M.hot.map(r => r.id)), mx = Math.max(1, ...Object.values(M.flow));
+      $$('.particles circle', svg).forEach(c => {
+        const e = $(`.edge[data-i="${c.dataset.ei}"]`, svg), am = $('animateMotion', c); if (!e || !am) return; const f = M.flow[e.dataset.from + '>' + e.dataset.to] || 0;
+        am.setAttribute('dur', (3.4 - 2.2 * Math.sqrt(f / mx)).toFixed(2) + 's');
+        if (hot.has(e.dataset.to)) { am.setAttribute('calcMode', 'linear'); am.setAttribute('keyPoints', '0;0.82;0.82;1'); am.setAttribute('keyTimes', '0;0.55;0.85;1'); am.setAttribute('dur', '4.4s'); c.classList.add('bp'); }
+      });
+    }
+  };
+}
+
+// ═════════════════════════════════════════════════════
+//  LARGE-DIAGRAM MODE
+// ═════════════════════════════════════════════════════
+function bigCheck() {
+  const svg = $('#diag-out svg'); if (!svg || !currentData) return; const big = V33.bigForce || currentData.nodes.length > 300; V33.big = big;
+  svg.classList.toggle('big', big); document.body.classList.toggle('big-diagram', big);
+  if (big && !V33.bigToasted) { V33.bigToasted = true; toast(`${currentData.nodes.length} components — large-diagram mode: animations are pooled and shadows are off`, 'info', 5000); }
+}
+function toggleLarge() { V33.bigForce = !V33.bigForce; bigCheck(); paintParticles(); toast('Large-diagram mode ' + (V33.bigForce ? 'on' : 'off'), 'info'); }
+
+// ═════════════════════════════════════════════════════
+//  ORGANIC LAYOUT — force-directed relax with spring edges
+// ═════════════════════════════════════════════════════
+function organicPositions(pos, data, iters) {
+  const ids = data.nodes.map(n => n.id).filter(id => pos[id]), P = {}, Vv = {}; ids.forEach(id => { P[id] = { x: pos[id].x, y: pos[id].y }; Vv[id] = { x: 0, y: 0 }; });
+  const E = data.edges.filter(e => P[e.from] && P[e.to]), grp = {}; data.nodes.forEach(n => { if (n.group && P[n.id]) (grp[n.group] = grp[n.group] || []).push(n.id); });
+  let seed = 1234567; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  ids.forEach(id => { P[id].x += (rnd() - .5) * 6; P[id].y += (rnd() - .5) * 6; });
+  const N = ids.length, K = 210; iters = iters || 280;
+  for (let it = 0; it < iters; it++) {
+    const cool = 1 - it / iters, F = {}; ids.forEach(id => F[id] = { x: 0, y: 0 });
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const a = ids[i], b = ids[j]; let dx = P[a].x - P[b].x, dy = P[a].y - P[b].y, d2 = dx * dx + dy * dy + 0.01, d = Math.sqrt(d2); if (d > 520) continue; const f = 26000 / d2; dx /= d; dy /= d; F[a].x += dx * f; F[a].y += dy * f; F[b].x -= dx * f; F[b].y -= dy * f; }
+    E.forEach(e => { const a = P[e.from], b = P[e.to]; let dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) + 0.01, f = (d - K) * 0.045; dx /= d; dy /= d; F[e.from].x += dx * f; F[e.from].y += dy * f; F[e.to].x -= dx * f; F[e.to].y -= dy * f; });
+    Object.values(grp).forEach(m => { if (m.length < 2) return; const cx = m.reduce((s, id) => s + P[id].x, 0) / m.length, cy = m.reduce((s, id) => s + P[id].y, 0) / m.length; m.forEach(id => { F[id].x += (cx - P[id].x) * 0.03; F[id].y += (cy - P[id].y) * 0.03; }); });
+    ids.forEach(id => { Vv[id].x = (Vv[id].x + F[id].x) * 0.6; Vv[id].y = (Vv[id].y + F[id].y) * 0.6; const m = 40 * cool + 2, sp = Math.hypot(Vv[id].x, Vv[id].y); if (sp > m) { Vv[id].x *= m / sp; Vv[id].y *= m / sp; } P[id].x += Vv[id].x; P[id].y += Vv[id].y; });
+  }
+  for (let pass = 0; pass < 40; pass++) { let moved = false; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const a = P[ids[i]], b = P[ids[j]], dx = b.x - a.x, dy = b.y - a.y, ox = (NODE_W + 26) - Math.abs(dx), oy = (NODE_H + 26) - Math.abs(dy); if (ox > 0 && oy > 0) { moved = true; if (ox < oy) { const s = (dx >= 0 ? 1 : -1) * ox / 2; a.x -= s; b.x += s; } else { const s = (dy >= 0 ? 1 : -1) * oy / 2; a.y -= s; b.y += s; } } } if (!moved) break; }
+  let mnx = 1e9, mny = 1e9; ids.forEach(id => { mnx = Math.min(mnx, P[id].x); mny = Math.min(mny, P[id].y); });
+  ids.forEach(id => { P[id].x = Math.round(P[id].x - mnx + 110); P[id].y = Math.round(P[id].y - mny + 90); });
+  return P;
+}
+function organicLayout() {
+  if (!needDiagram()) return; if (V33.c4.active) c4Exit(true); if (!window._lastPositions || !Object.keys(window._lastPositions).length) return;
+  const P = organicPositions(window._lastPositions, currentData); commit();
+  currentData.nodes.forEach(n => { if (P[n.id]) { n.x = P[n.id].x; n.y = P[n.id].y; } });
+  rerender({ morph: true }); toast('Organic layout applied — Undo restores the previous one', 'info', 3500);
+}
+
+// ═════════════════════════════════════════════════════
+//  STORY RECORDER
+// ═════════════════════════════════════════════════════
+const storyKey = () => 'archlab_story_' + slugName(currentTitle);
+function storyLoad() { try { V33.story.frames = JSON.parse(localStorage.getItem(storyKey()) || '[]'); } catch (e) { V33.story.frames = []; } }
+function storySave() { try { localStorage.setItem(storyKey(), JSON.stringify(V33.story.frames)); } catch (e) { } }
+function storyCapture(caption) {
+  if (!needDiagram()) return null;
+  const k = { cap: cleanText(caption || '', 140), lens: currentLens || 'default', zoom: +zoomLevel.toFixed(2), down: simActive ? [...simDown] : [], sim: !!simActive, c4: V33.c4.active ? { level: V33.c4.level, exp: [...V33.c4.exp] } : null, load: V33.load.on ? { slider: V33.load.slider, auto: V33.load.auto, daily: V33.load.daily, hour: V33.load.hour } : null, focus: selection && selection.type === 'node' ? selection.id : null, scope: V33.panel === 'scope' ? V33.scope.kind : null };
+  V33.story.frames.push(k); storySave(); storyRender(); return k;
+}
+function easeZoom(to, ms) { return new Promise(res => { const from = zoomLevel; if (prefersReduced() || Math.abs(from - to) < .02) { setZoom(to); return res(); } const t0 = performance.now(), st = now => { const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; setZoom(from + (to - from) * e); if (k < 1) requestAnimationFrame(st); else res(); }; requestAnimationFrame(st); }); }
+async function storyApply(k) {
+  if (!currentData) return;
+  if (k.c4) c4Set(k.c4.level); else if (V33.c4.active) c4Exit();
+  if (!V33.c4.active) {
+    if (k.lens && k.lens !== currentLens) setLens(k.lens);
+    if (k.sim) { if (!simActive) toggleSim(true); simDown = new Set(k.down); simPaint(); } else if (simActive) toggleSim(false);
+    if (k.load) { Object.assign(V33.load, k.load); if (V33.panel !== 'load') toggleLoad(true); else { $('#ld-slider') && ($('#ld-slider').value = k.load.slider); loadPaint(); } } else if (V33.panel === 'load') v33Close();
+    if (k.scope && V33.panel !== 'scope') toggleScope(true, k.scope);
+  }
+  await easeZoom(k.zoom || 1, 600);
+  if (k.focus && !V33.c4.active) focusNodes([k.focus]);
+}
+function storyCap(t) { let b = $('#story-cap'); if (!b) { b = document.createElement('div'); b.id = 'story-cap'; b.className = 'story-cap'; b.setAttribute('aria-live', 'polite'); $('#view-diagram').appendChild(b); } b.textContent = t || ''; b.classList.toggle('on', !!t); if (t) a11yAnnounce(t); }
+async function storyPlay() {
+  const S = V33.story; if (!S.frames.length || S.playing) return; S.playing = true; S.stop = false; storyRender();
+  for (let i = 0; i < S.frames.length && !S.stop; i++) { S.t = i; await storyApply(S.frames[i]); storyCap(S.frames[i].cap); storyRender(); await new Promise(r => setTimeout(r, prefersReduced() ? 250 : 2200)); }
+  S.playing = false; storyCap(''); storyRender();
+}
+function storyStop() { V33.story.stop = true; }
+function storyExport() { return JSON.stringify({ format: 'archlab-story', version: 1, watermark: WM_LINE, title: currentTitle, platform, frames: V33.story.frames }, null, 2); }
+function storyRender() {
+  const box = $('#story-list'); if (!box) return; const S = V33.story;
+  box.innerHTML = S.frames.length ? S.frames.map((k, i) => `<span class="st-chip${S.playing && S.t === i ? ' now' : ''}" data-i="${i}" tabindex="0" role="button" title="${escX(k.cap || 'keyframe ' + (i + 1))}"><b>${i + 1}</b> ${escX((k.cap || (k.c4 ? 'C4 L' + k.c4.level : k.sim ? 'failure' : k.load ? 'load' : k.lens)).slice(0, 18))}<button class="st-del" data-i="${i}" aria-label="Delete keyframe ${i + 1}">✕</button></span>`).join('') : '<span class="st-empty">Set up a view — lens, zoom, failure, load, C4 level — then Capture.</span>';
+  $$('#story-list .st-del').forEach(b => b.onclick = e => { e.stopPropagation(); V33.story.frames.splice(+b.dataset.i, 1); storySave(); storyRender(); });
+  $$('#story-list .st-chip').forEach(el => { el.onclick = () => storyApply(V33.story.frames[+el.dataset.i]); el.onkeydown = e => { if (e.key === 'Enter') storyApply(V33.story.frames[+el.dataset.i]); }; });
+  const p = $('#story-play'); if (p) p.textContent = S.playing ? '■ Stop' : '▶ Play';
+}
+function toggleStory(force) {
+  if (!needDiagram()) return; let b = $('#storybar'); const on = force === undefined ? !(b && b.classList.contains('open')) : !!force;
+  if (!b) {
+    b = document.createElement('div'); b.id = 'storybar'; b.className = 'storybar'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Story recorder');
+    b.innerHTML = `<b class="st-tag">▶ STORY</b><input class="v3-input" id="story-cap-in" maxlength="140" placeholder="Caption for this keyframe" aria-label="Keyframe caption"><button class="v3-btn primary" id="story-add">＋ Capture</button><div id="story-list" class="story-chips"></div><button class="v3-btn" id="story-play">▶ Play</button><button class="v3-btn" id="story-dl">${ic('save')} Save</button><button class="v3-x" id="story-x" aria-label="Close story recorder">${ic('close')}</button>`;
+    $('#view-diagram').appendChild(b);
+    $('#story-add').onclick = () => { storyCapture($('#story-cap-in').value); $('#story-cap-in').value = ''; toast('Keyframe captured', 'info', 1400); };
+    $('#story-cap-in').onkeydown = e => { if (e.key === 'Enter') $('#story-add').click(); e.stopPropagation(); };
+    $('#story-play').onclick = () => V33.story.playing ? storyStop() : storyPlay();
+    $('#story-dl').onclick = () => downloadText(slugName(currentTitle) + '-story-eknathalabs.json', storyExport(), 'application/json');
+    $('#story-x').onclick = () => toggleStory(false);
+  }
+  if (on) storyLoad(); else { storyStop(); storyCap(''); }
+  b.classList.toggle('open', on); const m = $('#btn-story'); m && m.classList.toggle('on', on); storyRender();
+}
+
+// ═════════════════════════════════════════════════════
+//  CINEMATIC PRESENT MODE
+// ═════════════════════════════════════════════════════
+function centerOnNode(id, ms) {
+  const svg = $('#diag-out svg'), wrap = $('#diag-wrap'), p = (window._lastPositions || {})[id]; if (!svg || !wrap || !p) return;
+  const m = svg.getScreenCTM(), pt = svg.createSVGPoint(); pt.x = p.x; pt.y = p.y; const s = pt.matrixTransform(m), wr = wrap.getBoundingClientRect();
+  wrap.scrollBy({ left: s.x - (wr.left + wr.width / 2), top: s.y - (wr.top + wr.height / 2), behavior: prefersReduced() || !ms ? 'auto' : 'smooth' });
+}
+async function cinematicMove(sl) {
+  const token = ++V33.cineTok, focus = sl.nodes && sl.nodes.length && sl.nodes.length < currentData.nodes.length ? sl.nodes[0] : null, to = focus ? 1.35 : 1;
+  await easeZoom(to, 750); if (token !== V33.cineTok || !presenting) return; if (focus) centerOnNode(focus, 600);
+  const svg = $('#diag-out svg'); svg && svg.classList.add('cine');
+}
+V33.cineTok = 0;
+{
+  const _pg = presentGo, _sp = startPresent, _ep = endPresent;
+  presentGo = function (i) { const r = _pg.apply(this, arguments); if (presenting && V33.cine && !V33.c4.active) { document.body.classList.add('cine-on'); cinematicMove(presenting.slides[presenting.i]); } return r; };
+  startPresent = function () { const r = _sp.apply(this, arguments); if (presenting && V33.cine) document.body.classList.add('cine-on'); return r; };
+  endPresent = function () { V33.cineTok++; document.body.classList.remove('cine-on'); const svg = $('#diag-out svg'); svg && svg.classList.remove('cine'); return _ep.apply(this, arguments); };
+  window.addEventListener('keydown', e => { if (!presenting || (e.key !== 'c' && e.key !== 'C')) return; V33.cine = !V33.cine; document.body.classList.toggle('cine-on', V33.cine); if (!V33.cine) { easeZoom(1, 400); } else cinematicMove(presenting.slides[presenting.i]); toast('Cinematic camera ' + (V33.cine ? 'on' : 'off'), 'info', 1200); e.preventDefault(); e.stopImmediatePropagation(); }, true);
+}
+
+// ═════════════════════════════════════════════════════
+//  CHAOS GAME
+// ═════════════════════════════════════════════════════
+function chaosRng() { let s = V33.chaos.seed >>> 0; V33.chaos.seed = (s * 1664525 + 1013904223) >>> 0; return V33.chaos.seed / 4294967296; }
+function chaosStart(seed) {
+  if (!needDiagram()) return; if (V33.chaos.on) chaosStop(true); if (V33.c4.active) c4Exit(true); closeAllPanels(true);
+  const C = V33.chaos; Object.assign(C, { on: true, score: 0, bar: 0, hard: new Set(), target: null, tokens: 1, round: 0, over: false, seed: seed || (Date.now() & 0xffff) || 7, log: [], manual: false });
+  document.body.classList.add('chaos-on'); chaosHud(); chaosNext(); C.tokT = setInterval(() => { if (C.tokens < 3) { C.tokens++; chaosHud(); } }, 2600);
+}
+function chaosHud() {
+  let h = $('#chaos-hud'); const C = V33.chaos; if (!h) { h = document.createElement('div'); h.id = 'chaos-hud'; h.className = 'chaos-hud'; h.setAttribute('role', 'region'); h.setAttribute('aria-label', 'Chaos game'); $('#view-diagram').appendChild(h); }
+  h.innerHTML = `<b>☠ CHAOS</b><span>Score <b id="ch-score">${C.score}</b></span><span class="ch-tok" aria-label="${C.tokens} hardening tokens">${'◆'.repeat(C.tokens)}${'◇'.repeat(3 - C.tokens)}</span><span class="ch-bar" role="progressbar" aria-label="Outage" aria-valuenow="${Math.round(C.bar)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${C.bar}%"></i></span><span id="ch-msg" class="ch-msg">${C.over ? 'Outage! Final score ' + C.score : C.target ? 'Incoming: ' + escX(labelOf(C.target)) + ' — click a component to add redundancy' : ''}</span><button class="v3-btn" id="ch-x">${C.over ? 'Close' : 'Quit'}</button>`;
+  $('#ch-x').onclick = () => chaosStop(); h.classList.add('on');
+}
+function chaosNext() {
+  const C = V33.chaos; if (!C.on || C.over) return; clearTimeout(C.nextT); C.round++;
+  const A = analysisCtx(), live = currentData.nodes.filter(n => !ACTOR_RE.test(String(n.label).trim()) && A.C[n.id].tier !== 'obs' && A.inn[n.id].length + A.out[n.id].length > 0), weak = live.filter(n => !C.hard.has(n.id) && !A.C[n.id].redundant);
+  if (!weak.length) { chaosWin(); return; }
+  const cand = live;
+  const w = cand.map(n => (A.C[n.id].redundant || C.hard.has(n.id)) ? 0.35 : 1 + (A.C[n.id].blast || 0)), tot = w.reduce((a, b) => a + b, 0); let r = chaosRng() * tot, pick = cand[0]; for (let i = 0; i < cand.length; i++) { r -= w[i]; if (r <= 0) { pick = cand[i]; break; } }
+  C.target = pick.id; const ms = Math.max(2600, 5200 - C.round * 160); C.ms = ms;
+  const svg = $('#diag-out svg'); svg && ($$('.chz-target', svg).forEach(e => e.classList.remove('chz-target')), $(`.node[data-id="${CSS.escape(pick.id)}"]`, svg)?.classList.add('chz-target'), svg.style.setProperty('--chz-ms', ms + 'ms'));
+  chaosHud(); a11yAnnounce(`Incoming failure: ${labelOf(pick.id)}. Add redundancy by activating a component.`);
+  if (!C.manual) C.nextT = setTimeout(chaosResolve, ms);
+}
+function chaosHarden(id) {
+  const C = V33.chaos; if (!C.on || C.over) return false; if (C.hard.has(id) || C.tokens < 1) { if (C.tokens < 1) toast('No hardening tokens — wait for one to recharge', 'info', 1500); return false; }
+  const n = nodeById(id); if (!n || ACTOR_RE.test(String(n.label).trim())) return false;
+  C.hard.add(id); C.tokens--; const svg = $('#diag-out svg'), el = svg && $(`.node[data-id="${CSS.escape(id)}"]`, svg); el && (el.classList.add('chz-hard'), el.classList.add('chz-pop')); chaosHud(); return true;
+}
+function chaosResolve() {
+  const C = V33.chaos; if (!C.on || C.over || !C.target) return; const id = C.target, A = analysisCtx(); C.hard.forEach(h => { if (A.C[h]) A.C[h].redundant = true; });
+  const r = simEval(new Set([id]), A), loss = 100 - r.avail, svg = $('#diag-out svg'), el = svg && $(`.node[data-id="${CSS.escape(id)}"]`, svg);
+  if (!loss) { C.score += C.hard.has(id) ? 10 : 5; C.bar = Math.max(0, C.bar - 4); el && el.classList.add('chz-save'); C.log.push({ id, saved: true, loss: 0 }); toast(`${labelOf(id)} failed — absorbed`, 'info', 1600); }
+  else { C.bar = Math.min(100, C.bar + Math.max(8, loss * 0.9)); el && el.classList.add('chz-hit'); C.log.push({ id, saved: false, loss }); toast(`${labelOf(id)} failed — ${loss}% of request paths lost`, 'err', 2200); a11yAnnounce(`${labelOf(id)} failed. ${loss} percent of request paths lost.`); }
+  setTimeout(() => { el && el.classList.remove('chz-hit', 'chz-save'); }, 900);
+  if (C.bar >= 100) { C.over = true; C.target = null; clearInterval(C.tokT); document.body.classList.add('chaos-over'); chaosHud(); a11yAnnounce('Outage. Game over. Score ' + C.score); return; }
+  C.target = null; chaosHud(); C.nextT = setTimeout(chaosNext, 700);
+}
+function chaosWin() { const C = V33.chaos; C.over = true; C.won = true; clearInterval(C.tokT); chaosHud(); const m = $('#ch-msg'); if (m) m.textContent = C.round <= 1 ? 'No single points of failure — nothing for chaos to break.' : 'Everything is redundant — you win. Score ' + C.score; a11yAnnounce('Chaos game won'); }
+function chaosStop(quiet) {
+  const C = V33.chaos; if (!C.on) return; clearTimeout(C.nextT); clearInterval(C.tokT); C.on = false; document.body.classList.remove('chaos-on', 'chaos-over');
+  const h = $('#chaos-hud'); h && h.remove(); const svg = $('#diag-out svg'); svg && $$('.chz-target,.chz-hard,.chz-hit,.chz-save,.chz-pop', svg).forEach(e => e.classList.remove('chz-target', 'chz-hard', 'chz-hit', 'chz-save', 'chz-pop'));
+  if (!quiet) toast('Chaos game ended', 'info', 1500);
+}
+document.addEventListener('click', e => {
+  if (!V33.chaos.on) return; const n = e.target.closest && e.target.closest('#diag-out .node'); if (!n) return; e.stopPropagation(); e.preventDefault(); chaosHarden(n.dataset.id);
+}, true);
+
+// ═════════════════════════════════════════════════════
+//  KEYBOARD + SCREEN-READER TRAVERSAL
+// ═════════════════════════════════════════════════════
+function kbDescribe(id) {
+  const A = analysisCtx(), c = A.C[id], n = nodeById(id); if (!n) return '';
+  const o = A.out[id].map(labelOf), i = A.inn[id].map(labelOf);
+  return `${labelOf(id)}. ${c.tier} tier${c.stateful ? ', stateful' : ''}${c.redundant ? ', redundant' : ''}. ${i.length} inbound${i.length ? ' from ' + i.slice(0, 3).join(', ') : ''}; ${o.length} outbound${o.length ? ' to ' + o.slice(0, 3).join(', ') : ''}.`;
+}
+function kbPlace(id) {
+  const svg = $('#diag-out svg'), p = (window._lastPositions || {})[id]; if (!svg || !p) return; V33.kb.id = id;
+  let r = $('.kbring', svg); if (!r) { r = svgEl('rect', { class: 'kbring', width: NODE_W + 12, height: NODE_H + 12, rx: 14, 'pointer-events': 'none', 'aria-hidden': 'true' }); svg.appendChild(r); }
+  r.style.transform = `translate(${p.x - NODE_W / 2 - 6}px,${p.y - NODE_H / 2 - 6}px)`; if (!prefersReduced()) { r.classList.remove('hop'); void r.getBoundingClientRect(); r.classList.add('hop'); }
+  $$('.node.kbf', svg).forEach(x => x.classList.remove('kbf')); const el = $(`.node[data-id="${CSS.escape(id)}"]`, svg); el && el.classList.add('kbf'); centerOnNode(id, 0);
+  a11yAnnounce(kbDescribe(id));
+}
+function kbMove(dir) {
+  const pos = window._lastPositions || {}, ids = Object.keys(pos); if (!ids.length) return; if (!V33.kb.id || !pos[V33.kb.id]) { const A = analysisCtx(), s = currentData.nodes.find(n => !A.inn[n.id].length) || currentData.nodes[0]; kbPlace(s.id); return; }
+  const c = pos[V33.kb.id], v = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[dir]; let best = null, bs = 1e12;
+  ids.forEach(id => { if (id === V33.kb.id) return; const dx = pos[id].x - c.x, dy = pos[id].y - c.y, along = dx * v[0] + dy * v[1], perp = Math.abs(dx * v[1] - dy * v[0]); if (along <= 4) return; const s = along + perp * 1.6; if (s < bs) { bs = s; best = id; } });
+  if (best) kbPlace(best); else a11yAnnounce('No component in that direction');
+}
+function toggleKb(force) {
+  if (!needDiagram()) return; const on = force === undefined ? !V33.kb.on : !!force; V33.kb.on = on; document.body.classList.toggle('kb-on', on);
+  const svg = $('#diag-out svg'); if (!on) { svg && ($('.kbring', svg) && $('.kbring', svg).remove(), $$('.node.kbf', svg).forEach(x => x.classList.remove('kbf'))); a11yAnnounce('Keyboard navigation off'); return; }
+  a11yAnnounce('Keyboard navigation on. Arrow keys move between components, Enter selects, N follows a connection, Escape leaves.'); kbMove('ArrowRight'); toast('Keyboard navigation: arrows move · Enter selects · N next connection · Esc exits', 'info', 4500);
+}
+document.addEventListener('keydown', e => {
+  if (!V33.kb.on || !currentData) return; const t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return; if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^Arrow/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); kbMove(e.key); }
+  else if (e.key === 'Enter' && V33.kb.id) { const el = $(`#diag-out .node[data-id="${CSS.escape(V33.kb.id)}"]`); if (el) { e.preventDefault(); e.stopImmediatePropagation(); el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); if (!(blastModeActive || expandModeActive || simActive || editMode)) openNodeModal(V33.kb.id); a11yAnnounce((simActive ? 'Toggled failure of ' : 'Opened details for ') + labelOf(V33.kb.id)); } }
+  else if ((e.key === 'n' || e.key === 'N') && V33.kb.id) { const A = analysisCtx(), nx = A.out[V33.kb.id][0] || A.inn[V33.kb.id][0]; if (nx) { e.preventDefault(); e.stopImmediatePropagation(); kbPlace(nx); } }
+  else if (e.key === 'Escape') { e.stopImmediatePropagation(); toggleKb(false); }
+}, true);
+{
+  const _st = simToggle;
+  simToggle = function (id) { const r = _st.apply(this, arguments); try { const S = window._simState; if (S) { const c = k => Object.values(S.st).filter(v => v === k).length; a11yAnnounce(simDown.has(id) ? `Failing ${labelOf(id)}: ${c('dead') + c('down')} down, ${c('degraded')} degraded, ${S.avail} percent of request paths still work.` : `Restored ${labelOf(id)}. ${S.avail} percent of request paths work.`); } } catch (e) { } return r; };
+}
+
+// ═════════════════════════════════════════════════════
+//  ANIMATED EXPORTS — SVG (SMIL), GIF, WebM — watermark on every frame
+// ═════════════════════════════════════════════════════
+function parseExportSvg(prefix) {
+  const s = exportSvgString(false), doc = new DOMParser().parseFromString(s, 'image/svg+xml');
+  if (doc.querySelector('parsererror')) throw new Error('Could not prepare the SVG for animation');
+  return { doc, root: doc.documentElement };
+}
+function animatedSvgString() {
+  const { doc, root } = parseExportSvg(), NS = 'http://www.w3.org/2000/svg', mk = (n, a) => { const e = doc.createElementNS(NS, n); Object.entries(a || {}).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+  const nodes = [...root.querySelectorAll('.node')], edges = [...root.querySelectorAll('.edge')], step = Math.min(0.14, 2.4 / Math.max(1, nodes.length)), order = {}; nodes.forEach((n, i) => { order[n.getAttribute('data-id')] = i; });
+  nodes.forEach((n, i) => { n.setAttribute('opacity', '0'); n.appendChild(mk('animate', { attributeName: 'opacity', from: '0', to: '1', begin: (i * step).toFixed(2) + 's', dur: '0.45s', fill: 'freeze' })); });
+  const total = nodes.length * step + 0.5, dots = mk('g', { class: 'anim-dots', 'pointer-events': 'none' });
+  edges.forEach((e, i) => {
+    const p = e.querySelector('path'), d = p && p.getAttribute('d'); if (!d) return; const b = (Math.max(order[e.getAttribute('data-from')] || 0, order[e.getAttribute('data-to')] || 0) * step + 0.3).toFixed(2) + 's';
+    e.setAttribute('opacity', '0'); e.appendChild(mk('animate', { attributeName: 'opacity', from: '0', to: '1', begin: b, dur: '0.4s', fill: 'freeze' }));
+    const c = mk('circle', { r: '2.6', fill: '#4ade80', opacity: '0' }); c.appendChild(mk('set', { attributeName: 'opacity', to: '.9', begin: total.toFixed(2) + 's', fill: 'freeze' })); c.appendChild(mk('animateMotion', { dur: '3s', begin: (total + (i * 0.37) % 3).toFixed(2) + 's', repeatCount: 'indefinite', path: d })); dots.appendChild(c);
+  });
+  root.appendChild(dots); // watermark layers were added earlier by buildWatermarkedSVG and are never animated or removed
+  const out = new XMLSerializer().serializeToString(root); if (!/wm_tile/.test(out)) throw new Error('watermark failed');
+  return out;
+}
+function exportAnimSVG() { if (!needDiagram()) return; try { const s = animatedSvgString(); downloadText(slugName(currentTitle) + '-animated-eknathalabs.svg', s, 'image/svg+xml'); track && track('export-anim-svg'); } catch (e) { toast(e.message, 'err', 5000); } }
+
+function cascadePlan() {
+  const A = analysisCtx(), N = currentData.nodes; let best = null, bs = -1; N.forEach(n => { const c = A.C[n.id]; if (c.tier === 'obs' || ACTOR_RE.test(String(n.label).trim()) || !A.inn[n.id].length) return; const r = simEval(new Set([n.id]), A), s = (100 - r.avail) * 10 + (c.blast || 0) + (c.redundant ? -5 : 0); if (s > bs) { bs = s; best = { id: n.id, r }; } });
+  if (!best) best = { id: N[0].id, r: simEval(new Set([N[0].id]), A) };
+  const dist = { [best.id]: 0 }, q = [best.id]; while (q.length) { const u = q.shift(); A.out[u].forEach(v => { if (dist[v] === undefined) { dist[v] = dist[u] + 1; q.push(v); } }); }
+  return { id: best.id, st: best.r.st, dist, avail: best.r.avail };
+}
+function animFrames(kind, frames) {
+  const base = parseExportSvg(), NS = 'http://www.w3.org/2000/svg', out = [];
+  const nodes = [...base.root.querySelectorAll('.node')], edges = [...base.root.querySelectorAll('.edge')], pos = window._lastPositions || {};
+  const set = (el, vis) => { if (vis) el.removeAttribute('display'); else el.setAttribute('display', 'none'); };
+  const ser = () => new XMLSerializer().serializeToString(base.root);
+  if (kind === 'cascade') {
+    const P = cascadePlan(), maxD = Math.max(1, ...Object.values(P.dist)), steps = frames || 18;
+    nodes.forEach(n => { n.setAttribute('data-ok', '1'); });
+    for (let f = 0; f < steps; f++) {
+      const reach = f === 0 ? -1 : (f / (steps - 3)) * maxD;
+      nodes.forEach(n => { const id = n.getAttribute('data-id'), ov = n.querySelector('.cas-ov'); if (ov) ov.remove(); const d = P.dist[id], s = P.st[id]; let tint = null;
+        if (id === P.id && f >= 1) tint = '#f87171'; else if (f >= 2 && d !== undefined && d <= reach && (s === 'down' || s === 'dead')) tint = '#f87171'; else if (f >= 2 && d !== undefined && d <= reach && s === 'degraded') tint = '#fbbf24';
+        if (tint && pos[id]) { const r = doc_el(base.doc, NS, 'rect', { class: 'cas-ov', x: pos[id].x - NODE_W / 2, y: pos[id].y - NODE_H / 2, width: NODE_W, height: NODE_H, rx: 10, fill: tint, 'fill-opacity': '.38', stroke: tint, 'stroke-width': '3' }); n.appendChild(r); } });
+      out.push(ser());
+    }
+    return { frames: out, plan: P };
+  }
+  const steps = frames || 22, layer = nodes.map((n, i) => i), per = nodes.length / Math.max(1, steps - 4);
+  for (let f = 0; f < steps; f++) {
+    const shown = Math.min(nodes.length, Math.ceil((f + 1) * per)), vis = new Set(); nodes.forEach((n, i) => { const v = i < shown; set(n, v); if (v) vis.add(n.getAttribute('data-id')); });
+    edges.forEach(e => set(e, vis.has(e.getAttribute('data-from')) && vis.has(e.getAttribute('data-to')))); out.push(ser());
+  }
+  return { frames: out };
+}
+function doc_el(doc, NS, n, a) { const e = doc.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); return e; }
+function svgToCanvasFrame(svgStr, W, H, vw, vh) {
+  return new Promise((res, rej) => { const img = new Image(), url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' })); img.onload = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.fillStyle = document.documentElement.getAttribute('data-theme') === 'light' ? '#ffffff' : '#0b0e14'; ctx.fillRect(0, 0, W, H); ctx.drawImage(img, 0, 0, W, H); stampCanvas(ctx, W, H, Math.max(1, W / 640)); URL.revokeObjectURL(url); res({ c, ctx }); }; img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Frame render failed')); }; img.src = url; });
+}
+function animDims() { const s = exportSvgString(false), m = s.match(/viewBox="0 0 (\d+) (\d+)"/); const vw = +m[1], vh = +m[2], sc = Math.min(1, 720 / Math.max(vw, vh)); return { W: Math.max(64, Math.round(vw * sc)), H: Math.max(64, Math.round(vh * sc)), vw, vh }; }
+// GIF89a encoder (6×7×6 colour cube + gray ramp, LZW)
+function gifEncode(frames, W, H, delayCs) {
+  const pal = []; for (let r = 0; r < 6; r++) for (let g = 0; g < 7; g++) for (let b = 0; b < 6; b++) pal.push([Math.round(r * 51), Math.round(g * 42.5), Math.round(b * 51)]); while (pal.length < 256) pal.push([0, 0, 0]);
+  const bytes = []; const w16 = v => bytes.push(v & 255, (v >> 8) & 255), str = s => { for (const ch of s) bytes.push(ch.charCodeAt(0)); };
+  str('GIF89a'); w16(W); w16(H); bytes.push(0xF7, 0, 0); pal.forEach(p => bytes.push(p[0], p[1], p[2]));
+  bytes.push(0x21, 0xFF, 0x0B); str('NETSCAPE2.0'); bytes.push(3, 1, 0, 0, 0);
+  frames.forEach((fr, fi) => {
+    bytes.push(0x21, 0xF9, 4, 0x04, delayCs & 255, (delayCs >> 8) & 255, 0, 0); bytes.push(0x2C); w16(0); w16(0); w16(W); w16(H); bytes.push(0);
+    const idx = new Uint8Array(W * H); for (let i = 0, p = 0; i < idx.length; i++, p += 4) { const r = Math.min(5, Math.round(fr[p] / 51)), g = Math.min(6, Math.round(fr[p + 1] / 42.5)), b = Math.min(5, Math.round(fr[p + 2] / 51)); idx[i] = r * 42 + g * 6 + b; }
+    const minC = 8; bytes.push(minC); const clear = 256, eoi = 257; let size = minC + 1, next = 258, dict = new Map(), cur = 0, nb = 0; const sub = []; const emit = code => { cur |= code << nb; nb += size; while (nb >= 8) { sub.push(cur & 255); cur >>= 8; nb -= 8; } };
+    emit(clear); let pre = idx[0];
+    for (let i = 1; i < idx.length; i++) { const k = idx[i], key = (pre << 8) | k, hit = dict.get(key); if (hit !== undefined) pre = hit; else { emit(pre); if (next < 4096) { dict.set(key, next++); if (next > (1 << size) && size < 12) size++; } else { emit(clear); dict = new Map(); size = minC + 1; next = 258; } pre = k; } }
+    emit(pre); emit(eoi); if (nb > 0) sub.push(cur & 255);
+    for (let i = 0; i < sub.length; i += 255) { const n = Math.min(255, sub.length - i); bytes.push(n); for (let j = 0; j < n; j++) bytes.push(sub[i + j]); } bytes.push(0);
+  });
+  bytes.push(0x3B); return new Uint8Array(bytes);
+}
+function saveBlob(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); V33.exportLog.push({ name, wm: true, binary: true }); }
+async function buildGif(kind) {
+  const { W, H } = animDims(), F = animFrames(kind), out = []; for (const s of F.frames) { const { ctx } = await svgToCanvasFrame(s, W, H); out.push(ctx.getImageData(0, 0, W, H).data); }
+  const hold = kind === 'cascade' ? 0 : 6; const last = out[out.length - 1]; for (let i = 0; i < hold; i++) out.push(last);
+  return { bytes: gifEncode(out, W, H, kind === 'cascade' ? 45 : 14), W, H, n: out.length };
+}
+async function exportAnimGIF(kind) {
+  if (!needDiagram()) return; kind = kind || 'build'; toast('Rendering animation…', 'info', 2500);
+  try { const g = await buildGif(kind); saveBlob(slugName(currentTitle) + '-' + kind + '-eknathalabs.gif', new Blob([g.bytes], { type: 'image/gif' })); toast(`GIF saved (${g.n} frames, watermarked)`); window._lastGif = { n: g.n, W: g.W, H: g.H }; } catch (e) { toast('Could not make the GIF: ' + e.message, 'err', 5000); }
+}
+async function buildWebM(kind) {
+  if (!window.MediaRecorder) throw new Error('This browser cannot record video'); const { W, H } = animDims(), F = animFrames(kind), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  const stream = cv.captureStream(24); const mt = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)); if (!mt) throw new Error('WebM recording is not supported here');
+  const rec = new MediaRecorder(stream, { mimeType: mt, videoBitsPerSecond: 2500000 }), chunks = []; rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data); const done = new Promise(r => rec.onstop = r);
+  const imgs = []; for (const s of F.frames) { imgs.push((await svgToCanvasFrame(s, W, H)).c); }
+  rec.start(); const dt = kind === 'cascade' ? 420 : 160, seq = imgs.concat(kind === 'cascade' ? [] : Array(8).fill(imgs[imgs.length - 1])); let n = 0;
+  for (const im of seq) { ctx.drawImage(im, 0, 0); n++; await new Promise(r => setTimeout(r, dt)); } ctx.drawImage(seq[seq.length - 1], 0, 0); await new Promise(r => setTimeout(r, 120)); rec.stop(); await done;
+  return { blob: new Blob(chunks, { type: 'video/webm' }), n, W, H };
+}
+async function exportAnimWebM(kind) {
+  if (!needDiagram()) return; kind = kind || 'build'; toast('Recording animation…', 'info', 3000);
+  try { const v = await buildWebM(kind); if (!v.blob.size) throw new Error('empty recording'); saveBlob(slugName(currentTitle) + '-' + kind + '-eknathalabs.webm', v.blob); toast('WebM saved (watermarked frames)'); window._lastWebm = { n: v.n, size: v.blob.size }; } catch (e) { toast('Could not record WebM: ' + e.message, 'err', 5000); }
+}
+// every existing binary/file export goes through the log so the audit can see it
+['exportSVG', 'exportPNG', 'exportDrawio', 'exportExcalidraw', 'saveProject'].forEach(nm => { const f = window[nm]; if (typeof f !== 'function') return; window[nm] = function () { V33.exportLog.push({ name: nm, wm: 'checked-by-audit' }); return f.apply(this, arguments); }; });
+
+// ═════════════════════════════════════════════════════
+//  INIT, MENUS, COMMANDS
+// ═════════════════════════════════════════════════════
+{
+  const _ach2 = attachNodeClickHandlers;
+  attachNodeClickHandlers = function () { _ach2.apply(this, arguments); try { bigCheck(); if (V33.kb.on && V33.kb.id) kbPlace(V33.kb.id); if (V33.chaos.on && V33.chaos.target) { const s = $('#diag-out svg'); V33.chaos.hard.forEach(id => { const e = s && $(`.node[data-id="${CSS.escape(id)}"]`, s); e && e.classList.add('chz-hard'); }); const t = s && $(`.node[data-id="${CSS.escape(V33.chaos.target)}"]`, s); t && t.classList.add('chz-target'); } } catch (e) { console.warn(e); } };
+  const _gc = getCommands;
+  getCommands = function () {
+    const D = hasDiagram(), c = (cat, label, run, o) => Object.assign({ cat, label, run, need: true }, o || {});
+    return _gc.apply(this, arguments).concat([
+      c('Analyze', 'Load simulation', () => toggleLoad()), c('Analyze', 'Availability math', () => toggleAvail()), c('Analyze', 'Well-Architected radar', () => toggleRadar()),
+      c('Analyze', 'Failure scope: AZ / region', () => toggleScope()), c('Analyze', 'Plan drift (terraform plan JSON)…', openPlanDrift, { need: false }),
+      c('View', 'Semantic zoom (C4)', toggleC4), c('View', 'C4 level 1 · system context', () => c4Set(1)), c('View', 'C4 level 2 · containers', () => c4Set(2)),
+      c('View', 'Organic layout (force-directed)', organicLayout), c('View', 'Large-diagram mode', toggleLarge), c('View', 'Keyboard & screen-reader navigation', () => toggleKb()),
+      c('Explore', 'Story recorder', () => toggleStory()), c('Explore', 'Chaos game', () => V33.chaos.on ? chaosStop() : chaosStart()),
+      c('Export', 'Animated SVG (build-up)', exportAnimSVG), c('Export', 'Animation GIF · build-up', () => exportAnimGIF('build')), c('Export', 'Animation GIF · failure cascade', () => exportAnimGIF('cascade')),
+      c('Export', 'Animation WebM · build-up', () => exportAnimWebM('build')), c('Export', 'Animation WebM · failure cascade', () => exportAnimWebM('cascade')),
+    ]);
+  };
+}
+function initV33() {
+  a11yAnnounce(''); ['#diag-out'].forEach(() => { });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && V33.c4.active && !(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) { if (V33.c4.exp.size) c4Collapse([...V33.c4.exp].pop()); else c4Exit(); } });
+  const lensbar = $('#lensbar'); if (lensbar) { /* lens changes while loading should not stack overlays */ }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV33); else initV33();
 
 </script>
 </body>
