@@ -47,6 +47,15 @@ Describe an architecture (or pick a template) and get an editable, animated diag
 - 12 architecture patterns with *use when / breaks when* notes, first-run tour, clickable lens counts, flow particles, inspector tabs, pinch / long-press on touch, print options (A3/A4/Letter/Tabloid, title block, legend), command-palette recents.
 - **Local AI (optional)** — choose *Local model (Ollama)* in the AI box. Only `http://localhost:11434` / `127.0.0.1:11434` is allowed; start Ollama with `OLLAMA_ORIGINS` set to this site's origin.
 
+**Case studies (v3.4)** — *Explore → Case studies*
+- **20 system-design walkthroughs**, each built up from a single server in 5–6 stages with a scale label (“1 K users” → “1 B users”), animated flow, and an explanation of why each component arrives: URL shortener, rate limiter, notifications, WhatsApp, Uber, Netflix, Instagram, YouTube, Google Maps, Ticketmaster, Dropbox, food delivery, BookMyShow, train ticket booking (IRCTC-style), temple darshan ticketing, UPI-style payments, Twitter timeline, search autocomplete, web crawler, LLM chat.
+- Every stage adds components with a spring-in highlight and shows how much traffic it holds (computed by the Load simulation model, not hand-typed). Scrub, step, or press Auto.
+- **What breaks at 10×** opens the load view at ten times the stage’s traffic. **Predict** asks you to click the component that saturates first, then reveals the answer.
+- **Decision cards**, **request replay** (a dot travels the real edges with a caption per hop), **estimation drills**, a **quiz**, **interview mode** (pick the components for your design from a mixed list; scored on precision and recall), progress tracking, a simple review schedule, and a watermarked **scorecard** PNG.
+- **Fork** copies any stage into the editor; **Design doc** exports the whole walkthrough as markdown; **Build-up GIF** and **animated SVG** export it (watermarked). 🔊 reads each stage aloud using the browser’s speech engine, where available.
+- Your own diagram is untouched: it is restored on exit and is not auto-saved over while a case is open.
+- Numbers and designs are **teaching simplifications**, not statements about any real company’s internals.
+
 **Motion & polish (v3.2)**
 - **Build-up** — groups first, then components in dependency order with a small spring, then connections draw themselves. Repeat visits skip the long version.
 - **Typewriter prompt** (Tab accepts the suggestion), a **progress sweep and check** on the Generate button, and a **ghost skeleton** while an AI model is thinking.
@@ -92,7 +101,12 @@ Vanilla HTML / CSS / JS, inline SVG. No framework, no bundler, no runtime depend
 
 ## Changelog
 
-### v3.3 (current)
+### v3.4 (current)
+- **Case studies** — 20 staged system-design walkthroughs with animated build-up, 10× load view, predict game, decision cards, request replay, estimation drills, quiz, interview mode, progress and scorecard, fork-to-editor, design-doc / GIF / animated-SVG export (all watermarked).
+- Nodes accept `replicas` (fixed instance count) alongside `capacity` and `sla`; Load simulation honours it.
+- Fixed: node-role detection no longer treats labels such as “Alpha” or “Charlie” as redundant clusters.
+
+### v3.3
 - **Load simulation** — an RPS slider (log scale) pushes traffic through the graph. Every component gets a capacity (service table, or `capacity` on the node), a fill bar and a replica badge; stateless tiers autoscale, databases don't. Saturated nodes glow and show a queue, particles wait in front of them and release in bursts (backpressure); edge thickness follows flow. A daily-curve slider replays 24 h of traffic. Reports the req/s where the first component saturates.
 - **Availability math** — composite availability of the weakest request path (series multiply, parallel replicas combine as 1−(1−a)²), downtime per month/year, the weakest links, and what a second replica would buy. Override any component with `sla` (percent) on the node.
 - **Well-Architected radar** — Reliability, Security, Cost, Performance and Operability scored from evidence in the diagram (every point is explained). The radar animates between the current design, a baseline you set, or any saved library version.

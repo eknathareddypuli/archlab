@@ -1465,6 +1465,51 @@ body.no-motion .ld-qd,body.no-motion .node.ld-hot,body.no-motion .node.chz-targe
 .st-chip.now{background:var(--accent);color:#06210f;border-color:var(--accent)} .st-chip b{font-family:'JetBrains Mono',monospace} .st-empty{font-size:11px;color:var(--text3)}
 .st-del{background:none;border:0;color:inherit;cursor:pointer;padding:0 4px;opacity:.6;font-size:10px} .st-del:hover{opacity:1}
 
+/* ═══ v3.4 case studies ═══ */
+.cs-lib{position:fixed;inset:0;z-index:90;background:rgba(5,7,12,.72);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.cs-lib.open{display:flex}
+.cs-box{background:var(--panel,#10141f);border:1px solid var(--border,#252c3f);border-radius:14px;max-width:1080px;width:100%;max-height:92vh;overflow:auto;padding:20px 22px;color:var(--text,#e4e8f4)}
+.cs-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.cs-head h2{margin:0 0 4px;font-size:20px}.cs-head p{margin:0;color:var(--text2,#8892b0);font-size:13px}
+.cs-x{background:none;border:1px solid var(--border,#252c3f);color:inherit;border-radius:8px;width:32px;height:32px;cursor:pointer}
+.cs-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.cs-tools input,.cs-tools select{background:var(--bg,#080a0f);color:inherit;border:1px solid var(--border,#252c3f);border-radius:8px;padding:7px 10px;font-size:13px}
+.cs-tools input{flex:1;min-width:160px}.cs-prog{font-size:12px;color:var(--text2,#8892b0);margin-left:auto}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cs-card{text-align:left;background:var(--bg,#080a0f);border:1px solid var(--border,#252c3f);border-radius:12px;padding:12px;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.cs-card:hover,.cs-card:focus-visible{border-color:#4ade80;transform:translateY(-2px)}
+.cs-ct{display:flex;justify-content:space-between;gap:6px;align-items:center}.cs-ct b{font-size:14px}
+.cs-card p{margin:0;font-size:12px;color:var(--text2,#8892b0);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cs-lv{font-size:10px;padding:2px 7px;border-radius:99px;border:1px solid}.cs-lv.l1{color:#4ade80}.cs-lv.l2{color:#fbbf24}.cs-lv.l3{color:#f87171}
+.cs-tg{display:flex;gap:5px;flex-wrap:wrap}.cs-tg i{font-style:normal;font-size:10.5px;background:rgba(91,141,239,.14);color:#9db8ff;border-radius:99px;padding:2px 8px;cursor:pointer}
+.cs-pb{height:4px;background:var(--border,#252c3f);border-radius:3px;overflow:hidden}.cs-pb i{display:block;height:100%;background:#4ade80}
+.cs-card small{font-size:11px;color:var(--text3,#4a5470)}.cs-foot{margin-top:14px;font-size:11px;color:var(--text3,#4a5470)}.cs-none{color:var(--text2)}
+.csbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;background:var(--panel,rgba(16,20,31,.97));border:1px solid var(--border,#252c3f);border-radius:14px;padding:8px 10px;width:min(760px,calc(100% - 20px));box-shadow:0 10px 32px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:6px;color:var(--text,#e4e8f4)}
+.cs-row1{display:flex;align-items:center;gap:8px}.cs-mid{flex:1;min-width:0}
+.cs-title{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-scale{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text2,#8892b0)}.cs-scale input{flex:1}.cs-scale em{font-style:normal;color:#4ade80;white-space:nowrap}
+.cs-b{background:var(--bg,#080a0f);border:1px solid var(--border,#252c3f);color:inherit;border-radius:8px;width:34px;height:34px;cursor:pointer}.cs-b:disabled{opacity:.35;cursor:default}
+.cs-row2{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.cs-t{background:var(--bg,#080a0f);border:1px solid var(--border,#252c3f);color:inherit;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer}.cs-t.on{border-color:#4ade80;color:#4ade80}.cs-t.x{color:#f87171}
+body.case-on .storybar{bottom:110px}
+.cs-tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}.cs-tabs button{background:none;border:1px solid var(--border,#252c3f);color:var(--text2,#8892b0);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}.cs-tabs button.on{color:#4ade80;border-color:#4ade80}
+.cs-h{margin:2px 0 6px;font-size:15px}.cs-h5{margin:12px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text2,#8892b0)}
+.cs-p{font-size:13px;line-height:1.55;margin:0 0 8px}.cs-ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.5}.cs-hint{font-size:11.5px;color:var(--text3,#4a5470)}
+.cs-sel{margin-top:10px;padding:8px 10px;border:1px solid #4ade80;border-radius:8px;font-size:12.5px}
+.cs-tb{width:100%;border-collapse:collapse;font-size:12px}.cs-tb td{padding:4px 6px;border-bottom:1px solid var(--border,#252c3f);vertical-align:top}
+.cs-dec,.cs-q{margin:12px 0;padding:10px;border:1px solid var(--border,#252c3f);border-radius:10px}.cs-dec p,.cs-q p{margin:4px 0 8px;font-size:13px}
+.cs-opt{display:block;width:100%;text-align:left;margin:4px 0;background:var(--bg,#080a0f);border:1px solid var(--border,#252c3f);color:inherit;border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer}.cs-opt.good{border-color:#4ade80;background:rgba(74,222,128,.1)}.cs-opt.bad{border-color:#f87171;background:rgba(248,113,113,.1)}
+.cs-ans{margin-top:6px;font-size:12.5px;color:#cfe8d6;line-height:1.5}.cs-in{display:flex;gap:6px}.cs-in input{flex:1;background:var(--bg,#080a0f);color:inherit;border:1px solid var(--border,#252c3f);border-radius:8px;padding:6px 9px}
+.cs-prac{display:grid;gap:8px}.cs-pb2{text-align:left;background:var(--bg,#080a0f);border:1px solid var(--border,#252c3f);color:inherit;border-radius:10px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:2px}.cs-pb2:hover{border-color:#4ade80}.cs-pb2 span{font-size:11.5px;color:var(--text2,#8892b0)}
+.cs-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.cs-chip{background:var(--bg,#080a0f);border:1px solid var(--border,#252c3f);color:inherit;border-radius:99px;padding:5px 11px;font-size:12px;cursor:pointer}.cs-chip.on{border-color:#5b8def;background:rgba(91,141,239,.18)}.cs-chip.good{border-color:#4ade80;background:rgba(74,222,128,.14)}.cs-chip.bad{border-color:#f87171;background:rgba(248,113,113,.14)}
+.cs-score{font-weight:700;color:#4ade80;margin:10px 0}
+svg.cs-predicting .node{cursor:crosshair}svg.cs-predicting .node:hover{filter:drop-shadow(0 0 6px #fbbf24)}
+.node.cs-rnode{filter:drop-shadow(0 0 8px #4ade80)}
+@media (max-width:640px){.cs-row2 .cs-t{padding:4px 7px;font-size:11px}.cs-title{font-size:11.5px}body.case-on .storybar{bottom:140px}}
+@media (prefers-reduced-motion:reduce){.cs-card{transition:none}}
+body.case-on:has(#sidepanel.open) .csbar{left:calc((100% - 400px) / 2);width:min(760px,calc(100% - 440px))}
+@media(max-width:768px){body.case-on:has(#sidepanel.open) .csbar{left:50%;width:calc(100% - 20px)}body.case-on .side-panel.open{bottom:132px !important;height:min(var(--sheet-h,44vh),calc(100vh - 132px - 250px)) !important;border-radius:16px !important}}
+
 [data-theme="light"] header { background: rgba(255,255,255,.92); }
 .lens-opt { display:inline-flex; align-items:center; gap:5px; }
 .lens-opt .ico { width:13px; height:13px; }
@@ -1601,6 +1646,7 @@ Press Ctrl+Enter to generate."></textarea>
         <button class="tmenu-item needs-dx" id="btn-sim" onclick="toggleSim()" disabled><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="grow">Failure simulation</span><span class="kbd">S</span></button>
         <button class="tmenu-item needs-dx" id="btn-present" onclick="startPresent()" disabled><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="grow">Present full-screen</span><span class="kbd">P</span></button>
         <button class="tmenu-item needs-dx" id="btn-quiz" onclick="openQuiz()" disabled><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg><span class="grow">Quiz me on this design</span></button>
+        <button class="tmenu-item" id="btn-cases" onclick="openCases()"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span class="grow">Case studies (20)</span></button>
         <button class="tmenu-item needs-dx" id="btn-c4" onclick="toggleC4()" disabled><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span class="grow">Semantic zoom (C4)</span></button>
         <button class="tmenu-item needs-dx" id="btn-story" onclick="toggleStory()" disabled><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="grow">Story recorder</span></button>
         <button class="tmenu-item needs-dx" id="btn-chaos" onclick="V33.chaos.on?chaosStop():chaosStart()" disabled><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span class="grow">Chaos game</span></button>
@@ -5846,7 +5892,7 @@ toggleExpandMode = function () { if (!expandModeActive) exitModes('expand'); _to
 //  self-contained copies. No third-party requests are ever made by this file.
 // ═══════════════════════════════════════════════════════════════════
 const OFFLINE_ONLY = false;
-const APP_VERSION = "451b644dad";
+const APP_VERSION = "c9b6253b60";
 let swWaiting = null;
 
 function setChip(cls, text, title) {
@@ -5995,7 +6041,8 @@ function validateAndRepair(data) {
     ['stateful', 'pii', 'public', 'redundant'].forEach(k => { if (typeof n[k] === 'boolean') on[k] = n[k]; });
     if (Number.isFinite(+n.cost) && n.cost !== null && n.cost !== '') on.cost = clamp(Math.round(+n.cost), 1, 5);
     if (n.sla !== null && n.sla !== '' && Number.isFinite(+n.sla) && +n.sla > 0 && +n.sla <= 100) on.sla = Math.round(+n.sla * 10000) / 10000;       // published availability %, used by Availability math
-    if (n.capacity !== null && n.capacity !== '' && Number.isFinite(+n.capacity) && +n.capacity >= 1) on.capacity = clamp(Math.round(+n.capacity), 1, 1e9);   // req/s per instance, used by Load simulation
+    if (n.capacity !== null && n.capacity !== '' && Number.isFinite(+n.capacity) && +n.capacity >= 1) on.capacity = clamp(Math.round(+n.capacity), 1, 1e12);   // req/s per instance, used by Load simulation
+    if (n.replicas !== null && n.replicas !== '' && Number.isFinite(+n.replicas) && +n.replicas >= 1) on.replicas = clamp(Math.round(+n.replicas), 1, 1000);   // fixed instance count (case studies)
     if (typeof n.x === 'number' && typeof n.y === 'number' && isFinite(n.x) && isFinite(n.y)) { on.x = clamp(Math.round(n.x), -5000, 20000); on.y = clamp(Math.round(n.y), -5000, 20000); }
     if (typeof n.iconKey === 'string' && /^[a-z0-9_]{1,24}$/i.test(n.iconKey)) on.iconKey = n.iconKey;
     out.nodes.push(on);
@@ -6490,7 +6537,7 @@ function redo() { if (!currentData || !hist.r.length) return; hist.u.push(snap()
 function updateTitleUI() { $('#diag-title').innerHTML = `<span>// </span>${escX(currentTitle)}`; $('#arch-title-display').textContent = currentTitle; }
 
 // autosave of the working diagram (device-local only)
-const persistSoon = debounce(() => { try { if (currentData) localStorage.setItem('archlab_autosave', JSON.stringify({ d: currentData, t: currentTitle, p: platform })); } catch (e) {} }, 800);
+const persistSoon = debounce(() => { try { if (currentData && !window._csOn) localStorage.setItem('archlab_autosave', JSON.stringify({ d: currentData, t: currentTitle, p: platform })); } catch (e) {} }, 800);
 
 // ═══════════════════════════════════════════════════════
 //  RENDER PIPELINE
@@ -9090,8 +9137,8 @@ function loadModel(rps, auto, A) {
     if (!progressed) { const n = N.find(x => !done.has(x.id)); if (!n) break; visit(n.id); }
   }
   const rows = N.map(n => {
-    const c = C[n.id], cap = capOf(n, c), base = c.redundant ? 2 : 1, st = c.stateful; let rep = base;
-    if (auto && !st && cap < 1e11 && c.tier !== 'obs') rep = clamp(Math.ceil(load[n.id] / (cap * 0.7)), base, 60);
+    const c = C[n.id], cap = capOf(n, c), base = n.replicas > 0 ? n.replicas : (c.redundant ? 2 : 1), st = c.stateful; let rep = base;
+    if (auto && !(n.replicas > 0) && !st && cap < 1e11 && c.tier !== 'obs') rep = clamp(Math.ceil(load[n.id] / (cap * 0.7)), base, 60);
     const fill = cap >= 1e11 ? 0 : load[n.id] / (cap * rep);
     return { id: n.id, name: labelOf(n.id), load: load[n.id], cap, rep, base, fill, stateful: st, tier: c.tier };
   });
@@ -9103,7 +9150,7 @@ function loadBreakpoint(auto, A) {
   for (let i = 0; i < 28; i++) { const mid = Math.sqrt(lo * hi); if (loadModel(mid, auto, A).hot.length) hi = mid; else lo = mid; }
   return Math.round(hi);
 }
-function loadEffRps() { const L = V33.load; return Math.round(sliderRps(L.slider) * (L.daily ? dayFactor(L.hour) : 1)); }
+function loadEffRps() { const L = V33.load; if (L.ov > 0) return L.ov; return Math.round(sliderRps(L.slider) * (L.daily ? dayFactor(L.hour) : 1)); }
 function loadClear() {
   const svg = $('#diag-out svg'); if (!svg) return;
   $$('.ldx,.ldq', svg).forEach(e => e.remove()); $$('.node.ld-hot,.node.ld-warn', svg).forEach(n => n.classList.remove('ld-hot', 'ld-warn'));
@@ -9146,8 +9193,8 @@ function toggleLoad(force) {
   const L = V33.load;
   v33Open('load', '⚡ LOAD SIMULATION', `<div class="ld-rps" id="ld-rps">—</div><input type="range" id="ld-slider" min="0" max="100" value="${L.slider}" aria-label="Requests per second (log scale)"><div class="ld-opts"><label><input type="checkbox" id="ld-auto" ${L.auto ? 'checked' : ''}> Autoscale stateless tiers</label><label><input type="checkbox" id="ld-daily" ${L.daily ? 'checked' : ''}> Daily traffic curve</label></div><div class="ld-hour" id="ld-hourbox" style="display:${L.daily ? '' : 'none'}"><button class="v3-btn" id="ld-play" aria-label="Play a day of traffic">▶</button><input type="range" id="ld-hour" min="0" max="24" step="0.25" value="${L.hour}" aria-label="Hour of day"></div><div id="ld-verdict" style="margin-top:6px;font-size:11.5px;color:var(--text2)"></div>`,
     '<div id="ld-list"></div>', `<button class="v3-btn" id="ld-copy">${ic('copy')} Copy report</button><button class="v3-btn" id="ld-md">${ic('save')} Download report</button>`);
-  L.on = true; V33.closers.load = () => { L.on = false; clearInterval(L.playT); loadClear(); };
-  $('#ld-slider').oninput = e => { L.slider = +e.target.value; loadPaint(); };
+  L.on = true; V33.closers.load = () => { L.on = false; L.ov = 0; clearInterval(L.playT); loadClear(); };
+  $('#ld-slider').oninput = e => { L.slider = +e.target.value; L.ov = 0; loadPaint(); };
   $('#ld-auto').onchange = e => { L.auto = e.target.checked; loadPaint(); };
   $('#ld-daily').onchange = e => { L.daily = e.target.checked; $('#ld-hourbox').style.display = L.daily ? '' : 'none'; loadPaint(); };
   $('#ld-hour').oninput = e => { L.hour = +e.target.value; loadPaint(); };
@@ -9960,6 +10007,807 @@ function initV33() {
   const lensbar = $('#lensbar'); if (lensbar) { /* lens changes while loading should not stack overlays */ }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV33); else initV33();
+
+// ArchLab case studies — data. Numbers are teaching simplifications, not claims about any real company.
+const CASES = [];
+const CK = { c: '#8b95b0', e: '#ff9900', s: '#5b8def', d: '#336791', h: '#dc382d', q: '#9aa0b4', x: '#a78bfa', o: '#34d399' };
+// N(id, label, why, opts)  opts: k kind, c capacity/instance, r replicas, sf stateful, sla
+const N = (id, label, why, o) => { o = o || {}; const k = o.k || 's'; const n = { id, label, why: why || '', color: CK[k] || CK.s };
+  if (k === 'd' || k === 'h') n.stateful = o.sf !== false; if (o.sf != null) n.stateful = o.sf;
+  n.capacity = o.off || k === 'c' ? 1e12 : (o.c || 0); if (!n.capacity) delete n.capacity; if (o.r) n.replicas = o.r; if (o.sla) n.sla = o.sla; if (o.pii) n.pii = true; if (o.pub) n.public = true; if (o.tier) n.tier = o.tier; return n; };
+const addCase = c => CASES.push(c);
+
+addCase({ id: 'urlshort', title: 'URL Shortener', lvl: 1, tags: ['read-heavy', 'caching', 'id-generation'], rps: 200,
+  sum: 'Turn long links into short ones and redirect billions of clicks. A classic read-heavy system where the interesting part is generating unique short codes without a bottleneck.',
+  reqs: ['Create a short link for a long URL', 'Redirect short → long in under 50 ms', 'Optional custom alias and expiry', 'Click analytics that never slow the redirect', '99.99% redirect availability'],
+  est: [['New links / day', '100 M', '100 M writes ÷ 86,400 s ≈ 1,200 writes/s'], ['Read : write', '100 : 1', 'People click far more than they create → 120 K reads/s average'], ['Peak redirect rate', '~300 K/s', '≈ 2.5 × average for a viral spike'], ['Storage (5 yrs)', '~1.5 TB', '100 M × 365 × 5 ≈ 180 B rows × ~500 B ≈ 90 TB raw; but only ~1 B/yr is kept long → plan sharding'], ['Short-code length', '7 chars', '62^7 ≈ 3.5 trillion codes — more than enough']],
+  steps: [
+    { t: 'Start simple', sc: '1 K users', rps: 200, why: 'One app server and one database. Create = insert a row; redirect = look the code up and answer with an HTTP redirect. Fine until traffic is more than a few hundred requests per second.',
+      add: [N('cl', 'Clients\nBrowsers / apps', 'Everyone who clicks or creates a link.', { k: 'c' }), N('app', 'Shortener API\nCreate + redirect', 'Single app doing both jobs.', { c: 400 }), N('db', 'PostgreSQL\ncode → url', 'One table keyed by short code.', { k: 'd', c: 1500 })],
+      e: [['cl', 'app', 'HTTPS'], ['app', 'db', 'SQL']] },
+    { t: 'Scale the web tier', sc: '100 K users', rps: 2000, why: 'Put a load balancer in front and run many identical stateless API servers. The app keeps no state so any server can answer any request.',
+      add: [N('lb', 'Load Balancer\nL7', 'Spreads requests and health-checks servers.', { k: 'e', c: 50000 })],
+      rm: ['app'], rme: [['cl', 'app']], chg: {}, e: [['cl', 'lb', 'HTTPS'], ['lb', 'app', 'round-robin']],
+      readd: [N('app', 'Shortener API\nStateless × N', 'Stateless means we can add servers at will.', { c: 600, r: 4 })] },
+    { t: 'Cache the hot reads', sc: '10 M users', rps: 20000, why: 'Redirects are ~100× more frequent than creates, and a small set of links gets most clicks. A Redis cache in front of the database serves the hot set from memory.',
+      add: [N('cache', 'Redis Cache\nhot codes', 'LRU cache; ~20% of links serve ~80% of clicks.', { k: 'h', c: 100000, r: 2 })], e: [['app', 'cache', 'GET code']],
+      chg: { app: { r: 12 } }, dec: { q: 'Which HTTP status should redirects use if you want click analytics on every visit?', o: ['301 Moved Permanently', '302 Found (temporary)', '200 with a meta refresh'], a: 1, w: '301 is cacheable by browsers, so repeat clicks never reach you and analytics under-count. 302 keeps every click visible at the cost of more traffic.' } },
+    { t: 'Generate unique codes', sc: '100 M users', rps: 60000, why: 'Hashing the long URL causes collisions and needs a read-before-write. Instead a Key Generation Service hands each app server a pre-allocated range of counters, base-62 encoded. No coordination on the hot path.',
+      add: [N('kgs', 'Key Generation\nRange allocator', 'Hands out blocks of 1 M ids; app servers then mint codes locally.', { c: 5000, r: 2, sf: true })], e: [['app', 'kgs', 'lease id range']],
+      chg: { app: { r: 40 } }, dec: { q: 'How do you avoid two servers minting the same short code?', o: ['Hash the URL and retry on collision', 'Give each server its own pre-leased counter range', 'Use random 7-char strings and hope'], a: 1, w: 'Leased ranges mean zero coordination per request and zero collisions; the allocator is touched once per million codes.' } },
+    { t: 'Shard and replicate storage', sc: '500 M users', rps: 200000, why: 'Shard the code→URL table by hash of the code across several primaries, each with read replicas. Because lookups are always by key, sharding is clean: no cross-shard queries.',
+      rm: ['db'], rme: [['app', 'db']], readd: [N('db', 'Sharded KV Store\ncode → url\nprimaries + replicas', 'Key-value access only; consistent hashing across shards.', { k: 'd', c: 8000, r: 30 })], e: [['app', 'db', 'get/put by code']], chg: { cache: { r: 12 } } },
+    { t: 'Analytics off the hot path', sc: '1 B users', rps: 300000, why: 'Each redirect emits a click event to a queue and returns immediately. A stream consumer aggregates counts into a warehouse. A slow analytics backend can never slow or break a redirect.',
+      add: [N('q', 'Click Event Stream\nKafka', 'Fire-and-forget; durable buffer.', { k: 'q', c: 400000, r: 3 }), N('agg', 'Aggregator\nStream job', 'Rolls clicks up per link and per minute.', { c: 30000, r: 8 }), N('wh', 'Analytics Store\nColumnar', 'Dashboards and reports read here.', { k: 'd', c: 20000, r: 4 })],
+      e: [['app', 'q', 'click event'], ['q', 'agg', 'consume'], ['agg', 'wh', 'write']], chg: { app: { r: 60 }, cache: { r: 20 } } }],
+  drills: [{ q: 'Redirect traffic: 100 M new links/day with a 100:1 read:write ratio. Average redirects per second?', a: 120000, unit: 'req/s', tol: 1.6, work: '100 M × 100 = 10 B reads/day ÷ 86,400 ≈ 115 K/s.' }, { q: 'How many distinct codes does a 7-character base-62 code give (in trillions)?', a: 3.5, unit: 'trillion', tol: 1.3, work: '62^7 ≈ 3.52 × 10^12.' }, { q: 'Cache sizing: 20% of 100 M daily-active links, each entry ~500 B. Memory needed (GB)?', a: 10, unit: 'GB', tol: 2, work: '20 M × 500 B = 10 GB — fits one big Redis node.' }],
+  quiz: [{ q: 'Why not use an auto-increment id from one database as the short code?', o: ['It is too slow to read', 'It becomes a single write bottleneck and a single point of failure', 'It cannot be base-62 encoded', 'It leaks user data'], a: 1, w: 'A single counter serializes every create; leased ranges remove it from the hot path.' }, { q: 'The redirect path should never wait on…', o: ['The cache', 'The analytics pipeline', 'The load balancer', 'DNS'], a: 1, w: 'Analytics is best-effort and asynchronous.' }, { q: 'What is the main risk of 301 redirects?', o: ['They are slower', 'Browsers cache them, hiding repeat clicks and making link changes/expiry hard', 'They break HTTPS', 'They cost more bandwidth'], a: 1, w: 'Cacheable permanence trades control and analytics for speed.' }],
+  trade: ['Hash vs counter ids: hashes are stateless but collide; counters are collision-free but need allocation.', '301 vs 302: cacheability vs observability.', 'Cache TTL: longer = cheaper, shorter = faster takedown of abusive links.'],
+  replay: [{ name: 'Redirect a hot link', path: ['cl', 'lb', 'app', 'cache'], say: ['Browser follows https://sho.rt/aZ3kP9', 'Load balancer', 'LB picks a healthy API server', 'API checks Redis first — hit, ~1 ms'] }, { name: 'Redirect a cold link', path: ['cl', 'lb', 'app', 'cache', 'app', 'db'], say: ['Click arrives', 'Routed to an API server', 'Cache miss', 'Back to the app', 'Shard lookup by code', ''] }, { name: 'Create a link', path: ['cl', 'lb', 'app', 'kgs', 'db'], say: ['POST /shorten', 'LB', 'App mints a code from its leased range', 'Rarely: lease a new range', 'Write the mapping to its shard'] }],
+  distract: ['GraphQL Gateway', 'Blockchain Ledger', 'GPU Cluster', 'Service Mesh', 'Search Index', 'Video Transcoder', 'Two-Phase Commit Coordinator'] });
+
+addCase({ id: 'ratelimit', title: 'Rate Limiter', lvl: 1, tags: ['edge', 'atomicity', 'fail-open'], rps: 1000,
+  sum: 'Protect APIs from abuse and overload by allowing each client only N requests per window. The challenge is counting accurately across many servers in microseconds.',
+  reqs: ['Limit per user / API key / IP', 'Decision in < 2 ms added latency', 'Work across a fleet of gateway servers', 'Configurable rules, hot-reloadable', 'Fail open if the limiter itself fails'],
+  est: [['Gateway traffic', '500 K req/s', 'Every request is checked → limiter sees the full rate'], ['Active keys', '50 M', 'Each key needs ~100 B of counter state'], ['Counter memory', '~5 GB', '50 M × 100 B'], ['Added latency budget', '< 2 ms', 'One Redis round trip in the same zone ≈ 0.3–0.5 ms']],
+  steps: [
+    { t: 'Local counters', sc: '1 gateway', rps: 1000, why: 'Each gateway keeps an in-memory counter per key. Easy and fast — but with many gateways every one allows the full limit, so the real limit is N × servers.',
+      add: [N('cl', 'API Clients', 'Apps calling the public API.', { k: 'c' }), N('gw', 'API Gateway\nlocal counters', 'In-memory token buckets.', { c: 5000 }), N('api', 'Backend API', 'The protected service.', { c: 2000 })], e: [['cl', 'gw', 'request'], ['gw', 'api', 'allowed']] },
+    { t: 'Shared counters in Redis', sc: '10 gateways', rps: 50000, why: 'Move counters to Redis so all gateways agree. The check-and-decrement must be atomic, so run it as a single Lua script — otherwise two gateways read the same count and both allow.',
+      add: [N('lb', 'Load Balancer', 'Spreads clients across gateways.', { k: 'e', c: 200000 }), N('rl', 'Redis\nrate counters', 'Token bucket per key, updated by a Lua script.', { k: 'h', c: 80000, r: 1 })],
+      rm: ['gw'], rme: [['cl', 'gw'], ['gw', 'api']], readd: [N('gw', 'API Gateway\nlimiter middleware', 'Calls Redis once per request.', { c: 8000, r: 10 })],
+      e: [['cl', 'lb', 'request'], ['lb', 'gw', ''], ['gw', 'rl', 'EVAL lua'], ['gw', 'api', 'allowed']], chg: { api: { r: 6 } },
+      dec: { q: 'Why run the rate-limit check as a Lua script in Redis?', o: ['It is faster than GET', 'It makes read-modify-write atomic', 'It compresses counters'], a: 1, w: 'Without atomicity two concurrent requests can both read “1 left” and both pass.' } },
+    { t: 'Pick the right algorithm', sc: '100 gateways', rps: 200000, why: 'Fixed windows allow 2× bursts at window edges. Token bucket allows controlled bursts with a steady refill; sliding-window log is exact but memory-hungry; sliding-window counter is the practical compromise.',
+      add: [N('cfg', 'Rules Service\nlimits per plan', 'Free = 60/min, Pro = 600/min, etc. Cached in gateways.', { c: 3000, r: 2 })], e: [['gw', 'cfg', 'rules (cached)']], chg: { gw: { r: 40 } },
+      dec: { q: 'Which algorithm allows short bursts but a steady long-term rate?', o: ['Fixed window counter', 'Token bucket', 'Sliding window log'], a: 1, w: 'Tokens accumulate up to a bucket size, so bursts are allowed up to that cap.' } },
+    { t: 'Shard Redis', sc: '500 K req/s', rps: 500000, why: 'One Redis tops out near 100 K ops/s. Shard counters by key (consistent hashing) so each key lives on exactly one shard and atomic scripts still work.',
+      rm: ['rl'], rme: [['gw', 'rl']], readd: [N('rl', 'Redis Cluster\nsharded counters', 'Hash slot per key; replicas for failover.', { k: 'h', c: 80000, r: 8 })], e: [['gw', 'rl', 'EVAL lua']], chg: { gw: { r: 80 }, api: { r: 40 }, lb: { r: 3 } } },
+    { t: 'Fail open and observe', sc: 'production', rps: 500000, why: 'If Redis is unreachable the gateway allows traffic (fail open) and falls back to a coarse local limit — a limiter outage must not become an API outage. Metrics show who is throttled and why.',
+      add: [N('lc', 'Local fallback\nin-process bucket', 'Coarse per-server limit when Redis is down.', { c: 100000, sf: false }), N('mon', 'Metrics & Alerts\nthrottle rate', 'Alert when 429 rate spikes.', { k: 'o', c: 50000 })], e: [['gw', 'lc', 'if Redis fails'], ['gw', 'mon', 'counters']] }],
+  drills: [{ q: '500 K req/s, each check is one Redis op, a shard handles ~80 K ops/s. Minimum shards?', a: 7, unit: 'shards', tol: 1.5, work: '500 K ÷ 80 K ≈ 6.25 → 7; add headroom → 8–10.' }, { q: '50 M active keys × 100 bytes of state = ? GB', a: 5, unit: 'GB', tol: 1.3, work: '50 M × 100 B = 5 GB.' }],
+  quiz: [{ q: 'A limiter dependency (Redis) goes down. What should the gateway do for a public API?', o: ['Reject all traffic', 'Fail open with a coarse local limit', 'Retry forever', 'Shut down'], a: 1, w: 'Availability of the API matters more than perfect limiting for a short outage.' }, { q: 'Which problem do fixed windows have?', o: ['Too much memory', 'Up to 2× burst at window boundaries', 'No atomicity', 'They need a database'], a: 1, w: 'A client can use the full limit at the end of one window and again at the start of the next.' }, { q: 'What identifies a client for limiting?', o: ['Only IP', 'Only API key', 'It depends: key, user, IP and endpoint can be combined', 'Only device id'], a: 2, w: 'IP alone punishes shared NATs; keys alone miss anonymous abuse.' }],
+  trade: ['Accuracy vs memory: sliding log is exact, counters approximate.', 'Central Redis vs local counters: consistency vs latency.', 'Fail open vs fail closed: availability vs protection.'],
+  replay: [{ name: 'Allowed request', path: ['cl', 'lb', 'gw', 'rl', 'gw', 'api'], say: ['Client calls the API', 'LB picks a gateway', 'Gateway extracts the API key', 'Lua script atomically takes a token', 'Token available → forward', 'Backend serves the request'] }, { name: 'Redis outage', path: ['cl', 'lb', 'gw', 'lc', 'api'], say: ['Request', '', 'Redis call times out', 'Fallback local bucket decides', 'Request still served'] }],
+  distract: ['Message Broker', 'CDN', 'Search Index', 'Video Transcoder', 'Graph Database', 'Blockchain Ledger'] });
+
+addCase({ id: 'notify', title: 'Notification System', lvl: 2, tags: ['async', 'retries', 'idempotency', 'fan-out'], rps: 500,
+  sum: 'Deliver push, SMS and email reliably to millions of users — without double-sending, without hammering providers, and without losing a message when a vendor is down.',
+  reqs: ['Push, SMS, email, in-app channels', 'Per-user preferences and quiet hours', 'At-least-once delivery without duplicates visible to users', 'Prioritise OTPs over marketing', 'Rate-limit per provider and per user'],
+  est: [['Notifications / day', '1 B', 'Marketing bursts dominate'], ['Peak', '100 K/s', 'A campaign sent “now” to 50 M users in ~10 min'], ['Events stored 30 d', '~30 TB', '1 B × 1 KB × 30']],
+  steps: [
+    { t: 'Direct calls', sc: '10 K users', rps: 500, why: 'Services call the push/SMS/email provider directly. Simple, but a slow provider blocks the caller and a crash loses the message.',
+      add: [N('svc', 'Product Services\norders, auth, social', 'Anything that needs to notify.', { c: 3000 }), N('prov', 'Provider SDK\nFCM / Twilio / SES', 'Third-party delivery.', { k: 'x', c: 800 })], e: [['svc', 'prov', 'send']] },
+    { t: 'Notification service + queue', sc: '1 M users', rps: 5000, why: 'Callers hand events to a Notification Service that validates and enqueues. A durable queue decouples producers from slow providers and absorbs spikes.',
+      add: [N('ns', 'Notification API\nvalidate + enqueue', 'Single front door; returns 202.', { c: 4000, r: 3 }), N('q', 'Message Queue\nKafka / SQS', 'Durable buffer, partitioned.', { k: 'q', c: 50000, r: 3 })],
+      rm: [], rme: [['svc', 'prov']], e: [['svc', 'ns', 'event'], ['ns', 'q', 'enqueue'], ['q', 'prov', 'deliver']], chg: { svc: { r: 4 } } },
+    { t: 'Channel workers + templates + preferences', sc: '10 M users', rps: 20000, why: 'Separate queues and worker pools per channel so a stalled SMS vendor cannot delay push. Workers render templates and check user preferences and quiet hours before sending.',
+      add: [N('pref', 'Preferences Store\nopt-outs, quiet hours', 'Checked before every send.', { k: 'd', c: 30000, r: 3 }), N('wp', 'Push Workers', 'Send to APNs/FCM.', { c: 3000, r: 10 }), N('ws', 'SMS Workers', 'Send to SMS gateways.', { c: 300, r: 10 }), N('we', 'Email Workers', 'Send via email provider.', { c: 1000, r: 10 })],
+      rme: [['q', 'prov']], e: [['q', 'wp', 'push topic'], ['q', 'ws', 'sms topic'], ['q', 'we', 'email topic'], ['wp', 'pref', 'check'], ['ns', 'pref', 'check opt-out'], ['wp', 'prov', 'APNs / FCM'], ['ws', 'prov', 'SMS gateway'], ['we', 'prov', 'SMTP / API']], chg: {},
+      dec: { q: 'One queue for everything, or one per channel?', o: ['One shared queue — simpler', 'One per channel (and priority)', 'No queue; use threads'], a: 1, w: 'Isolation: a backed-up email vendor must not delay OTP SMS or push.' } },
+    { t: 'Retries, DLQ, idempotency', sc: '50 M users', rps: 60000, why: 'Provider calls fail. Retry with exponential backoff and jitter; after N tries move the message to a dead-letter queue for inspection. An idempotency key (event id + channel) stored in Redis prevents sending twice when a retry races a slow success.',
+      add: [N('idem', 'Idempotency Store\nRedis', 'SETNX event-id:channel — skip if already sent.', { k: 'h', c: 100000, r: 3 }), N('dlq', 'Dead-Letter Queue', 'Poison or exhausted messages for review.', { k: 'q', c: 20000, r: 2 })],
+      e: [['wp', 'idem', 'dedupe'], ['ws', 'idem', 'dedupe'], ['we', 'idem', 'dedupe'], ['wp', 'dlq', 'after N fails']], chg: { wp: { r: 25 }, ws: { r: 30 }, we: { r: 20 }, q: { r: 6 } } },
+    { t: 'Priority lanes + provider limits', sc: '100 M users', rps: 100000, why: 'OTP and security alerts use a high-priority lane with reserved capacity; marketing uses a bulk lane that is throttled to the provider’s rate limits. A per-user limiter stops notification spam.',
+      add: [N('pq', 'Priority Lane\nOTP / alerts', 'Reserved workers, tiny queue, tight SLA.', { k: 'q', c: 60000, r: 3 }), N('lim', 'Rate Limiter\nper user + provider', 'Max N pushes/day per user; vendor QPS caps.', { k: 'h', c: 80000, r: 3 })],
+      e: [['ns', 'pq', 'priority=high'], ['pq', 'ws', 'OTP fast path'], ['wp', 'lim', 'throttle'], ['we', 'lim', 'throttle']], chg: { ws: { r: 40 }, wp: { r: 40 } } },
+    { t: 'Delivery tracking', sc: 'production', rps: 100000, why: 'Providers send delivery receipts and click events back via webhooks. Store status per notification for support, analytics and retry-on-undelivered.',
+      add: [N('wh', 'Webhook Receiver\ndelivery receipts', 'Provider callbacks.', { c: 20000, r: 4 }), N('log', 'Delivery Log\nCassandra', 'Status per notification id.', { k: 'd', c: 40000, r: 6 })], e: [['prov', 'wh', 'receipt'], ['wh', 'log', 'status']] }],
+  drills: [{ q: 'A campaign hits 50 M users within 10 minutes. Required send rate (K/s)?', a: 83, unit: 'K/s', tol: 1.4, work: '50 M ÷ 600 s ≈ 83 K/s.' }, { q: 'SMS vendor allows 300 msg/s per connection. 40 K SMS/s needs how many connections?', a: 133, unit: 'connections', tol: 1.5, work: '40,000 ÷ 300 ≈ 133.' }],
+  quiz: [{ q: 'At-least-once delivery plus retries risks…', o: ['Message loss', 'Duplicate sends', 'Slow providers', 'Cold caches'], a: 1, w: 'Hence idempotency keys.' }, { q: 'Why separate queues per channel?', o: ['Cheaper', 'Failure isolation', 'Easier schemas', 'Required by Kafka'], a: 1, w: 'A stalled vendor only backs up its own lane.' }, { q: 'Where does the opt-out check belong?', o: ['In the client app', 'Before enqueue and again at send time', 'Only monthly batch', 'Never'], a: 1, w: 'Preferences can change while a message is queued.' }],
+  trade: ['Exactly-once is impractical; use at-least-once + idempotent send.', 'Priority lanes cost reserved capacity but protect OTPs.', 'Retry storms: always backoff with jitter.'],
+  replay: [{ name: 'OTP SMS', path: ['svc', 'ns', 'pq', 'ws', 'idem'], say: ['Auth service wants to send an OTP', 'Notification API validates', 'High-priority lane', 'SMS worker picks it up immediately', 'Idempotency check, then send'] }, { name: 'Marketing push', path: ['svc', 'ns', 'q', 'wp', 'pref', 'lim'], say: ['Campaign event', '202 Accepted', 'Bulk queue', 'Push worker', 'Check opt-out and quiet hours', 'Throttle to FCM limits'] }],
+  distract: ['CDN', 'Graph Database', 'Search Index', 'Video Transcoder', 'Geo Index', 'Blockchain Ledger'] });
+
+addCase({ id: 'whatsapp', title: 'WhatsApp / Chat Messaging', lvl: 3, tags: ['persistent-connections', 'store-and-forward', 'e2e-encryption'], rps: 1000,
+  sum: 'Deliver billions of messages in real time over persistent connections, to phones that go offline constantly — with delivery receipts, groups, media and end-to-end encryption.',
+  reqs: ['1:1 and group chat, near-real-time', 'Messages delivered exactly once to the user, even after being offline', 'Sent / delivered / read receipts', 'Media sharing up to 100 MB', 'End-to-end encryption; servers cannot read content'],
+  est: [['Messages / day', '100 B', '≈ 1.2 M messages/s average, ~3 M peak'], ['Concurrent connections', '500 M+', 'One long-lived socket per online phone; ~100 K per gateway → ~5,000 gateways'], ['Text storage', 'transient', 'Server only keeps undelivered messages; 100 B × ~100 B ≈ 10 TB in flight at most'], ['Media', '~5 PB/day', '2 B media/day × ~2.5 MB']],
+  steps: [
+    { t: 'One chat server', sc: '10 K users', rps: 1000, why: 'Phones open a WebSocket to a chat server. The server finds the recipient’s socket and pushes the message, writing it to a database.',
+      add: [N('ph', 'Mobile Clients', 'Phones with a persistent socket.', { k: 'c' }), N('cs', 'Chat Server\nWebSocket', 'Holds sockets; routes messages.', { c: 3000 }), N('db', 'Message Store\nSQL', 'All messages.', { k: 'd', c: 5000 })], e: [['ph', 'cs', 'WebSocket'], ['cs', 'db', 'persist']] },
+    { t: 'Many gateways + session registry', sc: '10 M users', rps: 50000, why: 'One server holds ~100 K sockets, so run thousands. Sender and recipient land on different gateways, so a session registry maps user → gateway and messages hop gateway-to-gateway.',
+      add: [N('lb', 'L4 Load Balancer', 'Connection-level balancing (TCP).', { k: 'e', c: 400000 }), N('reg', 'Session Registry\nuser → gateway', 'Redis; updated on connect/disconnect.', { k: 'h', c: 150000, r: 3 })],
+      rm: [], rme: [['ph', 'cs']], e: [['ph', 'lb', 'TCP/TLS'], ['lb', 'cs', ''], ['cs', 'reg', 'lookup / register']], chg: { cs: { c: 40000, r: 6 } } },
+    { t: 'Store-and-forward for offline users', sc: '100 M users', rps: 200000, why: 'If the recipient has no live socket the message goes to a per-user offline mailbox and a push notification wakes the phone. When the phone reconnects, it drains the mailbox and acks; the server deletes only after the ack.',
+      add: [N('mb', 'Offline Mailbox\nper-user queue', 'Keyed by user id; TTL 30 days.', { k: 'd', c: 100000, r: 10 }), N('push', 'Push Gateway\nAPNs / FCM', 'Wakes the app; carries no content.', { k: 'x', c: 40000, r: 3 })],
+      e: [['cs', 'mb', 'recipient offline'], ['cs', 'push', 'wake-up']], rm: ['db'], rme: [['cs', 'db']], chg: { cs: { r: 20 } },
+      dec: { q: 'When is it safe to delete a message from the server’s mailbox?', o: ['When it is sent to the socket', 'When the client acknowledges receipt', 'After 24 hours always'], a: 1, w: 'A socket write can succeed while the phone is already gone; only the application-level ack proves delivery.' } },
+    { t: 'Groups and receipts', sc: '500 M users', rps: 600000, why: 'A group message is stored once and fanned out by a group service to each member’s mailbox or socket (groups are capped to keep fan-out bounded). Receipts are tiny messages flowing the other way.',
+      add: [N('grp', 'Group Service\nmembership + fan-out', 'Expands one message to N recipients.', { c: 40000, r: 12 }), N('gdb', 'Group Metadata\nmembers, admins', 'Small, cache-friendly.', { k: 'd', c: 50000, r: 4 })], e: [['cs', 'grp', 'group msg'], ['grp', 'gdb', 'members'], ['grp', 'cs', 'fan-out']], chg: { cs: { r: 40 } } },
+    { t: 'Media via blob store + CDN', sc: '1 B users', rps: 1000000, why: 'Never push megabytes through chat sockets. The sender uploads an encrypted blob to object storage and sends only a small message carrying the URL and decryption key. The recipient downloads from a CDN.',
+      add: [N('obj', 'Object Storage\nencrypted media', 'Blobs are ciphertext; server cannot read.', { k: 'd', c: 200000, r: 20 }), N('cdn', 'CDN\nmedia edge', 'Absorbs popular forwards.', { k: 'e', c: 800000, r: 4 })], e: [['ph', 'obj', 'upload'], ['obj', 'cdn', 'origin'], ['cdn', 'ph', 'download']], chg: { cs: { r: 50 }, reg: { r: 6 } } },
+    { t: 'End-to-end encryption', sc: 'production', rps: 1000000, why: 'Clients hold the keys. A key server stores only public prekeys; sessions use a ratchet so each message has a new key. Servers route ciphertext they cannot read — so server-side search or moderation of content is deliberately impossible.',
+      add: [N('keys', 'Key Directory\npublic prekeys', 'Public keys only; private keys never leave the device.', { k: 'd', c: 60000, r: 4 })], e: [['ph', 'keys', 'fetch prekeys'], ['cs', 'keys', 'verify']] }],
+  drills: [{ q: '100 B messages/day. Average messages per second (millions)?', a: 1.16, unit: 'M/s', tol: 1.3, work: '100 B ÷ 86,400 ≈ 1.16 M/s.' }, { q: '500 M concurrent sockets, 100 K per gateway. Gateways needed (thousands)?', a: 5, unit: 'K servers', tol: 1.3, work: '500 M ÷ 100 K = 5,000.' }, { q: 'Registry entry ~50 B × 500 M online users = ? GB', a: 25, unit: 'GB', tol: 1.5, work: '≈ 25 GB — fits a Redis cluster.' }],
+  quiz: [{ q: 'Why does the session registry exist?', o: ['To store messages', 'To find which gateway holds a user’s socket', 'To encrypt messages', 'To count users'], a: 1, w: 'Sender and recipient connect to different gateways.' }, { q: 'Where do media bytes travel?', o: ['Over the chat WebSocket', 'To object storage/CDN; only a reference goes in the message', 'Through the registry', 'Via email'], a: 1, w: 'Keeps the real-time path small and fast.' }, { q: 'What does E2E encryption prevent?', o: ['Packet loss', 'Server reading message content', 'Offline delivery', 'Group chats'], a: 1, w: 'Only endpoints can decrypt.' }],
+  trade: ['Ephemeral server storage = privacy and low cost, but multi-device history needs client-side sync.', 'Group size caps bound fan-out cost.', 'Push payloads carry no content to preserve E2E.'],
+  replay: [{ name: 'Message to an online friend', path: ['ph', 'lb', 'cs', 'reg', 'cs', 'ph'], say: ['Alice sends', 'L4 balancer', 'Her gateway receives', 'Registry: Bob is on gateway 4721', 'Hop to Bob’s gateway', 'Bob’s socket delivers; ack flows back'] }, { name: 'Message to an offline friend', path: ['ph', 'lb', 'cs', 'reg', 'mb', 'push'], say: ['Alice sends', '', 'Gateway', 'Registry: no socket', 'Stored in Bob’s mailbox', 'Silent push wakes his phone'] }],
+  distract: ['Search Index', 'Graph Database', 'Video Transcoder', 'Geo Index', 'Blockchain Ledger', 'Recommendation Engine'] });
+
+addCase({ id: 'uber', title: 'Uber / Ride Hailing', lvl: 3, tags: ['geo-index', 'matching', 'real-time', 'surge'], rps: 500,
+  sum: 'Match riders to nearby drivers in seconds while millions of drivers stream GPS updates. The core problems are geospatial indexing, a fair matching algorithm and dynamic pricing.',
+  reqs: ['Show nearby drivers on the map', 'Request a ride; match in < 10 s', 'Live trip tracking and ETA', 'Dynamic (surge) pricing', 'Payments and receipts'],
+  est: [['Active drivers', '5 M', 'Each sends a GPS ping every 4 s → 1.25 M writes/s'], ['Rides / day', '25 M', '≈ 300 rides/s avg, 1,000/s peak'], ['Location storage', '~1 GB hot', '5 M × ~200 B latest position only'], ['Match latency', '< 10 s', 'Includes driver accept window']],
+  steps: [
+    { t: 'Basic ride request', sc: '1 city', rps: 240, why: 'Riders and drivers talk to a monolith. Driver locations are rows in a database; “nearby” is a SQL range query on lat/long. Fine for one small city.',
+      add: [N('rider', 'Rider App', '', { k: 'c' }), N('drv', 'Driver App', '', { k: 'c' }), N('mono', 'Ride Service\nmonolith', 'Requests, matching, trips.', { c: 800 }), N('db', 'SQL Database\ndrivers, trips', 'Everything in one DB.', { k: 'd', c: 1200 })], e: [['rider', 'mono', 'request ride'], ['drv', 'mono', 'GPS + accept'], ['mono', 'db', 'SQL']] },
+    { t: 'Split location from trips', sc: '50 cities', rps: 20000, why: 'GPS pings are a firehose of overwrites, not transactions. A location service keeps only the latest position per driver in memory, indexed by a geo grid. Trips stay in a durable database.',
+      add: [N('gw', 'API Gateway', 'Auth, routing, limits.', { k: 'e', c: 100000 }), N('loc', 'Location Service\nlatest position', 'Handles 1 M+ writes/s in memory.', { c: 100000, r: 6 }), N('geo', 'Geo Index\nS2 / H3 cells', 'Cell id → drivers in that cell. Redis or in-memory.', { k: 'h', c: 200000, r: 6 }), N('trip', 'Trip Service', 'Trip state machine.', { c: 3000, r: 6 })],
+      rm: ['mono'], rme: [['rider', 'mono'], ['drv', 'mono'], ['mono', 'db']], e: [['rider', 'gw', 'HTTPS'], ['drv', 'gw', 'GPS pings'], ['gw', 'loc', 'update'], ['loc', 'geo', 'cell update'], ['gw', 'trip', 'request / accept'], ['trip', 'db', 'SQL']],
+      dec: { q: 'How do you find “drivers within 2 km” fast?', o: ['SELECT with lat/long BETWEEN', 'Map positions to hierarchical cells (S2/H3) and query neighbouring cells', 'Scan all drivers'], a: 1, w: 'Cell ids turn 2-D proximity into a handful of key lookups.' } },
+    { t: 'Matching service', sc: '100 cities', rps: 60000, why: 'A dispatcher takes a request, asks the geo index for nearby available drivers, ranks them by ETA (not straight-line distance) and offers the trip to the best one with a short timeout, then the next.',
+      add: [N('match', 'Matching / Dispatch\nrank by ETA', 'Offers to one driver at a time; handles timeouts.', { c: 4000, r: 12 }), N('eta', 'ETA Service\nroad graph', 'Routing + live traffic.', { c: 8000, r: 10 })], e: [['trip', 'match', 'new request'], ['match', 'geo', 'nearby drivers'], ['match', 'eta', 'rank by ETA'], ['match', 'drv', 'offer'], ['rider', 'gw', '']],
+      dec: { q: 'Should the dispatcher offer a ride to all nearby drivers at once?', o: ['Yes — fastest pickup', 'No — offer sequentially/in small batches with timeouts', 'Offer to a random driver'], a: 1, w: 'Broadcasting causes races, double accepts and driver frustration; ordered offers with timeouts keep it fair.' } },
+    { t: 'Real-time trip streaming', sc: '1 K cities of load', rps: 150000, why: 'Riders watch the car move. Push location over WebSockets instead of polling, fanned from a pub/sub bus so any gateway can serve any trip.',
+      add: [N('ws', 'Realtime Gateway\nWebSocket push', 'Streams driver position to the rider.', { c: 60000, r: 20 }), N('bus', 'Pub/Sub Bus\ntrip updates', 'Topic per trip.', { k: 'q', c: 400000, r: 4 })], e: [['loc', 'bus', 'position'], ['trip', 'bus', 'state change'], ['bus', 'ws', 'subscribe'], ['ws', 'rider', 'live updates']], chg: { loc: { r: 12 } } },
+    { t: 'Surge pricing', sc: 'peak events', rps: 200000, why: 'A stream job compares demand (requests) with supply (idle drivers) per cell every minute and publishes a price multiplier. Smoothing and caps prevent flapping and bad press.',
+      add: [N('stream', 'Stream Processor\ndemand vs supply', 'Windowed counts per cell.', { c: 100000, r: 6 }), N('price', 'Pricing Service\nmultiplier per cell', 'Reads latest multiplier; applies caps.', { c: 20000, r: 6 })], e: [['bus', 'stream', 'events'], ['stream', 'price', 'multiplier'], ['gw', 'price', 'fare quote']], chg: {} },
+    { t: 'Payments and sharding by city', sc: 'global', rps: 200000, why: 'Payments run as an idempotent saga after the trip ends. Trips, drivers and matching shard by city/region so a problem in one region never takes down another.',
+      add: [N('pay', 'Payment Service\nsaga + idempotency', 'Authorise at request, capture at end.', { c: 3000, r: 6 }), N('psp', 'Payment Provider', '', { k: 'x', c: 5000 })], e: [['trip', 'pay', 'trip ended'], ['pay', 'psp', 'charge']], chg: { db: { r: 12, c: 4000 }, trip: { r: 20 } } }],
+  drills: [{ q: '5 M online drivers ping every 4 s. Location writes per second (millions)?', a: 1.25, unit: 'M/s', tol: 1.3, work: '5 M ÷ 4 = 1.25 M/s.' }, { q: 'Latest position only: 5 M drivers × 200 B = ? GB', a: 1, unit: 'GB', tol: 1.5, work: '1 GB — in memory.' }, { q: '25 M rides/day. Average rides per second?', a: 290, unit: 'rides/s', tol: 1.3, work: '25 M ÷ 86,400 ≈ 290.' }],
+  quiz: [{ q: 'Why not store driver GPS history in the main SQL DB for matching?', o: ['SQL cannot store floats', 'It is a high-rate overwrite workload that needs memory-speed indexing', 'Privacy law', 'It is too accurate'], a: 1, w: 'Matching only needs the latest position.' }, { q: 'Matching ranks drivers by…', o: ['Straight-line distance', 'Estimated time of arrival over roads', 'Driver age', 'Alphabetical'], a: 1, w: 'A river or one-way street makes straight-line distance misleading.' }, { q: 'Why shard by city?', o: ['Taxes', 'Locality of data and blast-radius isolation', 'Cheaper SSD', 'GPS needs it'], a: 1, w: 'Riders and drivers only interact locally.' }],
+  trade: ['Accuracy vs freshness of location (ping interval, battery).', 'Sequential offers are fair but slower than broadcast.', 'Surge smoothing: responsiveness vs price stability.'],
+  replay: [{ name: 'Request and match', path: ['rider', 'gw', 'trip', 'match', 'geo', 'eta', 'match', 'drv'], say: ['Rider taps Request', 'Gateway authenticates', 'Trip service creates the trip', 'Dispatcher starts matching', 'Geo index returns nearby available drivers', 'ETA ranks them', 'Best driver chosen', 'Offer pushed to the driver app'] }, { name: 'Live tracking', path: ['drv', 'gw', 'loc', 'bus', 'ws', 'rider'], say: ['Driver GPS ping', 'Gateway', 'Latest position stored', 'Published to the trip topic', 'Realtime gateway', 'Rider sees the car move'] }],
+  distract: ['Video Transcoder', 'CDN Origin Shield', 'Search Index', 'Blockchain Ledger', 'Graph Database', 'Web Crawler'] });
+
+addCase({ id: 'netflix', title: 'Netflix / Video Streaming', lvl: 3, tags: ['cdn', 'transcoding', 'control-vs-data-plane', 'resilience'], rps: 500,
+  sum: 'Stream high-quality video to hundreds of millions of devices. Almost all bytes are served from servers inside ISPs; the cloud control plane only decides what to play and where from.',
+  reqs: ['Instant playback with adaptive quality', 'Catalog browse and personalised home page', 'Works on thousands of device types', 'Survive failures of any single component or region', 'Cost-efficient bandwidth'],
+  est: [['Concurrent streams (peak)', '30 M', '× ~5 Mbps ≈ 150 Tbps egress'], ['Catalog size', '~15 K titles', '× ~120 encodes (bitrates × codecs × audio) ≈ 2 M files'], ['Storage per title', '~1–2 TB', 'All renditions + audio + subtitles'], ['Control-plane calls', '~100 K/s', 'Play + browse; tiny compared to video bytes']],
+  steps: [
+    { t: 'Serve files from a web server', sc: '10 K viewers', rps: 500, why: 'Start with a web app and object storage serving MP4 files directly. One bitrate, no adaptation — buffering for anyone on a bad connection.',
+      add: [N('tv', 'Viewer Devices', '', { k: 'c' }), N('app', 'Web / API Server', 'Catalog + playback URLs.', { c: 600 }), N('obj', 'Object Storage\nMP4 files', 'Video bytes.', { k: 'd', c: 800 })], e: [['tv', 'app', 'browse / play'], ['tv', 'obj', 'download video']] },
+    { t: 'Encode into many renditions', sc: '1 M viewers', rps: 10000, why: 'An ingest pipeline splits each master into chunks, encodes them in parallel into a ladder of resolutions/bitrates and codecs, and packages for adaptive streaming (HLS/DASH). The player switches quality every few seconds based on measured bandwidth.',
+      add: [N('ing', 'Ingest + QC\nstudio masters', 'Validate masters.', { off: 1 }), N('enc', 'Encoding Farm\nparallel chunks', 'Thousands of workers, per-title optimisation.', { off: 1 }), N('pk', 'Packager\nHLS / DASH + DRM', 'Manifests and encryption.', { off: 1 })],
+      e: [['ing', 'enc', 'chunk jobs'], ['enc', 'pk', 'renditions'], ['pk', 'obj', 'segments']], chg: { app: { r: 10 } } },
+    { t: 'Add a CDN', sc: '20 M viewers', rps: 100000, why: 'Origin storage cannot serve 100 Tbps. A CDN caches segments near viewers. Popular titles live at the edge; only misses go back to origin.',
+      add: [N('cdn', 'CDN\nedge caches', 'Segment cache close to users.', { k: 'e', c: 500000, r: 20 })], rme: [['tv', 'obj']], e: [['tv', 'cdn', 'segments'], ['cdn', 'obj', 'cache miss']], chg: { app: { r: 30 }, obj: { r: 20, c: 5000 } },
+      dec: { q: 'Where should most video bytes be served from?', o: ['The cloud region that stores them', 'Caches inside or next to ISPs, close to viewers', 'The user’s device peer-to-peer only'], a: 1, w: 'Egress is the dominant cost; placing caches inside ISPs avoids transit and lowers latency.' } },
+    { t: 'Own the edge: Open Connect style appliances', sc: '200 M viewers', rps: 400000, why: 'At this scale operate your own cache appliances inside ISP networks. During off-peak hours they pre-fill with the titles predicted to be popular tomorrow, so peak-time traffic never touches the cloud.',
+      add: [N('oc', 'ISP Edge Appliances\npre-filled nightly', 'Serve >95% of bytes from inside the ISP.', { k: 'e', c: 800000, r: 200 }), N('fill', 'Fill Controller\npopularity forecast', 'Decides what each box stores.', { c: 2000, r: 4 })], rme: [['tv', 'cdn']], e: [['tv', 'oc', 'segments'], ['oc', 'cdn', 'fill (off-peak)'], ['fill', 'oc', 'manifest'], ['fill', 'obj', 'catalogue']], chg: { cdn: { r: 60 }, obj: { c: 40000 } } },
+    { t: 'Control plane and personalisation', sc: 'global', rps: 600000, why: 'Cloud services (play, catalog, recommendations, licensing) decide which edge box a device should use and what to show. They are small, stateless and heavily cached.',
+      add: [N('play', 'Playback Service\nlicence + steering', 'Returns manifest and best edge URL.', { c: 6000, r: 40 }), N('rec', 'Recommendations\nprecomputed rows', 'Offline models; served from cache.', { c: 10000, r: 30 }), N('kv', 'EVCache\nsession + rows', 'Memory cache for the home page.', { k: 'h', c: 200000, r: 30 })],
+      e: [['tv', 'play', 'play request'], ['play', 'fill', 'which edge?'], ['tv', 'rec', 'home page'], ['rec', 'kv', 'cached rows'], ['play', 'kv', 'session']], chg: { app: { r: 50, c: 8000 } } },
+    { t: 'Design for failure', sc: 'production', rps: 600000, why: 'Everything is replicated across regions; the system is tested by deliberately killing instances and regions (chaos engineering). When a dependency is down, fall back to cached or generic content instead of failing playback.',
+      add: [N('chaos', 'Chaos Engineering\nfailure injection', 'Randomly kills instances and regions in production.', { k: 'o', off: 1 }), N('fb', 'Fallback Content\ngeneric rows', 'Used when personalisation is down.', { k: 'h', c: 100000, r: 6 })], e: [['chaos', 'play', 'inject faults'], ['rec', 'fb', 'degrade to']] }],
+  drills: [{ q: '30 M concurrent streams × 5 Mbps = ? Tbps', a: 150, unit: 'Tbps', tol: 1.3, work: '30 M × 5 Mbps = 150 Tbps.' }, { q: 'A 2-hour movie at 5 Mbps is about how many GB?', a: 4.5, unit: 'GB', tol: 1.3, work: '5 Mb/s × 7,200 s = 36,000 Mb = 4.5 GB.' }],
+  quiz: [{ q: 'What flows through the cloud control plane?', o: ['Video bytes', 'Metadata, licences and steering decisions', 'Encoded chunks', 'ISP routing tables'], a: 1, w: 'Video bytes come from edge caches.' }, { q: 'Why encode into many renditions?', o: ['To waste storage', 'So the player can adapt to changing bandwidth and device ability', 'DRM requires it', 'Searching'], a: 1, w: 'Adaptive bitrate keeps playback smooth.' }, { q: 'Why pre-fill caches off-peak?', o: ['Cheaper electricity', 'Fill traffic does not compete with viewers at peak', 'Law', 'Caches are write-once'], a: 1, w: 'Moves bulk transfer to quiet hours.' }],
+  trade: ['Own appliances = capex and ops vs lower bandwidth cost at scale.', 'More renditions = better quality but more storage and encode time.', 'Chaos testing finds weaknesses early but needs strong guardrails.'],
+  replay: [{ name: 'Press play', path: ['tv', 'play', 'fill', 'oc'], say: ['Viewer presses play', 'Playback service checks licence', 'Steering picks the best edge box', 'Segments stream from inside the ISP'] }, { name: 'Edge miss', path: ['tv', 'oc', 'cdn', 'obj'], say: ['Player requests a segment', 'Edge box does not have it', 'Falls back to regional cache', 'Last resort: origin storage'] }],
+  distract: ['Geo Index', 'Blockchain Ledger', 'Graph Database', 'Rate Limiter', 'Payment Saga', 'Web Crawler'] });
+
+addCase({ id: 'instagram', title: 'Instagram / Social Feed', lvl: 3, tags: ['fan-out', 'feed', 'cdn', 'hybrid'], rps: 500,
+  sum: 'Let people post photos and see a ranked feed of the accounts they follow. The central choice is when to build each user’s feed: at write time or at read time.',
+  reqs: ['Upload photos and videos', 'Follow accounts; see a feed in < 300 ms', 'Likes and comments', 'Handle celebrity accounts with 100 M+ followers', 'Search and Explore'],
+  est: [['Feed reads', '500 M DAU × 10 opens', '≈ 60 K feed reads/s average'], ['Posts / day', '100 M', '≈ 1,200 posts/s'], ['Media / day', '~100 TB', '100 M × ~1 MB after resizes'], ['Fan-out writes', 'avg followers 200', '1,200 posts/s × 200 = 240 K feed inserts/s']],
+  steps: [
+    { t: 'Pull model', sc: '10 K users', rps: 300, why: 'On every feed open: look up everyone I follow, fetch their recent posts, merge by time. Trivial to build, but cost grows with the number of follows on every read.',
+      add: [N('app', 'Mobile App', '', { k: 'c' }), N('api', 'App Server', 'Builds feed on demand.', { c: 500 }), N('db', 'SQL Database\nusers, follows, posts', 'JOIN across follows.', { k: 'd', c: 600 })], e: [['app', 'api', 'GET /feed'], ['api', 'db', 'join']] },
+    { t: 'Media pipeline', sc: '1 M users', rps: 5000, why: 'Photos go straight to object storage via signed URLs, not through app servers. A worker makes thumbnails and renditions. The CDN serves images; the database stores only metadata.',
+      add: [N('obj', 'Object Storage\noriginals + sizes', '', { k: 'd', c: 100000, r: 4 }), N('rz', 'Image Workers\nresize / filters', 'Async after upload.', { c: 200, r: 10 }), N('cdn', 'CDN', 'Serves thumbnails and photos.', { k: 'e', c: 500000, r: 4 })], e: [['app', 'obj', 'signed upload'], ['obj', 'rz', 'event'], ['rz', 'obj', 'renditions'], ['app', 'cdn', 'images'], ['cdn', 'obj', 'origin']], chg: { api: { r: 6 } } },
+    { t: 'Precompute feeds (push)', sc: '50 M users', rps: 20000, why: 'Fan-out on write: when someone posts, a worker pushes the post id into each follower’s feed list in Redis. Reading a feed becomes one cached list fetch. Writes cost more; reads become cheap.',
+      add: [N('fan', 'Fan-out Workers', 'Insert post id into followers’ feeds.', { c: 3000, r: 20 }), N('feed', 'Feed Cache\nRedis lists per user', 'Newest ~500 ids per user.', { k: 'h', c: 100000, r: 10 }), N('q', 'Post Events\nKafka', '', { k: 'q', c: 200000, r: 3 })],
+      e: [['api', 'q', 'new post'], ['q', 'fan', 'consume'], ['fan', 'feed', 'LPUSH to followers'], ['api', 'feed', 'read feed']], chg: { api: { r: 20 }, db: { r: 4, c: 3000 } },
+      dec: { q: 'Which fan-out strategy suits an account with 200 followers?', o: ['Fan-out on read', 'Fan-out on write', 'Neither'], a: 1, w: 'Cheap to write 200 entries; every follower’s read becomes trivial.' } },
+    { t: 'The celebrity problem', sc: '500 M users', rps: 80000, why: 'One post by an account with 100 M followers would mean 100 M writes. Hybrid: push for normal accounts, but for celebrities skip fan-out and merge their latest posts into the feed at read time.',
+      add: [N('hyb', 'Feed Merger\npush + celebrity pull', 'Merges precomputed feed with posts from followed celebrities.', { c: 8000, r: 20 }), N('cel', 'Celebrity Posts Cache\nhot authors', 'Recent posts of high-follower accounts.', { k: 'h', c: 150000, r: 4 })],
+      e: [['api', 'hyb', 'read'], ['hyb', 'feed', 'precomputed'], ['hyb', 'cel', 'celebrity posts']], chg: { api: { r: 40 }, fan: { r: 40 } },
+      dec: { q: 'A user with 100 M followers posts. What should happen?', o: ['Write the post to 100 M feeds immediately', 'Skip fan-out; followers pull it at read time', 'Delay the post for a day'], a: 1, w: 'Hybrid avoids a write storm for a few accounts while keeping the common case fast.' } },
+    { t: 'Ranking, likes and counters', sc: '1 B users', rps: 120000, why: 'Feeds are ranked by a model, not time alone. Like counters are write-hot: buffer increments and batch them, and show approximate counts.',
+      add: [N('rank', 'Ranking Service\nML scoring', 'Scores the top few hundred candidates.', { c: 4000, r: 40 }), N('cnt', 'Counter Service\nbatched likes', 'Aggregates increments before DB writes.', { k: 'h', c: 200000, r: 8 })], e: [['hyb', 'rank', 'candidates'], ['api', 'cnt', 'like']], chg: {} },
+    { t: 'Shard and replicate', sc: 'global', rps: 120000, why: 'Shard users and posts by user id; replicate across regions with local read replicas. Sticky regional write ownership avoids conflicts.',
+      rm: ['db'], readd: [N('db', 'Sharded Post Store\nusers / follows / posts', 'Sharded by user id; read replicas per region.', { k: 'd', c: 5000, r: 60 })], e: [['api', 'db', 'metadata']], rme: [['api', 'db']] }],
+  drills: [{ q: '100 M posts/day. Average posts per second?', a: 1160, unit: 'posts/s', tol: 1.3, work: '100 M ÷ 86,400 ≈ 1,160.' }, { q: 'Avg 200 followers × 1,160 posts/s = fan-out writes per second (thousands)?', a: 232, unit: 'K/s', tol: 1.3, work: '≈ 232 K/s.' }, { q: 'A 100 M-follower account posts once. Writes if pushed?', a: 100, unit: 'million', tol: 1.1, work: '100 M feed inserts for one post — hence hybrid.' }],
+  quiz: [{ q: 'Fan-out on write makes…', o: ['Writes cheap and reads expensive', 'Writes expensive and reads cheap', 'Both cheap', 'Both expensive'], a: 1, w: 'Work is paid once at post time.' }, { q: 'Celebrity accounts are handled by…', o: ['Blocking them', 'Pulling their posts at read time', 'More shards of SQL', 'Email'], a: 1, w: 'Hybrid model.' }, { q: 'Where do image bytes go?', o: ['Through app servers', 'Direct to object storage, served by CDN', 'The SQL database', 'The feed cache'], a: 1, w: 'Keep large blobs off app servers.' }],
+  trade: ['Push vs pull moves cost between write and read.', 'Strict time order vs ranked feed.', 'Exact vs approximate like counts.'],
+  replay: [{ name: 'Open feed', path: ['app', 'api', 'hyb', 'feed', 'hyb', 'rank', 'cdn'], say: ['App opens', 'API', 'Feed merger', 'Fetch precomputed post ids', 'Merge in celebrity posts', 'Rank candidates', 'Images load from CDN'] }, { name: 'Publish a photo', path: ['app', 'obj', 'rz', 'api', 'q', 'fan', 'feed'], say: ['Signed upload', 'Stored', 'Resized async', 'Post metadata saved', 'Event published', 'Fan-out worker runs', 'Pushed to followers’ feeds'] }],
+  distract: ['Geo Index', 'Blockchain Ledger', 'Rate Limiter', 'Video Transcoder', 'Payment Saga', 'Web Crawler'] });
+
+addCase({ id: 'youtube', title: 'YouTube / Video Upload & Watch', lvl: 3, tags: ['transcoding', 'pipeline', 'cdn', 'counters'], rps: 400,
+  sum: 'Accept uploads of any video, turn them into many playable formats, and serve them worldwide. Heavy asynchronous pipelines on the way in; caching on the way out.',
+  reqs: ['Upload large files reliably (resumable)', 'Process into multiple resolutions and formats', 'Stream instantly worldwide', 'Search, recommendations, comments', 'View counts at massive scale'],
+  est: [['Uploads', '500 hours / min', '≈ 720 K hours/day of raw video'], ['Storage', '~1 PB/day', 'Raw + renditions + thumbnails'], ['Watch hours', '1 B hours/day', '≈ 40 M concurrent × ~3 Mbps ≈ 120 Tbps'], ['View events', '~1 M/s', 'Counters must be aggregated']],
+  steps: [
+    { t: 'Upload and play', sc: '10 K users', rps: 240, why: 'Upload to the app server, store the file, play it back from the same place. Works until files get large or viewers come from far away.',
+      add: [N('u', 'Creators & Viewers', '', { k: 'c' }), N('app', 'Web Server', '', { c: 400 }), N('obj', 'File Storage', '', { k: 'd', c: 600 })], e: [['u', 'app', 'upload / watch'], ['app', 'obj', 'files']] },
+    { t: 'Resumable direct uploads', sc: '1 M users', rps: 5000, why: 'Large uploads go in chunks directly to object storage via a signed session, so a dropped connection resumes instead of restarting, and app servers never carry video bytes.',
+      add: [N('up', 'Upload Service\nresumable sessions', 'Issues signed chunk URLs.', { c: 3000, r: 6 }), N('raw', 'Raw Object Storage\noriginals', '', { k: 'd', c: 50000, r: 6 })], rm: ['obj'], rme: [['app', 'obj']], e: [['u', 'up', 'start session'], ['u', 'raw', 'chunks'], ['up', 'raw', 'sign / verify']], chg: { app: { r: 6 } } },
+    { t: 'Transcoding pipeline', sc: '20 M users', rps: 30000, why: 'A completed upload emits an event. A scheduler splits the video into segments, runs encoders in parallel (a DAG: split → encode → thumbnails → captions → merge) and writes renditions plus an adaptive-streaming manifest. Failed tasks retry independently.',
+      add: [N('ev', 'Upload Events\nqueue', '', { k: 'q', off: 1 }), N('dag', 'Pipeline Scheduler\nDAG of tasks', 'Splits, schedules, retries.', { off: 1 }), N('enc', 'Encoder Workers\nGPU/CPU fleet', 'Parallel segment encodes.', { off: 1 }), N('ren', 'Rendition Storage\nladder + manifests', '', { k: 'd', c: 100000, r: 10 })],
+      e: [['raw', 'ev', 'uploaded'], ['ev', 'dag', ''], ['dag', 'enc', 'tasks'], ['enc', 'ren', 'segments']], dec: { q: 'How do you transcode a 3-hour video quickly?', o: ['One big machine', 'Split into segments and encode in parallel, then stitch', 'Encode only at play time'], a: 1, w: 'Parallelism across segments cuts latency; failures only redo one chunk.' } },
+    { t: 'Metadata and search', sc: '100 M users', rps: 80000, why: 'Titles, descriptions and channels live in a metadata store; a search index is updated asynchronously. Playback calls only need a fast key lookup.',
+      add: [N('meta', 'Metadata DB\nvideos, channels', 'Sharded relational store.', { k: 'd', c: 6000, r: 20 }), N('mc', 'Metadata Cache', '', { k: 'h', c: 200000, r: 6 }), N('srch', 'Search Index\nElasticsearch', 'Async-indexed.', { k: 'd', c: 3000, r: 12 })], e: [['app', 'mc', 'lookup'], ['mc', 'meta', 'miss'], ['dag', 'meta', 'publish'], ['meta', 'srch', 'index']], chg: { app: { r: 30 } } },
+    { t: 'CDN delivery', sc: '1 B users', rps: 400000, why: 'Watch traffic is served from a CDN with long-tail awareness: a few videos are extremely hot and cached everywhere; most are cold and are fetched from origin then cached regionally.',
+      add: [N('cdn', 'CDN\nedge + regional tiers', 'Hot head at edge; long tail from regional cache.', { k: 'e', c: 800000, r: 30 })], e: [['u', 'cdn', 'segments'], ['cdn', 'ren', 'miss']], chg: { app: { r: 40, c: 4000 } } },
+    { t: 'View counts at scale', sc: 'viral spike', rps: 600000, why: 'Writing +1 to a database row per view melts it. Emit view events to a log, aggregate in a stream processor and update counts in batches; display approximate numbers.',
+      add: [N('vev', 'View Events\nKafka', '', { k: 'q', c: 800000, r: 4 }), N('agg', 'Count Aggregator\nwindowed', '', { c: 100000, r: 10 })], e: [['u', 'vev', 'view ping'], ['vev', 'agg', ''], ['agg', 'meta', 'batched counts']], chg: { cdn: { r: 60 } } }],
+  drills: [{ q: '500 hours of video uploaded per minute = how many hours per day (thousands)?', a: 720, unit: 'K hours', tol: 1.2, work: '500 × 1,440 = 720,000.' }, { q: '40 M concurrent viewers × 3 Mbps = ? Tbps', a: 120, unit: 'Tbps', tol: 1.3, work: '120 Tbps.' }],
+  quiz: [{ q: 'Why split a video before encoding?', o: ['DRM', 'Parallelism and partial retries', 'Captions', 'Cheaper storage'], a: 1, w: 'Segments encode independently.' }, { q: 'What is wrong with UPDATE views = views+1 per view?', o: ['Nothing', 'A hot row becomes a write bottleneck', 'It is slow to read', 'It breaks CDN'], a: 1, w: 'Aggregate asynchronously.' }, { q: 'Resumable uploads help because…', o: ['They are faster', 'A dropped connection continues from the last chunk', 'They compress', 'They avoid DRM'], a: 1, w: 'Large mobile uploads fail often.' }],
+  trade: ['Encode every rendition up front vs lazily on first demand.', 'Approximate counts vs strict accuracy.', 'CDN cost for the long tail.'],
+  replay: [{ name: 'Upload to published', path: ['u', 'up', 'raw', 'ev', 'dag', 'enc', 'ren', 'meta'], say: ['Creator starts upload', 'Resumable session', 'Chunks land in raw storage', 'Event emitted', 'Scheduler builds the task DAG', 'Workers encode segments in parallel', 'Renditions stored', 'Video published and indexed'] }, { name: 'Watch a video', path: ['u', 'app', 'mc', 'cdn', 'ren'], say: ['Viewer opens a link', 'API', 'Metadata from cache', 'Segments from the CDN', 'Cold segments pulled from origin'] }],
+  distract: ['Geo Index', 'Blockchain Ledger', 'Rate Limiter', 'Payment Saga', 'Graph Database', 'Web Crawler'] });
+
+addCase({ id: 'maps', title: 'Google Maps / Navigation', lvl: 3, tags: ['geospatial', 'graph', 'tiles', 'real-time'], rps: 300,
+  sum: 'Render a map anywhere on Earth, find the fastest route, and update it with live traffic. Static data (tiles, road graph) is precomputed; dynamic data (traffic) is streamed in.',
+  reqs: ['Pan/zoom map smoothly', 'Route A→B with ETA', 'Live traffic and re-routing', 'Place search and geocoding', 'Offline areas'],
+  est: [['Tile requests', '~1 M/s', 'Each map view loads 20–40 tiles; most are cached'], ['Tile storage', '~100 TB', '20+ zoom levels; pre-rendered vector tiles'], ['Road graph', '~1 B edges', 'Partitioned into regions'], ['Probe data', '~100 M devices × 1 ping/5 s', '≈ 20 M/s at peak']],
+  steps: [
+    { t: 'Static map', sc: '10 K users', rps: 300, why: 'Pre-render the world as tiles (small images or vector chunks) per zoom level and serve them by x/y/z. The client stitches tiles into a map.',
+      add: [N('app', 'Map Client', '', { k: 'c' }), N('tile', 'Tile Server', 'GET /z/x/y', { c: 800 }), N('ts', 'Tile Storage', 'Pre-rendered world.', { k: 'd', c: 1200 })], e: [['app', 'tile', 'tile z/x/y'], ['tile', 'ts', 'read']] },
+    { t: 'CDN for tiles', sc: '10 M users', rps: 100000, why: 'Tiles are immutable per version, so they cache perfectly. A CDN serves nearly all requests; the tile server only handles misses and new map versions.',
+      add: [N('cdn', 'CDN', 'Cache key = z/x/y/version.', { k: 'e', c: 800000, r: 10 })], rme: [['app', 'tile']], e: [['app', 'cdn', 'tiles'], ['cdn', 'tile', 'miss']], chg: { tile: { r: 8 }, ts: { r: 6, c: 4000 } },
+      dec: { q: 'Why version tile URLs?', o: ['Prettier URLs', 'So caches can keep them forever; new data = new URL', 'DRM'], a: 1, w: 'Immutable URLs allow very long cache lifetimes without staleness.' } },
+    { t: 'Routing on a road graph', sc: '100 M users', rps: 150000, why: 'Roads are a weighted graph. Plain Dijkstra on a continent is too slow, so precompute hierarchies (contraction hierarchies / partitioned graph with shortcuts) and answer queries in milliseconds.',
+      add: [N('gw', 'API Gateway', '', { k: 'e', c: 100000 }), N('route', 'Routing Service\nCH / partitioned graph', 'In-memory graph shards by region.', { c: 3000, r: 50 }), N('gr', 'Graph Builder\noffline', 'Builds hierarchies from map data.', { off: 1, sf: true })], e: [['app', 'gw', 'route request'], ['gw', 'route', 'A→B'], ['gr', 'route', 'load graph']], dec: { q: 'Why not run Dijkstra on the whole world graph per request?', o: ['It gives wrong answers', 'Too slow; precomputed hierarchies answer in milliseconds', 'It needs GPUs'], a: 1, w: 'Preprocessing trades build time for query speed.' } },
+    { t: 'Live traffic', sc: '1 B users', rps: 300000, why: 'Phones send anonymous speed probes. A stream job map-matches them to road segments, averages speed per segment and publishes edge weights that routing reads. Old data decays quickly.',
+      add: [N('probe', 'Probe Ingest\nanonymous GPS', '', { c: 80000, r: 30 }), N('bus', 'Probe Stream\nKafka', '', { k: 'q', c: 500000, r: 6 }), N('tr', 'Traffic Aggregator\nmap-match + average', '', { c: 60000, r: 20 }), N('tc', 'Segment Speeds\nin-memory', '', { k: 'h', c: 300000, r: 6 })], e: [['app', 'probe', 'speed pings'], ['probe', 'bus', ''], ['bus', 'tr', ''], ['tr', 'tc', 'speed per segment'], ['route', 'tc', 'edge weights']], chg: { route: { r: 100 } } },
+    { t: 'Search and geocoding', sc: 'global', rps: 300000, why: 'Address and place search use a text index with geographic bias (rank nearby results higher) and a reverse-geocoder that maps coordinates to places via a spatial index.',
+      add: [N('geo', 'Geocoder / Places Search\ntext + geo index', '', { c: 8000, r: 40 }), N('pi', 'Places Index', '', { k: 'd', c: 6000, r: 30 })], e: [['gw', 'geo', 'search'], ['geo', 'pi', 'query']], chg: {} },
+    { t: 'Offline and re-routing', sc: 'production', rps: 300000, why: 'Download a region’s vector tiles and a compact graph to the phone for offline use. Re-route when traffic changes or the driver deviates, pushing updates only when the improvement beats a threshold.',
+      add: [N('off', 'Offline Packs\nregion bundles', 'Tiles + graph per region.', { k: 'd', c: 200000, r: 4 }), N('rr', 'Re-route Monitor\nthreshold alerts', '', { c: 20000, r: 10 })], e: [['app', 'off', 'download'], ['tc', 'rr', 'changes'], ['rr', 'route', 'recompute']] }],
+  drills: [{ q: 'Map tile storage: tiles at zoom z = 4^z. Roughly how many tiles up to zoom 18 (billions)?', a: 91, unit: 'billion', tol: 2, work: '4^18 ≈ 68.7 B at z18; sum ≈ 91 B (full world; most are ocean/empty).' }, { q: '100 M probes pinging every 5 s = ? M/s', a: 20, unit: 'M/s', tol: 1.3, work: '100 M ÷ 5.' }],
+  quiz: [{ q: 'Why are tiles so cacheable?', o: ['They are small', 'Same URL always returns the same bytes (per version)', 'CDNs prefer images', 'Compression'], a: 1, w: 'Immutable content.' }, { q: 'Traffic data is stored…', o: ['Forever', 'Briefly, with fast decay; only recent speeds matter', 'In tiles', 'In the client only'], a: 1, w: 'Old speeds are misleading.' }, { q: 'Routing speed comes from…', o: ['A bigger server', 'Precomputed hierarchies / shortcuts', 'Random walks', 'Fewer roads'], a: 1, w: 'Preprocessing.' }],
+  trade: ['Vector vs raster tiles: flexibility vs client CPU.', 'Fastest vs most reliable route.', 'Privacy-preserving probes vs data density.'],
+  replay: [{ name: 'Drive from A to B', path: ['app', 'gw', 'route', 'tc'], say: ['Tap Directions', 'Gateway', 'Routing computes on the region graph', 'Edge weights include live speeds'] }, { name: 'Report traffic', path: ['app', 'probe', 'bus', 'tr', 'tc'], say: ['Phone sends an anonymous speed ping', 'Ingest', 'Stream', 'Map-match and average', 'Segment speed updated'] }],
+  distract: ['Payment Saga', 'Blockchain Ledger', 'Rate Limiter', 'Video Transcoder', 'Recommendation Engine', 'Web Crawler'] });
+
+addCase({ id: 'ticketmaster', title: 'Ticketmaster / Flash-Sale Ticketing', lvl: 3, tags: ['inventory', 'seat-lock', 'waiting-room', 'saga'], rps: 100,
+  sum: 'Sell a fixed number of unique seats to millions of people who all arrive in the same minute — without overselling, without losing payments and without letting bots win.',
+  reqs: ['Never sell the same seat twice', 'Hold a seat while the buyer pays (TTL)', 'Survive a 100× traffic spike on-sale', 'Fair access, bot resistance', 'Refund / release unpaid holds'],
+  est: [['Seats', '50 K', 'Small inventory!'], ['Arrivals', '5 M in 5 min', '≈ 17 K req/s — but only 50 K can succeed'], ['Hold TTL', '5–10 min', 'Short enough to recycle, long enough to pay'], ['Inventory writes', '~1 K/s', 'Contention is on a few thousand hot rows']],
+  steps: [
+    { t: 'Naive: read then write', sc: 'small show', rps: 100, why: 'Check if seat is free, then mark it sold. Under concurrency two buyers both read “free” and both succeed — a classic race.',
+      add: [N('u', 'Buyers', '', { k: 'c' }), N('app', 'Booking API', '', { c: 300 }), N('db', 'SQL Database\nseats', 'Seat rows.', { k: 'd', c: 400 })], e: [['u', 'app', 'buy'], ['app', 'db', 'read, then write']],
+      dec: { q: 'Two buyers click the last seat at the same instant. What prevents a double sale?', o: ['Check then update in app code', 'A conditional update (UPDATE … WHERE status = free) or row lock in the DB', 'Hope latency differs'], a: 1, w: 'Make the database arbitrate: the atomic conditional update succeeds for exactly one buyer.' } },
+    { t: 'Atomic seat hold with TTL', sc: '10 K buyers', rps: 1500, why: 'Selecting a seat atomically moves it AVAILABLE → HELD with an expiry. Payment moves HELD → SOLD. A background job (or TTL key) releases expired holds so abandoned carts return to inventory.',
+      add: [N('inv', 'Inventory Service\nHELD / SOLD / FREE', 'State machine per seat; atomic transitions.', { c: 2000, r: 4 }), N('hold', 'Hold Store\nRedis TTL keys', 'Expiring locks.', { k: 'h', c: 60000, r: 2 })], rme: [['app', 'db']], e: [['app', 'inv', 'hold seat'], ['inv', 'hold', 'SET NX EX 600'], ['inv', 'db', 'commit sale']], chg: { app: { r: 4 } } },
+    { t: 'Virtual waiting room', sc: '5 M on-sale spike', rps: 20000, why: 'Do not let millions hit booking at once. A queue service admits users at a rate the booking tier can handle, issuing signed tokens. Everyone else waits on a cheap, cacheable page.',
+      add: [N('cdn', 'CDN / Edge\nstatic queue page', 'Absorbs the stampede.', { k: 'e', c: 800000, r: 10 }), N('wr', 'Waiting Room\nadmission control', 'Releases N users/sec with signed tokens.', { c: 40000, r: 10 }), N('tok', 'Token Store', 'Admission tokens.', { k: 'h', c: 100000, r: 3 })], rme: [['u', 'app']], e: [['u', 'cdn', 'on-sale page'], ['cdn', 'wr', 'join queue'], ['wr', 'tok', 'issue token'], ['wr', 'app', 'admit at rate'], ['u', 'wr', 'poll position']], chg: { app: { r: 8 } },
+      dec: { q: 'What should the waiting room optimise for?', o: ['Fastest first', 'Protecting the booking tier while being fair', 'Highest bidders'], a: 1, w: 'Admission rate matches what inventory can process; fairness (random or FIFO) is a product decision.' } },
+    { t: 'Checkout saga', sc: '50 K sales', rps: 20000, why: 'Payment is slow and can fail. Treat checkout as a saga: hold → authorise payment → confirm sale → issue ticket. If any step fails, compensate (release hold, void authorisation). Use idempotency keys so retries never double-charge.',
+      add: [N('ord', 'Order Service\nsaga orchestrator', '', { c: 2000, r: 6 }), N('pay', 'Payment Gateway', '', { k: 'x', c: 3000 }), N('tix', 'Ticket Issuer\nbarcodes', '', { c: 3000, r: 4 })], e: [['app', 'ord', 'checkout'], ['ord', 'inv', 'confirm / release'], ['ord', 'pay', 'authorise (idempotent)'], ['ord', 'tix', 'issue']], chg: { inv: { r: 8 } } },
+    { t: 'Bot defence', sc: 'hostile traffic', rps: 20000, why: 'Scalpers use bots. Layers: edge bot detection and challenges, per-account/device/card limits, verified-fan registration before the sale, and rate limiting on the hold endpoint.',
+      add: [N('bot', 'Bot Defence\nchallenges + scores', '', { k: 'e', c: 100000, r: 6 }), N('rl', 'Rate Limiter\nper account / IP', '', { k: 'h', c: 120000, r: 3 })], e: [['cdn', 'bot', 'score'], ['wr', 'rl', 'limit joins']] },
+    { t: 'Reconcile and scale out', sc: 'production', rps: 20000, why: 'Hot events concentrate on a few inventory shards, so shard inventory by event and by section. A reconciliation job compares held/sold/payment records and repairs anything stuck, with alerts on mismatch.',
+      add: [N('rec', 'Reconciliation Job\nholds vs payments', 'Finds stuck holds and orphan payments.', { off: 1, sf: true })], e: [['rec', 'inv', 'verify'], ['rec', 'pay', 'verify']], chg: { inv: { r: 20 }, db: { r: 8, c: 3000 } } }],
+  drills: [{ q: '5 M people in 5 minutes. Arrival rate per second (thousands)?', a: 16.7, unit: 'K/s', tol: 1.3, work: '5 M ÷ 300 s.' }, { q: '50 K seats. What fraction of those 5 M can possibly succeed (%)?', a: 1, unit: '%', tol: 1.5, work: '50 K ÷ 5 M = 1%.' }],
+  quiz: [{ q: 'Best place to guarantee a seat is sold once?', o: ['The browser', 'An atomic conditional transition in the inventory store', 'The CDN', 'A cron job'], a: 1, w: 'Single arbiter for each seat.' }, { q: 'Why hold with a TTL?', o: ['To speed up search', 'So abandoned carts release inventory automatically', 'For SEO', 'Because Redis requires it'], a: 1, w: 'No manual cleanup needed.' }, { q: 'Waiting rooms primarily…', o: ['Increase sales', 'Protect the booking system from the spike', 'Block all bots', 'Cache tickets'], a: 1, w: 'Admission control.' }],
+  trade: ['Longer hold = fewer failed checkouts, slower recycling of seats.', 'Strict FIFO queue vs randomised lottery fairness.', 'Aggressive bot rules reduce scalping but can block real fans.'],
+  replay: [{ name: 'Buy a seat', path: ['u', 'cdn', 'wr', 'app', 'inv', 'hold', 'ord', 'pay', 'tix'], say: ['Fan opens the on-sale page', 'Served from the edge', 'Waits in the queue', 'Admitted with a token', 'Picks a seat', 'Atomic hold with TTL', 'Checkout saga starts', 'Payment authorised', 'Ticket issued'] }, { name: 'Abandoned cart', path: ['hold', 'inv'], say: ['TTL expires', 'Seat returns to FREE'] }],
+  distract: ['Geo Index', 'Video Transcoder', 'Graph Database', 'Recommendation Engine', 'Web Crawler', 'Blockchain Ledger'] });
+
+addCase({ id: 'dropbox', title: 'Dropbox / File Sync', lvl: 3, tags: ['chunking', 'dedup', 'sync', 'metadata'], rps: 200,
+  sum: 'Keep files identical across devices. Split files into chunks, upload only what changed, and deduplicate identical chunks across the whole service.',
+  reqs: ['Sync across devices quickly', 'Upload only changed parts', 'Sharing and versioning', 'Resumable large transfers', 'Strong durability'],
+  est: [['Users', '500 M', '~2 GB avg ≈ 1 EB stored (before dedup)'], ['Chunk size', '4 MB', 'Balances overhead and delta efficiency'], ['Metadata ops', '~500 K/s', 'List/changes calls dominate, not bytes'], ['Dedup saving', '30–50%', 'Many identical files / versions']],
+  steps: [
+    { t: 'Upload whole files', sc: '10 K users', rps: 200, why: 'Client uploads the entire file to a server that saves it. Editing a 1 GB file re-uploads 1 GB.',
+      add: [N('cl', 'Desktop Clients', '', { k: 'c' }), N('app', 'File Server', '', { c: 300 }), N('fs', 'Blob Storage', '', { k: 'd', c: 400 })], e: [['cl', 'app', 'upload / download'], ['app', 'fs', 'files']] },
+    { t: 'Chunking and block storage', sc: '1 M users', rps: 3000, why: 'The client splits files into ~4 MB chunks and hashes each. Only chunks the server does not already have are uploaded. A file becomes an ordered list of chunk hashes in the metadata store.',
+      add: [N('bs', 'Block Store\nchunk blobs', 'Chunks as blobs.', { k: 'd', c: 20000, r: 10 }), N('meta', 'Metadata Service\nfile → chunk list', '', { c: 3000, r: 6 }), N('mdb', 'Metadata DB\nnamespaces, versions', 'Sharded by user/namespace.', { k: 'd', c: 5000, r: 6 }), N('blk', 'Block Service\nchunks by hash', 'Content-addressed storage.', { c: 2000, r: 10 })], rm: ['app', 'fs'], rme: [['cl', 'app'], ['app', 'fs']],
+      e: [['cl', 'meta', 'commit file (chunk hashes)'], ['cl', 'blk', 'upload missing chunks'], ['meta', 'mdb', ''], ['blk', 'bs', 'put']] },
+    { t: 'Dedup and durability', sc: '50 M users', rps: 20000, why: 'Chunks are addressed by hash, so identical chunks are stored once across all users. Blocks are replicated or erasure-coded across zones for 11-nines durability.',
+      add: [N('bs', 'Block Store\ncontent-addressed\nerasure coded', 'Same hash → stored once.', { k: 'd', c: 100000, r: 40 })], chg: { blk: { r: 30 }, meta: { r: 20 } },
+      dec: { q: 'Two users upload the same 4 MB chunk. What happens?', o: ['Both copies stored', 'The second upload is skipped; both files reference one chunk', 'The second is rejected'], a: 1, w: 'Hash match means the data already exists; only metadata is added.' } },
+    { t: 'Change notification', sc: '200 M users', rps: 100000, why: 'Devices must learn about changes quickly without polling. A notification service holds long-poll/WebSocket connections and tells each device “namespace N changed”, so it then fetches the delta list.',
+      add: [N('nf', 'Notification Service\nlong-poll / WebSocket', '', { c: 50000, r: 40 }), N('cq', 'Change Log\nper namespace', 'Cursor-based change feed.', { k: 'q', c: 200000, r: 6 })], e: [['meta', 'cq', 'append change'], ['cq', 'nf', ''], ['nf', 'cl', 'something changed'], ['cl', 'meta', 'list changes since cursor']], chg: { meta: { r: 40 }, mdb: { r: 20 } } },
+    { t: 'Sharing, versions, conflicts', sc: '500 M users', rps: 150000, why: 'Shared folders are namespaces with ACLs. Every change is a new version (kept N days). If two devices edit offline, the second commit sees a stale base and becomes a “conflicted copy” rather than silently overwriting.',
+      add: [N('acl', 'Sharing / ACL Service', '', { c: 20000, r: 8 })], e: [['meta', 'acl', 'check permission']], chg: {} },
+    { t: 'Hot and cold tiers', sc: 'exabyte scale', rps: 150000, why: 'Recent chunks live on fast storage; old versions move to cheap cold storage. A cache in front of block reads absorbs popular shared files.',
+      add: [N('hot', 'Chunk Cache\nrecent / popular', '', { k: 'h', c: 400000, r: 10 }), N('cold', 'Cold Storage\nold versions', '', { k: 'd', c: 5000, r: 10 })], e: [['blk', 'hot', 'read'], ['bs', 'cold', 'tiering']], chg: {} }],
+  drills: [{ q: '1 GB file edited in one place. Chunks (4 MB) re-uploaded with chunk-level delta?', a: 1, unit: 'chunks', tol: 2, work: 'Only the changed 4 MB chunk (or two if the edit crosses a boundary).' }, { q: '500 M users × 2 GB average = ? exabytes', a: 1, unit: 'EB', tol: 1.2, work: '1 EB before dedup.' }],
+  quiz: [{ q: 'Why is metadata separate from block data?', o: ['Style', 'Different scale and access patterns: tiny strongly-consistent records vs huge immutable blobs', 'Security only', 'Legacy'], a: 1, w: 'Metadata needs transactions; blocks need cheap capacity.' }, { q: 'Content-addressed chunks give you…', o: ['Compression', 'Dedup and integrity checks for free', 'Encryption', 'Faster DNS'], a: 1, w: 'Hash = identity.' }, { q: 'Conflict policy for simultaneous offline edits?', o: ['Last writer wins silently', 'Keep both; mark a conflicted copy', 'Delete both', 'Lock the file'], a: 1, w: 'Never lose user data.' }],
+  trade: ['Small chunks = better delta, more metadata. Large = less metadata, worse delta.', 'Cross-user dedup saves space but leaks “does this file exist?” side channels.', 'Version retention costs storage.'],
+  replay: [{ name: 'Edit and sync', path: ['cl', 'meta', 'blk', 'bs', 'cq', 'nf', 'cl'], say: ['Client hashes chunks and finds one new', 'Ask metadata which hashes are missing', 'Upload only the new chunk', 'Stored by hash', 'Change appended to the log', 'Notification fires', 'Other device pulls the delta'] }],
+  distract: ['Geo Index', 'Video Transcoder', 'Graph Database', 'Recommendation Engine', 'Web Crawler', 'Payment Saga'] });
+
+addCase({ id: 'food', title: 'Food Delivery (Swiggy / DoorDash)', lvl: 2, tags: ['state-machine', 'dispatch', 'tracking', 'three-sided-marketplace'], rps: 200,
+  sum: 'A three-sided marketplace: customers, restaurants, delivery partners. An order moves through a state machine while dispatch finds a rider and live tracking keeps everyone informed.',
+  reqs: ['Browse restaurants with accurate menus and ETAs', 'Place and pay for an order', 'Assign a delivery partner', 'Live order tracking', 'Handle cancellations and refunds'],
+  est: [['Orders / day', '10 M', '≈ 115/s average; 3–4× at lunch/dinner peaks'], ['Riders online', '500 K', 'GPS ping every 5 s → 100 K writes/s'], ['Menu reads', '~50 K/s', 'Browsing dwarfs ordering'], ['Order states', '8–10', 'Placed → Accepted → Preparing → Ready → Picked → Delivered']],
+  steps: [
+    { t: 'Order monolith', sc: '1 city', rps: 200, why: 'One app handles restaurants, orders, payments and assignment, all in one database.',
+      add: [N('cu', 'Customer App', '', { k: 'c' }), N('mono', 'Order Monolith', '', { c: 400 }), N('db', 'SQL Database', '', { k: 'd', c: 600 })], e: [['cu', 'mono', 'browse / order'], ['mono', 'db', 'SQL']] },
+    { t: 'Catalog and search split out', sc: '20 cities', rps: 8000, why: 'Browsing is 100× orders and tolerates staleness. A catalog service with a search index and cache handles it; menus change rarely so cache aggressively and invalidate on edit.',
+      add: [N('gw', 'API Gateway', '', { k: 'e', c: 100000 }), N('cat', 'Catalog Service\nmenus + availability', '', { c: 6000, r: 10 }), N('srch', 'Search Index\nrestaurants + dishes', '', { k: 'd', c: 5000, r: 6 }), N('cc', 'Catalog Cache', '', { k: 'h', c: 100000, r: 3 })], rme: [['cu', 'mono']], e: [['cu', 'gw', 'HTTPS'], ['gw', 'cat', 'browse'], ['cat', 'cc', ''], ['cat', 'srch', 'query'], ['gw', 'mono', 'place order']], chg: { mono: { r: 4 } } },
+    { t: 'Order state machine', sc: '100 cities', rps: 20000, why: 'Orders move through explicit states with events (restaurant accepted, rider picked up…). A dedicated Order Service owns transitions, persists them and emits events for other services. Illegal transitions are rejected.',
+      add: [N('ord', 'Order Service\nstate machine', '', { c: 4000, r: 10 }), N('odb', 'Order DB', '', { k: 'd', c: 6000, r: 8 }), N('ev', 'Order Events\nKafka', '', { k: 'q', c: 300000, r: 3 })], rm: ['mono', 'db'], rme: [['gw', 'mono'], ['mono', 'db']], e: [['gw', 'ord', 'place order'], ['ord', 'odb', ''], ['ord', 'ev', 'state changed']],
+      dec: { q: 'Restaurant accepts an order that the customer already cancelled. Best handling?', o: ['Let it through', 'State machine rejects the invalid transition and notifies the restaurant', 'Crash'], a: 1, w: 'Explicit transitions turn races into predictable outcomes.' } },
+    { t: 'Dispatch', sc: 'peak hours', rps: 40000, why: 'When an order is accepted, dispatch scores nearby riders considering distance, current batch, restaurant prep time and fairness, then offers the job. Batching two orders from one area improves efficiency.',
+      add: [N('dis', 'Dispatch Service\nscore + batch', '', { c: 3000, r: 12 }), N('rl', 'Rider Location\ngeo index', '', { k: 'h', c: 150000, r: 6 }), N('ra', 'Rider App', '', { k: 'c' })], e: [['ev', 'dis', 'order ready soon'], ['dis', 'rl', 'nearby riders'], ['dis', 'ra', 'offer'], ['ra', 'rl', 'GPS pings']], dec: { q: 'When should a rider be assigned?', o: ['After food is ready', 'Slightly before, using prep-time estimates, so arrival ≈ ready', 'The moment of order'], a: 1, w: 'Early waiting wastes rider time; late assignment delays the food.' } },
+    { t: 'Live tracking and ETA', sc: 'millions watching', rps: 80000, why: 'Customers watch the rider on a map. Location updates are pushed over WebSockets; ETA is recomputed from prep time, route and traffic.',
+      add: [N('trk', 'Tracking Gateway\nWebSocket', '', { c: 40000, r: 12 }), N('eta', 'ETA Service\nprep + route', '', { c: 8000, r: 8 })], e: [['rl', 'trk', 'position'], ['trk', 'cu', 'live map'], ['trk', 'eta', ''], ['eta', 'ord', 'ETA update']] },
+    { t: 'Payments and refunds', sc: 'production', rps: 80000, why: 'Authorise at order time, capture at delivery; refunds and partial refunds are compensating actions. Webhook confirmations are idempotent, and reconciliation catches mismatches.',
+      add: [N('pay', 'Payment Service', '', { c: 3000, r: 6 }), N('psp', 'Payment Provider', '', { k: 'x', c: 5000 })], e: [['ord', 'pay', 'authorise / capture'], ['pay', 'psp', '']], chg: { ord: { r: 20 } } }],
+  drills: [{ q: '10 M orders/day, lunch+dinner peak is 4× average. Peak orders per second?', a: 460, unit: 'orders/s', tol: 1.4, work: '115 × 4 ≈ 460.' }, { q: '500 K riders pinging every 5 s = writes/s (thousands)?', a: 100, unit: 'K/s', tol: 1.2, work: '500 K ÷ 5.' }],
+  quiz: [{ q: 'Why model orders as a state machine?', o: ['Looks neat', 'Makes concurrent events predictable and auditable', 'Faster DB', 'Needed for Kafka'], a: 1, w: 'Only legal transitions apply.' }, { q: 'Catalog reads are best served by…', o: ['The order DB', 'Cache + search index with eventual consistency', 'Rider app', 'Payments'], a: 1, w: 'Read-heavy, staleness-tolerant.' }, { q: 'Dispatch inputs include…', o: ['Only distance', 'Distance, prep time, batching, rider state', 'Only rating', 'Random'], a: 1, w: 'Multi-factor score.' }],
+  trade: ['Batching boosts rider efficiency but delays the first order.', 'Showing out-of-stock dishes vs aggressive menu sync.', 'ETA accuracy vs promise padding.'],
+  replay: [{ name: 'Place an order', path: ['cu', 'gw', 'ord', 'odb', 'ev', 'dis', 'ra'], say: ['Customer taps Place Order', 'Gateway', 'Order service validates and creates', 'Persisted as PLACED', 'Event published', 'Dispatch looks for a rider', 'Offer to a rider'] }, { name: 'Track the rider', path: ['ra', 'rl', 'trk', 'cu'], say: ['Rider GPS ping', 'Latest position stored', 'Tracking gateway', 'Customer map moves'] }],
+  distract: ['Video Transcoder', 'Web Crawler', 'Blockchain Ledger', 'Graph Database', 'CDN Origin Shield', 'Recommendation Engine'] });
+
+addCase({ id: 'bms', title: 'BookMyShow / Movie Ticket Booking', lvl: 2, tags: ['seat-lock', 'payment-timeout', 'saga', 'hot-shows'], rps: 100,
+  sum: 'Show a live seat map, let a user hold seats while they pay, and release them if payment fails or times out. Correct inventory is everything.',
+  reqs: ['Browse movies, theatres, shows', 'Live seat map', 'Hold seats ~8 min during payment', 'Release on failure/timeout', 'Handle first-day blockbuster rush'],
+  est: [['Shows', '~200 K active', '× ~200 seats = 40 M seat rows'], ['Bookings / day', '2 M', 'Peak for a mega release: 10 K/s'], ['Seat map reads', '100× writes', 'Cache-heavy'], ['Hold window', '8 min', 'Tradeoff for payment retries']],
+  steps: [
+    { t: 'Simple booking', sc: '1 city', rps: 100, why: 'App reads seat rows, user picks seats, app marks them booked. Works until two people pick the same seat at the same time.',
+      add: [N('u', 'Users', '', { k: 'c' }), N('app', 'Booking App', '', { c: 300 }), N('db', 'SQL Database', '', { k: 'd', c: 500 })], e: [['u', 'app', ''], ['app', 'db', '']] },
+    { t: 'Browse path vs booking path', sc: '5 M users', rps: 8000, why: 'Browsing (movies, shows, seat maps) is read-heavy and cacheable. Booking is a small, strongly consistent write path. Split them so one cannot starve the other.',
+      add: [N('lb', 'Load Balancer', '', { k: 'e', c: 100000 }), N('cat', 'Catalog Service\nmovies / shows', '', { c: 6000, r: 8 }), N('cc', 'Catalog Cache', '', { k: 'h', c: 100000, r: 3 }), N('bk', 'Booking Service', '', { c: 2000, r: 6 })], rm: ['app'], rme: [['u', 'app'], ['app', 'db']], e: [['u', 'lb', ''], ['lb', 'cat', 'browse'], ['cat', 'cc', ''], ['lb', 'bk', 'book'], ['bk', 'db', 'seats']] },
+    { t: 'Seat lock with expiry', sc: 'popular show', rps: 12000, why: 'When the user selects seats, atomically lock them (Redis SET NX EX) in one operation for all seats — either all or none. Lock owner = session; expiry releases abandoned carts.',
+      add: [N('lock', 'Seat Lock Store\nRedis SET NX EX', 'All-or-nothing multi-seat lock.', { k: 'h', c: 60000, r: 4 })], e: [['bk', 'lock', 'lock seats (TTL 8 min)']], chg: { bk: { r: 12 } },
+      dec: { q: 'User picks seats A1–A4. A3 is already locked. What should happen?', o: ['Lock A1, A2, A4 and tell them', 'Fail the whole request atomically', 'Steal the A3 lock'], a: 1, w: 'Partial group seating is rarely useful; all-or-nothing avoids confusing partial holds.' } },
+    { t: 'Payment with timeout and release', sc: 'peak release day', rps: 20000, why: 'Booking is a saga: lock → pay → confirm. If the payment gateway returns after the lock expired, you cannot just confirm — re-check ownership; if gone, refund. A late webhook plus a reconciliation job closes the gaps.',
+      add: [N('ord', 'Order Service\nsaga', '', { c: 3000, r: 8 }), N('pay', 'Payment Gateway', '', { k: 'x', c: 4000 }), N('rec', 'Reconciler\nstuck locks/payments', '', { off: 1, sf: true })], e: [['bk', 'ord', 'start payment'], ['ord', 'pay', 'charge'], ['pay', 'ord', 'webhook'], ['ord', 'db', 'confirm if lock still valid'], ['rec', 'ord', 'repair']],
+      dec: { q: 'Payment succeeds 30 s after your seat lock expired and someone else bought the seats. What now?', o: ['Give them seats anyway', 'Refund the late payer and apologise', 'Ignore'], a: 1, w: 'Inventory truth wins; the saga must compensate.' } },
+    { t: 'Hot shows and virtual queue', sc: 'mega release', rps: 60000, why: 'A blockbuster opening creates a stampede on one show. Add a waiting room for hot titles, shard inventory by show, and degrade the seat map to a cached view with periodic refresh.',
+      add: [N('wr', 'Waiting Room', '', { c: 60000, r: 8 }), N('cdn', 'CDN\nstatic + seat-map snapshots', '', { k: 'e', c: 500000, r: 6 })], rme: [['u', 'lb']], e: [['u', 'cdn', ''], ['cdn', 'wr', 'hot shows'], ['wr', 'lb', 'admit'], ['cdn', 'lb', 'rest']], chg: { bk: { r: 30 }, db: { r: 8, c: 4000 }, lock: { r: 8 } } },
+    { t: 'Tickets and notifications', sc: 'production', rps: 60000, why: 'After confirmation issue a QR ticket and send SMS/email/push asynchronously. Notification failures never fail a booking.',
+      add: [N('tk', 'Ticket Service\nQR + wallet', '', { c: 6000, r: 4 }), N('nq', 'Notification Queue', '', { k: 'q', c: 100000, r: 2 })], e: [['ord', 'tk', 'issue'], ['ord', 'nq', 'notify'], ['nq', 'u', 'SMS / push']] }],
+  drills: [{ q: '200 K shows × 200 seats = seat rows (millions)?', a: 40, unit: 'M rows', tol: 1.2, work: '40 M.' }, { q: '2 M bookings/day average per second?', a: 23, unit: '/s', tol: 1.3, work: '2 M ÷ 86,400 ≈ 23/s (peak 100× higher on release).' }],
+  quiz: [{ q: 'A multi-seat lock should be…', o: ['Independent per seat', 'All-or-nothing', 'Optional', 'Held forever'], a: 1, w: 'Avoid partial holds.' }, { q: 'Late payment after lock expiry means…', o: ['Always confirm', 'Re-check seat ownership; refund if lost', 'Retry forever', 'Crash'], a: 1, w: 'Compensate.' }, { q: 'Seat map reads are…', o: ['Write-heavy', 'Read-heavy and tolerant of slight staleness', 'Transactional', 'Rare'], a: 1, w: 'Cache snapshots; verify at lock time.' }],
+  trade: ['Hold length vs inventory churn.', 'Exact live seat map vs cached snapshot.', 'Auto-refund vs support-driven resolution.'],
+  replay: [{ name: 'Book seats', path: ['u', 'lb', 'bk', 'lock', 'bk', 'ord', 'pay', 'ord', 'db', 'ord', 'tk'], say: ['User opens seat map', 'Balancer', 'Booking service', 'Seats locked atomically (TTL)', 'Lock granted', 'Payment saga starts', 'Charged', 'Payment confirmed', 'Seats confirmed in DB if lock still valid', 'Back to the saga', 'QR ticket issued'] }],
+  distract: ['Video Transcoder', 'Geo Index', 'Web Crawler', 'Graph Database', 'Blockchain Ledger', 'Recommendation Engine'] });
+
+addCase({ id: 'irctc', title: 'Train Ticket Booking (IRCTC-style)', lvl: 3, tags: ['inventory', 'waitlist', 'tatkal-spike', 'multi-leg'], rps: 200,
+  sum: 'Sell berths on trains that pass through many stations. Inventory is per-leg, demand spikes to millions at 10:00 sharp for Tatkal, and waitlists must convert to confirmed fairly.',
+  reqs: ['Search trains between stations with availability', 'Book berths for a journey spanning multiple legs', 'Waitlist / RAC and automatic upgrade on cancellation', 'Tatkal opening-minute spike', 'Refunds, cancellations, chart preparation'],
+  est: [['Tickets / day', '1.2 M', '≈ 14/s average but 10–20 K/s in the Tatkal minute'], ['Availability queries', '~100× bookings', 'Search dominates'], ['Berths per train', '~1,000', '× ~13 K trains = 13 M berth-legs per day-run'], ['Tatkal window', '2 h / day', 'Concentrated at 10:00 and 11:00']],
+  steps: [
+    { t: 'One booking server', sc: 'early days', rps: 200, why: 'A booking app with a database table of trains, coaches and berths. A passenger picks a train and gets a berth.',
+      add: [N('u', 'Passengers', '', { k: 'c' }), N('app', 'Booking App', '', { c: 300 }), N('db', 'SQL Database', '', { k: 'd', c: 400 })], e: [['u', 'app', ''], ['app', 'db', '']] },
+    { t: 'Model inventory per leg', sc: '10 K bookings/h', rps: 2000, why: 'A train A→B→C→D has legs A-B, B-C, C-D. A berth is free for a journey only if free on every leg it covers. Store availability per (train, date, class, leg) so a berth freed on B→C can be resold for that segment.',
+      add: [N('inv', 'Inventory Service\nper-leg availability', 'Quota buckets: general, ladies, senior, tatkal.', { c: 2500, r: 4 }), N('idb', 'Inventory DB\ntrain × date × class × leg', 'Partitioned by train and date.', { k: 'd', c: 4000, r: 4 })], rm: ['db'], rme: [['app', 'db']], e: [['app', 'inv', 'check / allocate'], ['inv', 'idb', 'atomic update']], chg: { app: { r: 4 } },
+      dec: { q: 'Why per-leg inventory instead of per-train?', o: ['Prettier UI', 'A seat can be resold for the part of the route that is free', 'Faster SQL'], a: 1, w: 'Maximises occupancy across overlapping journeys.' } },
+    { t: 'Separate search from booking', sc: '1 M searches / h', rps: 40000, why: 'Availability search is read-only and approximate; booking is strict. Serve search from replicas and a cache refreshed every few seconds; only the final allocation hits the primary.',
+      add: [N('gw', 'API Gateway', '', { k: 'e', c: 100000 }), N('sch', 'Search Service\ntrains + availability', '', { c: 8000, r: 12 }), N('sc', 'Availability Cache', '', { k: 'h', c: 150000, r: 4 })], rme: [['u', 'app']], e: [['u', 'gw', ''], ['gw', 'sch', 'search'], ['sch', 'sc', ''], ['sc', 'idb', 'refresh from replica'], ['gw', 'app', 'book']], chg: { app: { r: 8 } } },
+    { t: 'Tatkal queue and admission', sc: '10:00 sharp', rps: 120000, why: 'At 10:00 millions arrive for a few thousand berths. Use a queue/admission layer and captcha/OTP to throttle, keep booking forms light, and reject early when quotas are sold out so failures are cheap.',
+      add: [N('cdn', 'CDN / Edge\nstatic app shell', '', { k: 'e', c: 800000, r: 6 }), N('adm', 'Admission Control\nqueue + captcha + OTP', '', { c: 60000, r: 10 }), N('so', 'Sold-out Flags\nin memory', 'Cheap early rejection.', { k: 'h', c: 400000, r: 3 })], rme: [['u', 'gw']], e: [['u', 'cdn', ''], ['cdn', 'adm', ''], ['adm', 'gw', 'admit'], ['adm', 'so', 'check']], chg: { app: { r: 20 }, inv: { r: 12 } } },
+    { t: 'Payment saga and waitlist', sc: 'production', rps: 120000, why: 'Hold berths during payment; confirm on success; if full, issue a waitlist number. On cancellation a promotion job moves the first waitlisted passengers to confirmed in strict order and notifies them.',
+      add: [N('ord', 'Booking Saga\nhold → pay → confirm', '', { c: 3000, r: 10 }), N('pay', 'Payment Gateway', '', { k: 'x', c: 5000 }), N('wl', 'Waitlist Promoter\nFIFO per quota', '', { c: 2000, r: 4 }), N('nt', 'Notifications\nSMS / email', '', { c: 20000, r: 4 })], e: [['app', 'ord', ''], ['ord', 'inv', 'hold / confirm'], ['ord', 'pay', ''], ['inv', 'wl', 'cancellation'], ['wl', 'nt', 'promoted']] },
+    { t: 'Chart prep and reconciliation', sc: 'daily ops', rps: 120000, why: 'A few hours before departure the chart is frozen: remaining waitlist is resolved and berths assigned. A reconciler compares payments, tickets and inventory nightly, refunds failed-confirm payments automatically.',
+      add: [N('ch', 'Chart Preparation\nfinal berth assignment', '', { off: 1, sf: true }), N('rec', 'Reconciler\npayments vs tickets', '', { off: 1, sf: true })], e: [['ch', 'inv', 'freeze + assign'], ['rec', 'ord', 'repair'], ['rec', 'pay', 'compare']] }],
+  drills: [{ q: '1.2 M tickets/day, but 40% of them in two 1-hour windows. Peak tickets per second (rough)?', a: 66, unit: '/s', tol: 2, work: '1.2 M × 0.4 ÷ 7,200 s ≈ 67/s sustained; spike in the first minute is ~100× higher.' }, { q: 'A train with 1,000 berths over 10 legs = berth-leg slots?', a: 10000, unit: 'slots', tol: 1.2, work: '1,000 × 10.' }],
+  quiz: [{ q: 'A passenger books B→D. Which legs must be free?', o: ['Only B', 'B→C and C→D', 'A→D', 'All legs'], a: 1, w: 'Every leg covered.' }, { q: 'Waitlist promotion should be…', o: ['Random', 'Strict FIFO per quota class', 'By price', 'Manual'], a: 1, w: 'Predictable fairness.' }, { q: 'Cheapest failure during a spike is…', o: ['After payment', 'Early rejection from in-memory sold-out flags', 'After DB lock', 'None'], a: 1, w: 'Fail fast.' }],
+  trade: ['Per-leg allocation maximises revenue but needs care to avoid fragmentation.', 'Captcha/OTP reduces bots but slows real users.', 'Waitlist depth vs confirmation probability promises.'],
+  replay: [{ name: 'Tatkal booking', path: ['u', 'cdn', 'adm', 'gw', 'app', 'ord', 'inv', 'pay'], say: ['Passenger opens at 10:00', 'Edge shell', 'Admission queue + OTP', 'Admitted', 'Booking app', 'Saga begins', 'Berth held atomically on every leg', 'Payment'] }, { name: 'Cancellation → promotion', path: ['inv', 'wl', 'nt'], say: ['Berth freed', 'First waitlisted passenger promoted', 'SMS sent'] }],
+  distract: ['Video Transcoder', 'Geo Index', 'Web Crawler', 'Graph Database', 'Blockchain Ledger', 'Recommendation Engine'] });
+
+addCase({ id: 'darshan', title: 'Temple Darshan Ticketing', lvl: 2, tags: ['slot-booking', 'fairness', 'identity', 'offline-first'], rps: 100,
+  sum: 'Allocate limited darshan slots to millions of devotees fairly: slot windows with capacity, ID-verified bookings, anti-scalping, and gate scanning that still works when networks are poor.',
+  reqs: ['Slots per day/time with capacity limits', 'Fair allocation on festival days', 'ID verification, limits per family/ID', 'No scalping or resale', 'Gate entry via QR, working offline', 'Special quotas (elderly, differently-abled, VIP) with audit'],
+  est: [['Capacity', '60 K / day', 'e.g. 3,000 per hour × 20 hours'], ['Demand on opening day', '2 M in 10 min', '≈ 3.3 K req/s — 30× capacity'], ['Gates', '~20 scanners', 'Intermittent connectivity inside the complex'], ['Quota types', '5–6', 'General, senior, accessibility, local, paid fast-track…']],
+  steps: [
+    { t: 'Online slot booking', sc: 'normal days', rps: 100, why: 'Devotees pick a date and time slot; the system decrements the slot’s remaining capacity and issues a QR ticket.',
+      add: [N('u', 'Devotees\nWeb / App / Kiosk', '', { k: 'c' }), N('app', 'Booking Service', '', { c: 300 }), N('db', 'Slots Database\ncapacity per slot', '', { k: 'd', c: 400 })], e: [['u', 'app', ''], ['app', 'db', 'decrement capacity (atomic)']] },
+    { t: 'ID verification and limits', sc: 'festival season', rps: 1000, why: 'Each booking requires an ID (Aadhaar-style/other IDs) verified by OTP, with limits per ID per month and a maximum group size. Only a hashed/tokenised ID is stored (privacy).',
+      add: [N('idv', 'ID Verification\nOTP + token', 'Stores a salted hash, never the raw ID.', { c: 800, r: 4, pii: true }), N('lim', 'Limits Service\nper ID / family / month', '', { c: 3000, r: 2 })], e: [['app', 'idv', 'verify'], ['app', 'lim', 'check limits']], chg: { app: { r: 4 } } },
+    { t: 'Release in batches + lottery', sc: 'opening day', rps: 8000, why: 'First-come-first-served rewards bots and good bandwidth. For hot dates, accept requests in a window (e.g. 30 minutes) and run a random lottery over verified requests; capacity is then allocated fairly and tickets issued within minutes.',
+      add: [N('cdn', 'CDN / Edge\nstatic pages', '', { k: 'e', c: 500000, r: 6 }), N('win', 'Request Window\ncollect, not allocate', '', { c: 30000, r: 8 }), N('lot', 'Lottery Allocator\nseeded random draw', 'Auditable seed; runs after the window closes.', { off: 1, sf: true })], rme: [['u', 'app']], e: [['u', 'cdn', ''], ['cdn', 'win', 'submit request'], ['win', 'lot', 'close window'], ['lot', 'app', 'allocate'], ['win', 'idv', 'verify']], chg: { app: { r: 8 } },
+      dec: { q: 'Opening-day demand is 30× capacity. Which allocation is fairest?', o: ['First click wins', 'Collect requests for a window, then random draw among verified IDs', 'Highest donation'], a: 1, w: 'A window removes the speed advantage of bots and fast networks; the draw gives equal odds.' } },
+    { t: 'Quotas and anti-scalping', sc: 'production', rps: 8000, why: 'Reserve capacity for quotas (senior citizens, accessibility, local residents) with their own pools and audit trail. Tickets are bound to the ID and checked at the gate; name changes are limited, so resale is pointless.',
+      add: [N('q', 'Quota Manager\nreserved pools', '', { c: 3000, r: 3 }), N('aud', 'Audit Log\nappend-only', 'Every override is recorded.', { k: 'd', c: 20000, r: 3 }), N('tk', 'Ticket Service\nQR bound to ID', '', { c: 5000, r: 4 })], e: [['app', 'q', 'pool'], ['q', 'aud', 'log'], ['app', 'tk', 'issue QR'], ['tk', 'u', 'ticket']], chg: {} },
+    { t: 'Offline-capable gates', sc: 'at the temple', rps: 8000, why: 'Gate scanners cache the day’s valid ticket list (signed). They validate offline by signature, record scans locally and sync when the network returns, marking each ticket used to prevent a second entry.',
+      add: [N('sc', 'Gate Scanners\noffline cache', 'Signed tickets validate without internet.', { k: 'c' }), N('sync', 'Sync Service\nscans + manifest', '', { c: 3000, r: 3 })], e: [['sync', 'sc', 'day manifest'], ['sc', 'sync', 'scan log'], ['sync', 'tk', 'mark used']], dec: { q: 'The gate has no network. How do you validate a ticket?', o: ['Refuse entry', 'Verify the QR signature against a locally cached manifest, sync later', 'Let everyone in'], a: 1, w: 'Offline-first design keeps queues moving.' } },
+    { t: 'Crowd and cancellation', sc: 'festival day', rps: 8000, why: 'Live gate counts feed a crowd dashboard; cancelled slots are re-released to a waitlist; SMS updates handle delays. Peak-day protocol can pause bookings if inside capacity is high.',
+      add: [N('crowd', 'Crowd Dashboard\nlive counts', '', { k: 'o', off: 1 }), N('nt', 'SMS / Notifications', '', { c: 20000, r: 2 })], e: [['sync', 'crowd', 'entry counts'], ['crowd', 'nt', 'advisories → SMS']] }],
+  drills: [{ q: '2 M requests in 10 minutes. Requests per second (thousands)?', a: 3.3, unit: 'K/s', tol: 1.3, work: '2 M ÷ 600.' }, { q: 'Capacity 3,000 per hour × 20 hours = per day?', a: 60000, unit: 'tickets', tol: 1.1, work: '60 K.' }],
+  quiz: [{ q: 'Why use a lottery for hot days?', o: ['Entertainment', 'Fair odds regardless of speed or bots', 'Cheaper', 'Required by SQL'], a: 1, w: 'Removes speed advantage.' }, { q: 'Offline gates validate using…', o: ['Live DB lookup', 'Signed tickets + cached manifest', 'Paper lists only', 'Nothing'], a: 1, w: 'Signatures are verifiable offline.' }, { q: 'ID data should be stored as…', o: ['Plain text', 'Salted hash/token', 'Image', 'Email'], a: 1, w: 'Minimise privacy risk.' }],
+  trade: ['Lottery fairness vs the desire to “book instantly”.', 'Strict ID binding vs flexibility for families.', 'Quota transparency requires auditable overrides.'],
+  replay: [{ name: 'Festival booking', path: ['u', 'cdn', 'win', 'idv', 'lot', 'app', 'tk'], say: ['Devotee submits within the window', 'Edge', 'Request recorded', 'ID verified by OTP', 'Random draw after close', 'Slot allocated', 'QR ticket issued'] }, { name: 'Gate scan offline', path: ['sc', 'sync', 'tk'], say: ['QR validated offline', 'Scan log synced when online', 'Ticket marked used'] }],
+  distract: ['Video Transcoder', 'Geo Index', 'Web Crawler', 'Graph Database', 'Blockchain Ledger', 'Recommendation Engine'] });
+
+addCase({ id: 'upi', title: 'UPI-style Instant Payments', lvl: 3, tags: ['idempotency', 'saga', 'ledger', 'reconciliation'], rps: 200,
+  sum: 'Move money between banks in seconds, exactly once. Correctness beats speed: idempotency, double-entry ledgers, timeouts with status checks, and daily reconciliation.',
+  reqs: ['Pay by virtual address across banks', 'Debit and credit exactly once', 'Result in a few seconds', 'Handle timeouts without double debit', 'Daily settlement and reconciliation'],
+  est: [['Transactions / day', '500 M', '≈ 6 K/s average, 20 K/s peak'], ['Latency budget', '< 5 s end-to-end', 'Several hops across banks'], ['Ledger rows', '2 per txn', 'Double entry: 1 B rows/day'], ['Availability', '99.95%', 'Bank-side outages must degrade gracefully']],
+  steps: [
+    { t: 'Direct bank call', sc: 'pilot', rps: 200, why: 'An app calls the payer bank to debit and the payee bank to credit. If one call times out you cannot tell whether money moved.',
+      add: [N('app', 'Payment App', '', { k: 'c' }), N('sw', 'Payment Switch', '', { c: 400 }), N('pb', 'Payer Bank', '', { k: 'x', c: 500 }), N('rb', 'Payee Bank', '', { k: 'x', c: 500 })], e: [['app', 'sw', 'pay'], ['sw', 'pb', 'debit'], ['sw', 'rb', 'credit']] },
+    { t: 'Idempotency and state machine', sc: '10 M users', rps: 6000, why: 'Every payment has a unique id. The switch records state (INIT → DEBITED → CREDITED → SUCCESS / REVERSED) and repeats of the same id return the same result. Timeouts trigger a status check, not a blind retry.',
+      add: [N('idem', 'Txn Store\nstate + idempotency key', '', { k: 'd', c: 20000, r: 6 })], e: [['sw', 'idem', 'state transitions']], chg: { sw: { r: 8 } },
+      dec: { q: 'The debit call times out. What do you do?', o: ['Retry the debit', 'Query the status with the same txn id, then decide', 'Mark failed and refund'], a: 1, w: 'A timeout is “unknown”, not “failed”. Check status first; retries must be idempotent.' } },
+    { t: 'Address resolution and risk checks', sc: '100 M users', rps: 15000, why: 'Virtual addresses map to bank accounts via a directory. A risk engine applies velocity, amount and device checks before debit; suspicious payments get step-up authentication.',
+      add: [N('dir', 'Address Directory\nVPA → account', '', { k: 'h', c: 100000, r: 4 }), N('risk', 'Risk Engine\nrules + ML', '', { c: 8000, r: 12 }), N('lb', 'Load Balancer', '', { k: 'e', c: 200000 })], rme: [['app', 'sw']], e: [['app', 'lb', ''], ['lb', 'sw', ''], ['sw', 'dir', 'resolve'], ['sw', 'risk', 'score']], chg: { sw: { r: 24 } } },
+    { t: 'Queues for bank load and retries', sc: '400 M users', rps: 20000, why: 'Banks have uneven capacity. Per-bank queues with concurrency limits and circuit breakers protect weak banks and keep healthy ones fast; slow banks time out gracefully into a “pending” state.',
+      add: [N('bq', 'Per-bank Queues\nconcurrency limits', '', { k: 'q', c: 200000, r: 4 }), N('cb', 'Circuit Breakers', '', { c: 100000, r: 4 })], rme: [['sw', 'pb'], ['sw', 'rb']], e: [['sw', 'bq', ''], ['bq', 'cb', ''], ['cb', 'pb', 'debit'], ['cb', 'rb', 'credit']] },
+    { t: 'Double-entry ledger', sc: 'production', rps: 20000, why: 'The switch’s own ledger records every movement as two equal and opposite entries; balances are derived. Append-only means auditable and easy to reconcile.',
+      add: [N('led', 'Ledger\ndouble-entry append-only', '', { k: 'd', c: 30000, r: 12 })], e: [['sw', 'led', 'post entries']], chg: { idem: { r: 12 } } },
+    { t: 'Reconciliation and settlement', sc: 'daily', rps: 20000, why: 'Each night compare the switch’s ledger with files from every bank, flag mismatches, auto-reverse where policy allows, and compute net settlement positions between banks.',
+      add: [N('rec', 'Reconciliation\nledger vs bank files', '', { off: 1, sf: true }), N('set', 'Settlement Engine\nnet positions', '', { off: 1, sf: true })], e: [['rec', 'led', 'compare'], ['rec', 'pb', 'bank file'], ['set', 'rec', 'matched'], ['set', 'rb', 'net settle']] }],
+  drills: [{ q: '500 M transactions/day: average per second (thousands)?', a: 5.8, unit: 'K/s', tol: 1.3, work: '500 M ÷ 86,400.' }, { q: 'Double-entry: rows per day for 500 M txns (billions)?', a: 1, unit: 'B rows', tol: 1.2, work: '2 per txn.' }],
+  quiz: [{ q: 'A timeout means…', o: ['Failure', 'Unknown outcome — query status', 'Success', 'Duplicate'], a: 1, w: 'Never assume.' }, { q: 'Idempotency keys ensure…', o: ['Speed', 'Repeated requests do not repeat effects', 'Encryption', 'Caching'], a: 1, w: 'Safe retries.' }, { q: 'Why a ledger separate from banks?', o: ['Vanity', 'Independent record for audit and reconciliation', 'Faster', 'Law only'], a: 1, w: 'Compare both sides.' }],
+  trade: ['Synchronous confirmation vs eventual consistency with pending state.', 'Strict risk checks add latency.', 'Circuit breakers protect banks but reject some payments.'],
+  replay: [{ name: 'Send ₹500', path: ['app', 'lb', 'sw', 'dir', 'sw', 'risk', 'sw', 'bq', 'cb', 'pb', 'cb', 'rb'], say: ['Tap Pay', 'Balancer', 'Switch creates txn id', 'Resolve the virtual address', 'Address resolved', 'Risk score OK', 'Cleared to proceed', 'Queue to the payer bank', 'Circuit breaker closed', 'Debit confirmed', 'Back through the breaker', 'Credit the payee bank; ledger entries posted'] }],
+  distract: ['Video Transcoder', 'Geo Index', 'Web Crawler', 'Graph Database', 'CDN Origin Shield', 'Recommendation Engine'] });
+
+addCase({ id: 'twitter', title: 'Twitter / Timeline & Trends', lvl: 3, tags: ['fan-out', 'timeline', 'search', 'streaming'], rps: 300,
+  sum: 'Short posts, a home timeline, and real-time search and trends. Like the Instagram feed but with higher write velocity, text search and live aggregation.',
+  reqs: ['Post short messages', 'Home timeline from followed accounts', 'Real-time search', 'Trending topics', 'Handle accounts with huge followings'],
+  est: [['Tweets / day', '500 M', '≈ 6 K/s avg, 20 K/s peak (events)'], ['Timeline reads', '~300 K/s', 'Read:write ≈ 50:1'], ['Tweet size', '~300 B', '150 GB/day of text'], ['Trend window', '5 min', 'Sliding counts per hashtag']],
+  steps: [
+    { t: 'Tweets and follows in SQL', sc: '10 K users', rps: 300, why: 'Timeline = SELECT recent tweets WHERE author IN (SELECT followee …) ORDER BY time. Expensive joins on every read.',
+      add: [N('app', 'Clients', '', { k: 'c' }), N('api', 'App Server', '', { c: 400 }), N('db', 'SQL Database', '', { k: 'd', c: 500 })], e: [['app', 'api', ''], ['api', 'db', 'joins']] },
+    { t: 'Timeline cache + fan-out', sc: '10 M users', rps: 30000, why: 'Precompute each user’s timeline in Redis; a fan-out worker pushes new tweet ids to followers’ lists. Reads are then one lookup.',
+      add: [N('q', 'Tweet Events\nKafka', '', { k: 'q', c: 200000, r: 3 }), N('fan', 'Fan-out Workers', '', { c: 3000, r: 20 }), N('tl', 'Timeline Cache\nRedis lists', '', { k: 'h', c: 100000, r: 10 })], e: [['api', 'q', 'new tweet'], ['q', 'fan', ''], ['fan', 'tl', 'push ids'], ['api', 'tl', 'read']], chg: { api: { r: 20 }, db: { r: 4, c: 3000 } } },
+    { t: 'Hybrid for celebrities', sc: '300 M users', rps: 120000, why: 'Accounts with millions of followers are not fanned out; their tweets are merged in at read time from a hot cache. Inactive users are skipped by fan-out and rebuilt on demand.',
+      add: [N('mer', 'Timeline Merger', '', { c: 8000, r: 20 }), N('cel', 'Celebrity Tweets Cache', '', { k: 'h', c: 150000, r: 4 })], e: [['api', 'mer', ''], ['mer', 'tl', ''], ['mer', 'cel', 'celebrity tweets']], chg: { api: { r: 40 }, fan: { r: 40 } } },
+    { t: 'Real-time search', sc: 'live events', rps: 200000, why: 'An indexing pipeline tokenises tweets and writes them to an inverted index within seconds. Recent tweets live in an in-memory tier; older ones in a larger disk index.',
+      add: [N('idx', 'Indexer\ntokenise + index', '', { c: 20000, r: 20 }), N('si', 'Search Index\nrecent in-memory tier + archive', '', { k: 'd', c: 4000, r: 40 }), N('qs', 'Search Service', '', { c: 6000, r: 20 })], e: [['q', 'idx', ''], ['idx', 'si', 'index'], ['app', 'qs', 'search'], ['qs', 'si', 'query']] },
+    { t: 'Trending topics', sc: 'global', rps: 200000, why: 'A stream processor counts hashtags and phrases in sliding windows, compares with their baseline, and ranks by growth (not raw volume). Spam and coordinated manipulation filters run before publishing a trend.',
+      add: [N('str', 'Stream Processor\nsliding-window counts', '', { c: 150000, r: 10 }), N('tr', 'Trends Store', '', { k: 'h', c: 100000, r: 3 })], e: [['q', 'str', ''], ['str', 'tr', 'top-K by velocity'], ['api', 'tr', 'read']], chg: { api: { r: 50 } },
+      dec: { q: 'How should a topic qualify as trending?', o: ['Highest total count ever', 'Fastest growth relative to its normal rate', 'Most followers'], a: 1, w: 'Velocity vs baseline finds what is new, not what is always popular.' } },
+    { t: 'Media and global delivery', sc: 'production', rps: 200000, why: 'Images and video go to object storage and a CDN; the timeline API returns references. Regions serve reads locally and replicate writes asynchronously.',
+      add: [N('cdn', 'CDN + Media Storage', '', { k: 'e', c: 800000, r: 10 })], e: [['app', 'cdn', 'media']] }],
+  drills: [{ q: '500 M tweets/day. Average per second (thousands)?', a: 5.8, unit: 'K/s', tol: 1.3, work: '500 M ÷ 86,400.' }, { q: '500 M × 300 B = ? GB per day of text', a: 150, unit: 'GB', tol: 1.3, work: '150 GB.' }],
+  quiz: [{ q: 'Trending ranks by…', o: ['Total volume', 'Velocity vs baseline', 'Alphabet', 'Age'], a: 1, w: 'Surprise, not size.' }, { q: 'Celebrities are handled by…', o: ['More fan-out', 'Read-time merge', 'Banning', 'Delay'], a: 1, w: 'Hybrid.' }, { q: 'Search freshness requires…', o: ['Nightly batch', 'Near-real-time indexing', 'Manual', 'None'], a: 1, w: 'Stream to index.' }],
+  trade: ['Fresh search vs index cost.', 'Skipping inactive users saves writes but slows their first load.', 'Trend manipulation resistance vs openness.'],
+  replay: [{ name: 'Tweet and read', path: ['app', 'api', 'q', 'fan', 'tl', 'mer', 'app'], say: ['Post a tweet', 'API', 'Event published', 'Fan-out', 'Followers’ timelines updated', 'Merged with celebrity posts', 'Follower sees it'] }],
+  distract: ['Video Transcoder', 'Geo Index', 'Web Crawler', 'Payment Saga', 'Blockchain Ledger', 'Rate Limiter'] });
+
+addCase({ id: 'typeahead', title: 'Search Autocomplete (Typeahead)', lvl: 2, tags: ['trie', 'latency', 'caching', 'offline-aggregation'], rps: 1000,
+  sum: 'Suggest completions after every keystroke in under 100 ms. Precompute top suggestions per prefix; never compute ranking at request time.',
+  reqs: ['Suggestions as the user types', '< 100 ms end-to-end', 'Ranked by popularity and freshness', 'Personalisation optional', 'Filter unsafe suggestions'],
+  est: [['Queries / day', '5 B', '≈ 58 K searches/s; typeahead calls ≈ 5× → 300 K/s'], ['Unique prefixes', '~1 B', 'Only top few per prefix stored'], ['Entry', '~100 B', 'Top-10 per prefix ≈ 100 GB'], ['Update cadence', 'minutes–hours', 'Rebuild from logs']],
+  steps: [
+    { t: 'SQL LIKE', sc: '10 K users', rps: 360, why: 'SELECT term FROM queries WHERE term LIKE "pre%" ORDER BY count DESC LIMIT 10. Too slow beyond tiny tables.',
+      add: [N('b', 'Browser', '', { k: 'c' }), N('api', 'Suggest API', '', { c: 800 }), N('db', 'Queries Table', '', { k: 'd', c: 600 })], e: [['b', 'api', 'prefix'], ['api', 'db', 'LIKE']] },
+    { t: 'Trie with precomputed top-K', sc: '10 M users', rps: 40000, why: 'Store a prefix tree where each node already holds its top 10 completions. A request walks the prefix and returns the list: O(length of prefix), no sorting.',
+      add: [N('trie', 'Suggestion Index\ntrie with top-K per node', '', { k: 'h', c: 100000, r: 6 })], rm: ['db'], rme: [['api', 'db']], e: [['api', 'trie', 'lookup prefix']], chg: { api: { r: 20 } },
+      dec: { q: 'Where should ranking of suggestions happen?', o: ['At request time', 'Offline, stored per prefix', 'In the browser'], a: 1, w: 'Per-keystroke latency leaves no room for sorting millions of terms.' } },
+    { t: 'Offline build pipeline', sc: '100 M users', rps: 120000, why: 'Query logs stream into aggregation jobs that count terms per window, apply decay for freshness, filter abuse, build a new trie snapshot and publish it atomically.',
+      add: [N('log', 'Query Log Stream', '', { k: 'q', c: 400000, r: 3 }), N('agg', 'Aggregation Jobs\ncount + decay + filter', '', { off: 1, sf: true }), N('bld', 'Trie Builder\nsnapshots', '', { off: 1, sf: true })], e: [['api', 'log', 'queries'], ['log', 'agg', ''], ['agg', 'bld', ''], ['bld', 'trie', 'publish snapshot']], chg: { api: { r: 50 } } },
+    { t: 'Edge caching and client tricks', sc: '1 B users', rps: 300000, why: 'Popular prefixes (“fa”, “how”) repeat constantly: cache responses at the CDN. The client debounces keystrokes, caches previous results, and cancels in-flight requests.',
+      add: [N('cdn', 'CDN\ncache by prefix', '', { k: 'e', c: 800000, r: 8 })], rme: [['b', 'api']], e: [['b', 'cdn', 'prefix'], ['cdn', 'api', 'miss']], chg: { api: { r: 60 } } },
+    { t: 'Shard by prefix and personalise', sc: 'global', rps: 300000, why: 'Shard the trie by the first characters (balanced by traffic, not alphabet); blend global suggestions with a small per-user recent-history list.',
+      add: [N('ph', 'Personal History\nrecent queries', '', { k: 'h', c: 100000, r: 4 })], e: [['api', 'ph', 'merge']], chg: { trie: { r: 24 } } }],
+  drills: [{ q: '5 B searches/day, 5 typeahead calls per search. Typeahead req/s (thousands)?', a: 290, unit: 'K/s', tol: 1.3, work: '25 B ÷ 86,400.' }, { q: '1 B prefixes × 100 B = ? GB', a: 100, unit: 'GB', tol: 1.3, work: '100 GB.' }],
+  quiz: [{ q: 'Why store top-K in each trie node?', o: ['Less memory', 'No sorting at request time', 'Security', 'Simplicity'], a: 1, w: 'Constant-time answer.' }, { q: 'Fresh trends come from…', o: ['Manual edits', 'Time-decayed counts in offline jobs', 'Browser', 'DNS'], a: 1, w: 'Decay favours recent.' }, { q: 'Client debounce helps by…', o: ['More requests', 'Fewer needless calls while typing', 'Encryption', 'Sorting'], a: 1, w: 'Saves load.' }],
+  trade: ['Freshness vs rebuild cost.', 'Personalisation vs cacheability.', 'Safety filtering vs coverage.'],
+  replay: [{ name: 'Type "ho"', path: ['b', 'cdn', 'api', 'trie'], say: ['Keystroke (debounced)', 'CDN checks the prefix cache', 'Miss → API', 'Trie lookup returns top 10'] }],
+  distract: ['Video Transcoder', 'Geo Index', 'Payment Saga', 'Graph Database', 'Blockchain Ledger', 'Message Broker'] });
+
+addCase({ id: 'crawler', title: 'Web Crawler', lvl: 2, tags: ['frontier', 'politeness', 'dedup', 'distributed'], rps: 100,
+  sum: 'Discover and download billions of pages politely and without repeats. The URL frontier, dedup, and per-host politeness are the whole design.',
+  reqs: ['Crawl billions of pages', 'Respect robots.txt and per-host rate limits', 'Avoid duplicate pages and traps', 'Recrawl by importance/freshness', 'Extensible processing (index, extract)'],
+  est: [['Pages', '10 B', 'Recrawl monthly ≈ 4 K pages/s'], ['Page size', '~100 KB', '1 PB per full crawl'], ['URL set', '100 B', 'Seen-set must be compact'], ['Bandwidth', '~3 Gbps', '4 K × 100 KB × 8']],
+  steps: [
+    { t: 'Single fetch loop', sc: 'toy', rps: 60, why: 'A loop pops a URL, downloads, extracts links, pushes new links. Fast to build; slow, rude and forgetful.',
+      add: [N('q', 'URL Queue', '', { k: 'q', c: 500 }), N('f', 'Fetcher', '', { c: 100 }), N('st', 'Page Storage', '', { k: 'd', c: 300 })], e: [['q', 'f', 'next url'], ['f', 'st', 'html'], ['f', 'q', 'new links']] },
+    { t: 'Parallel fetchers and DNS cache', sc: '1 M pages/day', rps: 1500, why: 'Many fetch workers in parallel, with an in-house DNS cache (DNS becomes a bottleneck) and async I/O. Download HTML with timeouts and size limits.',
+      add: [N('dns', 'DNS Cache', '', { k: 'h', c: 50000, r: 2 })], e: [['f', 'dns', 'resolve']], chg: { f: { c: 400, r: 10 } } },
+    { t: 'URL frontier with politeness', sc: '100 M pages/day', rps: 8000, why: 'The frontier has two layers: priority queues (importance) feeding per-host queues; each host queue releases a URL only after its crawl delay. One worker per host avoids hammering sites. robots.txt is cached per host.',
+      add: [N('fr', 'URL Frontier\npriority + per-host queues', '', { c: 20000, r: 6 }), N('rob', 'robots.txt Cache', '', { k: 'h', c: 50000, r: 2 })], rm: ['q'], rme: [['q', 'f'], ['f', 'q']], e: [['fr', 'f', 'polite release'], ['f', 'fr', 'new links'], ['f', 'rob', 'check']], chg: { f: { r: 40 } },
+      dec: { q: 'Why one queue per host?', o: ['Fewer queues', 'To enforce a crawl delay so we do not overload a site', 'Speed'], a: 1, w: 'Politeness is a hard requirement; per-host release timing implements it.' } },
+    { t: 'Dedup: URLs and content', sc: '1 B pages/day', rps: 15000, why: 'A Bloom filter / compact seen-set rejects URLs already known. A content fingerprint (e.g. SimHash) catches mirrors and near-duplicate pages. URL normalisation removes tracking parameters.',
+      add: [N('seen', 'URL Seen-Set\nBloom + KV', '', { k: 'h', c: 400000, r: 8 }), N('fp', 'Content Fingerprint\nSimHash', '', { c: 8000, r: 10 })], e: [['f', 'seen', 'known?'], ['f', 'fp', 'near-duplicate?'], ['fp', 'st', 'keep unique']], chg: { fr: { r: 12 } } },
+    { t: 'Parse, extract, distribute', sc: 'large scale', rps: 15000, why: 'Fetch and parse are separate stages joined by a queue. Parsers extract links and text; downstream consumers (indexers, ML) read the page store. Traps (infinite calendars) are limited by depth and per-host caps.',
+      add: [N('pq', 'Parse Queue', '', { k: 'q', c: 100000, r: 3 }), N('par', 'Parsers\nlinks + text', '', { c: 2000, r: 20 })], rme: [['f', 'fr']], e: [['f', 'pq', 'raw page'], ['pq', 'par', ''], ['par', 'fr', 'new URLs'], ['par', 'seen', 'filter'], ['par', 'st', 'content']], chg: { f: { r: 80 } } },
+    { t: 'Recrawl scheduling', sc: 'production', rps: 15000, why: 'Pages change at different rates. Estimate change frequency per URL and schedule recrawls with priority for important and fast-changing pages; use conditional GET (ETag) to save bandwidth.',
+      add: [N('sch', 'Recrawl Scheduler\nchange-rate model', '', { off: 1, sf: true })], e: [['sch', 'fr', 'due URLs'], ['st', 'sch', 'change history']] }],
+  drills: [{ q: '10 B pages, recrawl monthly: pages per second (thousands)?', a: 3.9, unit: 'K/s', tol: 1.3, work: '10 B ÷ (30×86,400).' }, { q: '10 B × 100 KB = ? PB', a: 1, unit: 'PB', tol: 1.2, work: '1 PB.' }],
+  quiz: [{ q: 'Politeness is enforced by…', o: ['Fast fetchers', 'Per-host queues with delays', 'DNS', 'Bloom filter'], a: 1, w: 'Per host timing.' }, { q: 'Bloom filter trade-off?', o: ['False negatives', 'Rare false positives (skip a new URL), tiny memory', 'No memory', 'Slow'], a: 1, w: 'Compact, probabilistic.' }, { q: 'Crawler traps are…', o: ['Fast pages', 'Infinite URL spaces; limit depth and per-host counts', 'DNS errors', 'Robots'], a: 1, w: 'Cap them.' }],
+  trade: ['Freshness vs politeness vs cost.', 'False positives in Bloom filters lose a few pages.', 'JavaScript rendering is expensive; use selectively.'],
+  replay: [{ name: 'Fetch a page', path: ['fr', 'f', 'rob', 'f', 'dns', 'f', 'pq', 'par', 'seen', 'par', 'fr'], say: ['Frontier releases a URL politely', 'Fetcher takes it', 'robots.txt allows', 'Fetch continues', 'DNS cached', 'Download the page', 'Raw page queued', 'Parser extracts links', 'Seen-set filters known URLs', 'Only new URLs remain', 'They enter the frontier'] }],
+  distract: ['Geo Index', 'Payment Saga', 'Video Transcoder', 'Blockchain Ledger', 'WebSocket Gateway', 'Rate Limiter'] });
+
+addCase({ id: 'llmchat', title: 'LLM Chat Service', lvl: 3, tags: ['gpu-serving', 'streaming', 'batching', 'cost'], rps: 20,
+  sum: 'Serve a large language model to millions of people. GPUs are scarce and expensive, answers stream token by token, and batching and caching decide the cost per conversation.',
+  reqs: ['Streaming responses (first token < 1 s)', 'Conversation history and context', 'Fair usage limits per plan', 'Safe outputs (moderation)', 'Efficient GPU utilisation'],
+  est: [['Requests', '100 M/day', '≈ 1.2 K/s avg; 5 K/s peak'], ['Tokens / reply', '~500', 'Output tokens dominate latency'], ['Decode rate', '~30–80 tok/s/stream', 'Per user stream speed'], ['GPU capacity', 'hundreds–thousands', 'Each GPU holds many concurrent streams via batching']],
+  steps: [
+    { t: 'One model server', sc: 'prototype', rps: 20, why: 'One GPU server loads the model and answers each request in turn. Simple, but one long reply blocks everyone.',
+      add: [N('u', 'Chat Clients', '', { k: 'c' }), N('api', 'API Server', '', { c: 100 }), N('gpu', 'Model Server\n1 GPU', '', { c: 25 })], e: [['u', 'api', 'prompt'], ['api', 'gpu', 'generate']] },
+    { t: 'Continuous batching and streaming', sc: '10 K users', rps: 400, why: 'Batch many requests on the same GPU, adding new ones between tokens (continuous batching). Stream tokens back over SSE/WebSocket so users see text immediately.',
+      add: [N('gw', 'Streaming Gateway\nSSE / WebSocket', '', { k: 'e', c: 5000, r: 2 })], rme: [['u', 'api']], e: [['u', 'gw', ''], ['gw', 'api', '']], chg: { gpu: { c: 150, r: 4 }, api: { r: 3 } },
+      dec: { q: 'Why batch requests on a GPU?', o: ['Simplicity', 'GPUs are far more efficient processing many sequences at once', 'Security'], a: 1, w: 'Memory-bound decoding leaves compute idle; batching amortises weight loads across users.' } },
+    { t: 'Router, queues and autoscaling', sc: '1 M users', rps: 3000, why: 'A router sends requests to the least-loaded replica, queues when all are busy, and autoscaling adds GPU nodes (minutes to start!). Priority classes separate paid and free tiers.',
+      add: [N('rt', 'Request Router\nload-aware', '', { c: 20000, r: 6 }), N('qq', 'Request Queue\npriority tiers', '', { k: 'q', c: 50000, r: 2 })], rme: [['api', 'gpu']], e: [['api', 'qq', ''], ['qq', 'rt', ''], ['rt', 'gpu', 'to replica']], chg: { gpu: { r: 40 }, api: { r: 20 } } },
+    { t: 'Prompt and prefix caching', sc: '10 M users', rps: 8000, why: 'Many requests share a long system prompt or earlier conversation. Cache the computed attention state (KV cache) for shared prefixes and reuse it instead of recomputing. Route requests with the same prefix to the same replica.',
+      add: [N('kv', 'Prefix / KV Cache\nreuse shared context', '', { k: 'h', c: 100000, r: 8 })], e: [['rt', 'kv', 'prefix hit?'], ['gpu', 'kv', 'store']], chg: { gpu: { r: 100 } }, dec: { q: 'Many users share a long system prompt. What saves the most compute?', o: ['Compress the answer', 'Reuse the cached prefix state', 'Shorter users'], a: 1, w: 'The prefix is processed once and reused.' } },
+    { t: 'Conversations, limits and safety', sc: '100 M users', rps: 8000, why: 'Conversation history is stored and trimmed or summarised to fit the context window. A usage limiter enforces plan quotas (tokens), and moderation checks inputs and outputs asynchronously for streaming.',
+      add: [N('hist', 'Conversation Store', '', { k: 'd', c: 30000, r: 8 }), N('lim', 'Usage Limiter\ntokens per plan', '', { k: 'h', c: 100000, r: 3 }), N('mod', 'Moderation\ninput + output', '', { c: 20000, r: 8 })], e: [['api', 'hist', 'context'], ['api', 'lim', 'quota'], ['api', 'mod', 'check']], chg: { api: { r: 40 } } },
+    { t: 'Multi-region, cost and fallback', sc: 'production', rps: 8000, why: 'Replicate across regions for latency and capacity. When load exceeds capacity, degrade gracefully: route to a smaller model, shorten max output or queue. Track cost per request.',
+      add: [N('small', 'Smaller Model\nfallback', '', { c: 500, r: 20 }), N('cost', 'Cost & Latency Metrics', '', { k: 'o', c: 50000 })], e: [['rt', 'small', 'overflow'], ['rt', 'cost', 'metrics']] }],
+  drills: [{ q: '100 M requests/day × 500 tokens = ? billion tokens/day', a: 50, unit: 'B tokens', tol: 1.2, work: '50 B tokens/day.' }, { q: 'One stream at 40 tok/s; a 500-token reply takes ~? seconds', a: 12.5, unit: 's', tol: 1.3, work: '500 ÷ 40.' }],
+  quiz: [{ q: 'Streaming tokens helps because…', o: ['Reduces cost', 'Users see output immediately (low perceived latency)', 'Smaller model', 'Caches'], a: 1, w: 'Time to first token matters.' }, { q: 'Autoscaling GPUs is hard because…', o: ['They are cheap', 'Startup and model load take minutes; capacity is scarce', 'Law', 'Network'], a: 1, w: 'Scale ahead, queue meanwhile.' }, { q: 'Prefix caching reuses…', o: ['User data', 'Computed attention state of shared context', 'Weights', 'Logs'], a: 1, w: 'Avoid recompute.' }],
+  trade: ['Throughput (big batches) vs per-user latency.', 'Quality (large model) vs cost and speed.', 'Long context costs memory and money.'],
+  replay: [{ name: 'Ask a question', path: ['u', 'gw', 'api', 'lim', 'qq', 'rt', 'kv', 'gpu'], say: ['User sends a prompt', 'Streaming gateway', 'API assembles history', 'Quota check', 'Queued by priority', 'Router picks a replica', 'Shared prefix found in cache', 'GPU generates; tokens stream back'] }],
+  distract: ['Geo Index', 'Payment Saga', 'Video Transcoder', 'Blockchain Ledger', 'Web Crawler', 'Graph Database'] });
+
+// ═══════════════════════════════════════════════════════
+//  CASE STUDIES — staged architecture walkthroughs (data in cases_data*.js)
+//  Numbers are teaching simplifications, not claims about any real company.
+// ═══════════════════════════════════════════════════════
+const CS = { on: false, c: null, k: 0, backup: null, sel: null, auto: null, tab: 'step', tts: false, pred: null, rep: null, iv: null, lib: false, sess: null, flowWas: null, filt: { tag: '', lvl: 0, q: '' }, built: {} };
+const CS_LS = 'archlab_cases_v1', CS_FIELDS = ['capacity', 'replicas', 'stateful', 'sla', 'pii', 'public', 'tier'];
+const csProg = () => { try { return JSON.parse(localStorage.getItem(CS_LS)) || {}; } catch (e) { return {}; } };
+const csSave = p => { try { localStorage.setItem(CS_LS, JSON.stringify(p)); } catch (e) { } };
+const csMark = (id, patch) => { const p = csProg(); p[id] = Object.assign({ seen: 0, steps: 0, quiz: -1, drills: -1, predict: -1, interview: -1, t: 0 }, p[id] || {}, patch, { t: Date.now() }); csSave(p); };
+const csById = id => CASES.find(c => c.id === id);
+const csPct = (c, p) => { p = p || csProg()[c.id]; if (!p) return 0; let s = 0; if (p.steps >= c.steps.length) s += 40; else s += 40 * (p.steps / c.steps.length); if (p.quiz >= 0) s += 20; if (p.drills >= 0) s += 15; if (p.predict >= 0) s += 15; if (p.interview >= 0) s += 10; return Math.round(s); };
+
+// ── build the diagram for step k (cumulative) ──
+function csBuild(c, k) {
+  const nodes = new Map(), edges = [], why = new Map(); let added = new Set(), changed = new Set(), addedE = [], removed = [];
+  const rmEdges = (f) => { for (let i = edges.length - 1; i >= 0; i--) if (f(edges[i])) edges.splice(i, 1); };
+  for (let i = 0; i <= k; i++) {
+    const s = c.steps[i]; if (!s) break; const last = i === k; if (last) { added = new Set(); changed = new Set(); addedE = []; removed = []; }
+    const rep = new Set((s.readd || []).map(n => n.id));
+    (s.rm || []).forEach(id => { if (rep.has(id)) return; nodes.delete(id); why.delete(id); rmEdges(e => e[0] === id || e[1] === id); if (last) removed.push(id); });
+    (s.rme || []).forEach(([a, b]) => rmEdges(e => e[0] === a && e[1] === b));
+    [...(s.add || []), ...(s.readd || [])].forEach(n => { if (last) { if (nodes.has(n.id)) changed.add(n.id); else added.add(n.id); } nodes.set(n.id, Object.assign({}, n)); why.set(n.id, n.why || ''); });
+    Object.entries(s.chg || {}).forEach(([id, o]) => { const n = nodes.get(id); if (!n) return; if (o.r != null) n.replicas = o.r; if (o.c != null) n.capacity = o.c; if (o.sf != null) n.stateful = o.sf; if (last) changed.add(id); });
+    (s.e || []).forEach(e => { if (!edges.some(x => x[0] === e[0] && x[1] === e[1])) { edges.push(e.slice()); if (last) addedE.push({ from: e[0], to: e[1] }); } });
+  }
+  const data = { title: c.title, groups: [], nodes: [], edges: [] };
+  nodes.forEach(n => { const o = { id: n.id, label: n.label, color: n.color }; CS_FIELDS.forEach(f => { if (n[f] != null) o[f] = n[f]; }); if (o.replicas > 1) o.redundant = true; data.nodes.push(o); });
+  edges.forEach(e => { if (nodes.has(e[0]) && nodes.has(e[1])) data.edges.push({ from: e[0], to: e[1], label: e[2] || '' }); });
+  let peak = 0; for (let i = 0; i <= k; i++) peak = Math.max(peak, c.steps[i].rps || c.rps);
+  csSize(data, peak, k);
+  return { data, why, added, changed, addedE, removed, step: c.steps[k] };
+}
+// provision each tier for the step's traffic: ~55% fill for stateless tiers, ~80% for stateful ones (they are the hard part to scale)
+function csSize(data, rps, k) {
+  if (k === 0) return; const save = currentData; try {
+    currentData = JSON.parse(JSON.stringify(data)); const A = analysisCtx(), M = loadModel(rps, false, A);
+    M.rows.forEach(r => { if (r.cap >= 1e11 || r.tier === 'obs') return; const n = data.nodes.find(x => x.id === r.id); if (!n) return; const tgt = r.stateful ? 0.8 : 0.55, need = Math.ceil(r.load / (r.cap * tgt)), cur = n.replicas || r.base; if (need > cur) { n.replicas = Math.min(1000, need); } if (n.replicas > 1) n.redundant = true; });
+  } finally { currentData = save; }
+}
+const csBuilt = (c, k) => { const key = c.id + ':' + k; return CS.built[key] || (CS.built[key] = csBuild(c, k)); };
+const csData = () => csBuilt(CS.c, CS.k).data;
+function csBreak(c, k, mult) { // first-saturation rps for the step's diagram (fixed provisioning)
+  const save = currentData; try { currentData = JSON.parse(JSON.stringify(csBuilt(c, k).data)); return loadBreakpoint(false, analysisCtx()); } finally { currentData = save; }
+}
+function csHot(c, k, mult) {
+  const save = currentData; try { currentData = JSON.parse(JSON.stringify(csBuilt(c, k).data)); const A = analysisCtx(); const M = loadModel(Math.round((c.steps[k].rps || c.rps) * (mult || 1)), false, A); return M; } finally { currentData = save; }
+}
+
+// ── show a step ──
+function csShow(k, o) {
+  o = o || {}; const c = CS.c; if (!c) return; k = Math.max(0, Math.min(c.steps.length - 1, k)); const prev = CS.k; CS.k = k; CS.sel = null;
+  if (CS.pred) csPredictEnd(true); if (CS.rep) csReplayStop();
+  const B = csBuilt(c, k), reduced = prefersReduced();
+  try { simDown = new Set(); } catch (e) { }
+  if (V33.load.on) { V33.load.ov = 0; }
+  if (!currentData || o.first || !$('#diag-out svg')) { currentTitle = c.title; renderData(validateAndRepair(JSON.parse(JSON.stringify(B.data))), c.title, 'CASE'); }
+  else { currentData = validateAndRepair(JSON.parse(JSON.stringify(B.data))); currentTitle = c.title; currentData.title = c.title; rerender({ morph: !reduced && k >= prev }); }
+  csDecorate(B, o); csBar(); csMark(c.id, { seen: 1, steps: Math.max(csProg()[c.id] ? csProg()[c.id].steps || 0 : 0, k + 1) });
+  if (CS.panelOpen) csPanel(CS.tab, true); csNarrate();
+  setTimeout(() => { try { zoomFit(); } catch (e) { } }, 30);
+}
+function csDecorate(B, o) {
+  const svg = $('#diag-out svg'); if (!svg) return;
+  if (typeof closeAllPanels === 'function' && !CS.keepPanel) { /* panels handled by caller */ }
+  diffState = { added: new Set(B.added), changed: new Set(B.changed), removed: [], addedEdges: B.addedE, removedEdges: [], aNodes: new Map() };
+  try { paintDiff(); } catch (e) { }
+  $$('.plan-anim', svg).forEach(n => n.classList.remove('plan-anim')); let i = 0;
+  $$('.node', svg).forEach(n => { if (B.added.has(n.dataset.id) || B.changed.has(n.dataset.id)) { n.style.setProperty('--pd', (i++ * 90) + 'ms'); n.classList.add('plan-anim'); } });
+  csFocusAdded(B);
+}
+function csFocusAdded(B) { /* keep the whole diagram visible: fit handled by zoomFit */ }
+
+// ── library overlay ──
+function csTags() { const s = new Set(); CASES.forEach(c => c.tags.forEach(t => s.add(t))); return [...s].sort(); }
+function openCases() {
+  let ov = $('#cs-lib'); if (!ov) { ov = document.createElement('div'); ov.id = 'cs-lib'; ov.className = 'cs-lib'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Case studies'); document.body.appendChild(ov); ov.addEventListener('click', e => { if (e.target === ov) closeCases(); }); }
+  CS.lib = true; ov.classList.add('open'); csLibRender(); const f = $('#cs-q'); f && setTimeout(() => f.focus(), 50);
+}
+function closeCases() { CS.lib = false; const ov = $('#cs-lib'); ov && ov.classList.remove('open'); }
+function csLibRender() {
+  const ov = $('#cs-lib'); if (!ov) return; const F = CS.filt, P = csProg(), q = (F.q || '').toLowerCase();
+  const list = CASES.filter(c => (!F.tag || c.tags.includes(F.tag)) && (!F.lvl || c.lvl === F.lvl) && (!q || (c.title + ' ' + c.sum + ' ' + c.tags.join(' ')).toLowerCase().includes(q)));
+  const done = CASES.filter(c => csPct(c, P[c.id]) >= 90).length, started = CASES.filter(c => P[c.id]).length;
+  const LV = ['', 'Starter', 'Intermediate', 'Advanced'];
+  ov.innerHTML = `<div class="cs-box"><div class="cs-head"><div><h2>Case studies</h2><p>${CASES.length} systems, built up step by step. Pick one, watch it grow from a single server, and test yourself.</p></div><button class="cs-x" onclick="closeCases()" aria-label="Close">✕</button></div>
+  <div class="cs-tools"><input id="cs-q" type="search" placeholder="Search cases or patterns…" value="${escX(F.q || '')}" oninput="CS.filt.q=this.value;csLibRender();document.getElementById('cs-q').focus()">
+  <select onchange="CS.filt.lvl=+this.value;csLibRender()" aria-label="Level"><option value="0">All levels</option>${[1, 2, 3].map(l => `<option value="${l}" ${F.lvl === l ? 'selected' : ''}>${LV[l]}</option>`).join('')}</select>
+  <select onchange="CS.filt.tag=this.value;csLibRender()" aria-label="Pattern"><option value="">All patterns</option>${csTags().map(t => `<option ${F.tag === t ? 'selected' : ''}>${escX(t)}</option>`).join('')}</select>
+  <span class="cs-prog">${started} started · ${done} mastered</span><button class="v3-btn" onclick="csScorecard()">Scorecard</button><button class="v3-btn" onclick="csReview()">Review due</button></div>
+  <div class="cs-grid">${list.map(c => { const p = csPct(c, P[c.id]); return `<button class="cs-card" onclick="csStart('${c.id}')" aria-label="Open ${escX(c.title)}"><div class="cs-ct"><b>${escX(c.title)}</b><span class="cs-lv l${c.lvl}">${LV[c.lvl]}</span></div><p>${escX(c.sum)}</p><div class="cs-tg">${c.tags.map(t => `<i>${escX(t)}</i>`).join('')}</div><div class="cs-pb"><i style="width:${p}%"></i></div><small>${c.steps.length} steps · ${p}% done</small></button>`; }).join('') || '<p class="cs-none">No cases match.</p>'}</div>
+  <div class="cs-foot">Teaching simplifications — numbers are illustrative, not claims about any real company's internals.</div></div>`;
+}
+
+// ── start / exit ──
+function csStart(id, step) {
+  const c = csById(id); if (!c) return; closeCases();
+  if (!CS.on) { CS.backup = currentData ? { data: JSON.parse(JSON.stringify(currentData)), title: currentTitle, flow: flowOn } : { data: null, title: '', flow: flowOn }; }
+  try { if (typeof closeAllPanels === 'function') closeAllPanels(true); } catch (e) { }
+  if (V33.c4.active) c4Exit(true);
+  try { if (typeof editMode !== 'undefined' && editMode) setEditMode(false); } catch (e) { }
+  CS.on = true; window._csOn = true; CS.c = c; CS.k = 0; CS.tab = 'step'; CS.panelOpen = true; CS.sess = { t0: Date.now(), drills: 0 };
+  document.body.classList.add('case-on'); if (!flowOn) toggleFlow();
+  csShow(step || 0, { first: true });
+  const m = $('#btn-cases'); m && m.classList.add('on'); track && track('case-' + id);
+  $('#diag-wrap') && ($('#diag-wrap').style.display = '');
+}
+function csExit(quiet) {
+  if (!CS.on) return; csAutoStop(); csReplayStop(); csPredictEnd(true); try { speechSynthesis.cancel(); } catch (e) { }
+  CS.on = false; window._csOn = false; CS.panelOpen = false; document.body.classList.remove('case-on'); const b = $('#csbar'); b && b.remove();
+  if (V33.panel === 'case') v33Close(); try { diffState = null; paintDiff(); } catch (e) { }
+  const bk = CS.backup; CS.backup = null; CS.c = null;
+  if (bk && flowOn !== bk.flow) toggleFlow();
+  if (bk && bk.data) { currentTitle = bk.title; renderData(validateAndRepair(bk.data), bk.title, 'RESTORED'); } else { currentData = null; currentTitle = ''; const o = $('#diag-out'); if (o) o.innerHTML = ''; try { clearCanvas(); } catch (e) { } }
+  const m = $('#btn-cases'); m && m.classList.remove('on'); if (!quiet) toast('Case study closed — your previous diagram is back');
+}
+function csFork() {
+  if (!CS.on) return; const d = JSON.parse(JSON.stringify(csData())), t = CS.c.title + ' (step ' + (CS.k + 1) + ')';
+  CS.backup = null; csExit(true); currentTitle = t; d.title = t; renderData(validateAndRepair(d), t, 'FORKED'); toast('Copied into the editor — it is yours to change');
+}
+
+// ── bottom bar ──
+function csBar() {
+  const c = CS.c; if (!c) return; let b = $('#csbar');
+  if (!b) { b = document.createElement('div'); b.id = 'csbar'; b.className = 'csbar'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Case study controls'); document.body.appendChild(b); }
+  const s = c.steps[CS.k], n = c.steps.length;
+  b.innerHTML = `<div class="cs-row1"><button class="cs-b" onclick="csShow(CS.k-1)" ${CS.k ? '' : 'disabled'} aria-label="Previous step">◀</button>
+  <div class="cs-mid"><div class="cs-title"><b>${escX(c.title)}</b> · step ${CS.k + 1}/${n}: ${escX(s.t)}</div><div class="cs-scale"><span>${escX(s.sc || '')}</span><input type="range" min="0" max="${n - 1}" value="${CS.k}" oninput="csShow(+this.value)" aria-label="Scale: step"><em>${fmtN(s.rps || c.rps)} req/s</em></div></div>
+  <button class="cs-b" onclick="csShow(CS.k+1)" ${CS.k < n - 1 ? '' : 'disabled'} aria-label="Next step">▶</button></div>
+  <div class="cs-row2"><button class="cs-t ${CS.auto ? 'on' : ''}" onclick="csAuto()">${CS.auto ? '❚❚ Pause' : '▶ Auto'}</button><button class="cs-t" onclick="csPanel('step')">Notes</button><button class="cs-t" onclick="csLoad10()">10× load</button><button class="cs-t ${CS.pred ? 'on' : ''}" onclick="csPredict()">Predict</button><button class="cs-t ${CS.rep ? 'on' : ''}" onclick="csReplay()">Replay</button><button class="cs-t" onclick="csPanel('practice')">Practice</button><button class="cs-t ${CS.tts ? 'on' : ''}" onclick="csTts()" aria-pressed="${!!CS.tts}">🔊</button><button class="cs-t" onclick="csFork()" title="Copy this step into the editor">Fork</button><button class="cs-t" onclick="openCases()">Library</button><button class="cs-t x" onclick="csExit()">Exit</button></div>`;
+}
+function csAuto() { if (CS.auto) { csAutoStop(); csBar(); return; } if (CS.k >= CS.c.steps.length - 1) csShow(0); CS.auto = setInterval(() => { if (CS.k >= CS.c.steps.length - 1) { csAutoStop(); csBar(); return; } csShow(CS.k + 1); }, 4200); csBar(); }
+function csAutoStop() { if (CS.auto) { clearInterval(CS.auto); CS.auto = null; } }
+
+// ── notes / practice panel ──
+const csTabs = [['step', 'Step'], ['brief', 'Brief'], ['trade', 'Trade-offs'], ['practice', 'Practice']];
+function csPanel(tab, keep) {
+  const c = CS.c; if (!c) return; CS.tab = tab || 'step'; CS.panelOpen = true; const B = csBuilt(c, CS.k), s = c.steps[CS.k]; let items = '', sum = '';
+  const nav = `<div class="cs-tabs" role="tablist">${csTabs.map(([k, l]) => `<button role="tab" aria-selected="${CS.tab === k}" class="${CS.tab === k ? 'on' : ''}" onclick="csPanel('${k}')">${l}</button>`).join('')}</div>`;
+  if (CS.tab === 'step') {
+    const brk = csBreak(c, CS.k), addN = [...B.added].map(id => `<li><b>${escX(csLabel(B, id))}</b> — ${escX(B.why.get(id) || '')}</li>`).join(''), chN = [...B.changed].map(id => `<li><b>${escX(csLabel(B, id))}</b> scaled / changed</li>`).join('');
+    sum = `<span class="sp-pill">${escX(s.sc || '')}</span> <span class="sp-pill">${fmtN(s.rps || c.rps)} req/s</span> <span class="sp-pill" style="border-color:#4ade80;color:#4ade80">holds to ${brk === Infinity ? '∞' : fmtN(brk)} req/s</span>`;
+    items = nav + `<h4 class="cs-h">${escX(s.t)}</h4><p class="cs-p">${escX(s.why)}</p>${addN ? `<h5 class="cs-h5">New components</h5><ul class="cs-ul">${addN}</ul>` : ''}${chN ? `<h5 class="cs-h5">Scaled</h5><ul class="cs-ul">${chN}</ul>` : ''}${csDec(s)}${CS.sel ? `<div class="cs-sel"><b>${escX(csLabel(B, CS.sel))}</b><br>${escX(B.why.get(CS.sel) || '')}</div>` : '<p class="cs-hint">Click any component for its role.</p>'}`;
+  } else if (CS.tab === 'brief') {
+    sum = escX(c.sum); items = nav + `<h5 class="cs-h5">Requirements</h5><ul class="cs-ul">${c.reqs.map(r => `<li>${escX(r)}</li>`).join('')}</ul><h5 class="cs-h5">Back-of-envelope</h5><table class="cs-tb">${c.est.map(e => `<tr><td>${escX(e[0])}</td><td><b>${escX(e[1])}</b></td><td>${escX(e[2])}</td></tr>`).join('')}</table><h5 class="cs-h5">Patterns</h5><div class="cs-tg">${c.tags.map(t => `<i onclick="CS.filt.tag='${t}';openCases()">${escX(t)}</i>`).join('')}</div><h5 class="cs-h5">Related</h5><div class="cs-tg">${csRelated(c).map(r => `<i onclick="csStart('${r.id}')">${escX(r.title)}</i>`).join('') || '—'}</div>`;
+  } else if (CS.tab === 'trade') {
+    sum = 'Every design choice has a cost.'; items = nav + `<ul class="cs-ul">${c.trade.map(t => `<li>${escX(t)}</li>`).join('')}</ul><h5 class="cs-h5">Design doc</h5><p class="cs-p">Turn this walkthrough into a markdown RFC with requirements, estimates, architecture per stage and trade-offs.</p>`;
+  } else {
+    const p = csProg()[c.id] || {}; sum = `Progress ${csPct(c)}%`;
+    items = nav + `<div class="cs-prac"><button class="cs-pb2" onclick="csPredict()"><b>Predict</b><span>Click what fails first at 10× load${p.predict >= 0 ? ' · best ' + p.predict + '%' : ''}</span></button><button class="cs-pb2" onclick="csPanel('drills')"><b>Estimation drills</b><span>${c.drills.length} questions${p.drills >= 0 ? ' · ' + p.drills + '%' : ''}</span></button><button class="cs-pb2" onclick="csPanel('quiz')"><b>Quiz</b><span>${c.quiz.length} questions${p.quiz >= 0 ? ' · ' + p.quiz + '%' : ''}</span></button><button class="cs-pb2" onclick="csInterview()"><b>Interview mode</b><span>Design it from a blank canvas${p.interview >= 0 ? ' · ' + p.interview + '%' : ''}</span></button><button class="cs-pb2" onclick="csReplay()"><b>Request replay</b><span>${c.replay.length} journeys</span></button></div>`;
+  }
+  if (CS.tab === 'drills') { sum = 'Estimate first, then reveal'; items = nav + csDrillHtml(); }
+  if (CS.tab === 'quiz') { sum = 'One answer each'; items = nav + csQuizHtml(); }
+  if (CS.tab === 'interview') { sum = 'List the components you would draw'; items = nav + csInterviewHtml(); }
+  const foot = `<button class="v3-btn" onclick="csRfc()">Design doc (.md)</button><button class="v3-btn" onclick="csGif()">Build-up GIF</button><button class="v3-btn" onclick="csSvg()">Animated SVG</button><button class="v3-btn" onclick="csScorecard()">Scorecard</button>`;
+  const keepFlag = CS.keepPanel; v33Open('case', '▦ ' + c.title.toUpperCase(), sum, items, foot); V33.closers.case = () => { CS.panelOpen = false; };
+  CS.panelOpen = true; const B2 = csBuilt(c, CS.k); diffState = { added: new Set(B2.added), changed: new Set(B2.changed), removed: [], addedEdges: B2.addedE, removedEdges: [], aNodes: new Map() }; try { paintDiff(); } catch (e) { }
+  if (CS.tab === 'practice' || CS.tab === 'step') { /* nothing */ }
+}
+const csLabel = (B, id) => { const n = B.data.nodes.find(x => x.id === id); return n ? String(n.label).replace(/\n/g, ' · ') : id; };
+const csDec = s => s.dec ? `<div class="cs-dec"><b>Decision</b><p>${escX(s.dec.q)}</p>${s.dec.o.map((o, i) => `<button class="cs-opt" onclick="csDecide(${i},this)">${escX(o)}</button>`).join('')}<div class="cs-ans" hidden></div></div>` : '';
+function csDecide(i, el) { const d = CS.c.steps[CS.k].dec, box = el.parentNode, ok = i === d.a; $$('.cs-opt', box).forEach((b, j) => { b.disabled = true; b.classList.toggle('good', j === d.a); b.classList.toggle('bad', j === i && !ok); }); const a = $('.cs-ans', box); a.hidden = false; a.textContent = (ok ? 'Right. ' : 'Not quite. ') + d.w; }
+function csRelated(c) { return CASES.filter(x => x.id !== c.id).map(x => ({ id: x.id, title: x.title, n: x.tags.filter(t => c.tags.includes(t)).length })).filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 4); }
+
+// ── load at 10× ──
+function csLoad10() {
+  const c = CS.c, s = c.steps[CS.k], rps = Math.round((s.rps || c.rps) * 10); if (!needDiagram()) return;
+  V33.load.auto = false; V33.load.daily = false; toggleLoad(true); V33.load.ov = rps; loadPaint();
+  setTimeout(() => { const M = loadModel(rps, false); const h = M.hot[0]; toast(h ? `At ${fmtN(rps)} req/s (10×) ${h.name} saturates first — ${CS.k < CS.c.steps.length - 1 ? 'the next step addresses it' : 'your next scaling problem'}` : `Holds at 10× (${fmtN(rps)} req/s)`, h ? 'info' : 'ok', 5000); }, 80);
+  CS.panelOpen = false; if (CS.k < CS.c.steps.length - 1) csHint();
+}
+const csHint = () => { };
+
+// ── predict ──
+function csPredict() {
+  if (CS.pred) { csPredictEnd(); return; } const c = CS.c, rps = Math.round((c.steps[CS.k].rps || c.rps) * 10);
+  const M = csHot(c, CS.k, 10), rows = M.rows.filter(r => r.cap < 1e11 && r.tier !== 'obs').sort((a, b) => b.fill - a.fill);
+  if (!rows.length) { toast('Nothing to predict at this step', 'info'); return; }
+  CS.pred = { rps, rows, top: rows[0], done: false, tries: 0 }; csBar();
+  const svg = $('#diag-out svg'); svg && svg.classList.add('cs-predicting'); toast(`Traffic jumps 10× to ${fmtN(rps)} req/s. Click the component that saturates first.`, 'info', 6000);
+}
+function csPredictClick(id) {
+  const P = CS.pred; if (!P || P.done) return false; P.tries++; const rank = P.rows.findIndex(r => r.id === id), hit = rank === 0 || (rank > 0 && P.rows[rank].fill >= 1 && Math.abs(P.rows[rank].fill - P.top.fill) / P.top.fill < 0.02);
+  P.done = true; const B = csBuilt(CS.c, CS.k); const score = hit ? 100 : (rank >= 0 && P.rows[rank].fill >= 1 ? 60 : rank >= 0 && P.rows[rank].fill >= 0.7 ? 30 : 0);
+  csMark(CS.c.id, { predict: Math.max(score, csProg()[CS.c.id] && csProg()[CS.c.id].predict >= 0 ? csProg()[CS.c.id].predict : 0) });
+  const svg = $('#diag-out svg'); svg && svg.classList.remove('cs-predicting'); V33.load.auto = false; toggleLoad(true); V33.load.ov = P.rps; loadPaint(); CS.pred = null; csBar();
+  const t = P.top; toast(hit ? `Correct — ${t.name} runs at ${Math.round(t.fill * 100)}% of capacity.` : `Not quite — ${t.name} saturates first (${Math.round(t.fill * 100)}%). You picked ${csLabel(B, id)}.`, hit ? 'ok' : 'info', 6500); return true;
+}
+function csPredictEnd(quiet) { if (!CS.pred) return; CS.pred = null; const svg = $('#diag-out svg'); svg && svg.classList.remove('cs-predicting'); csBar(); }
+
+// ── request replay ──
+function csReplay() {
+  if (CS.rep) { csReplayStop(); csBar(); return; } const c = CS.c, last = c.steps.length - 1;
+  if (CS.k !== last) { csShow(last); }
+  const R = c.replay[CS.repI = ((CS.repI == null ? -1 : CS.repI) + 1) % c.replay.length]; CS.rep = { R, i: 0, t: null }; csBar(); csReplayStep();
+}
+function csReplayStep() {
+  const P = CS.rep; if (!P) return; const svg = $('#diag-out svg'); if (!svg) return; const R = P.R, ids = R.path;
+  $$('.cs-rdot,.cs-rcap', svg).forEach(e => e.remove()); $$('.node.cs-rnode', svg).forEach(n => n.classList.remove('cs-rnode'));
+  if (P.i >= ids.length) { P.t = setTimeout(() => { csReplayStop(); csBar(); }, 1400); toast(R.name + ' — done', 'ok', 2200); return; }
+  const id = ids[P.i], el = $(`.node[data-id="${CSS.escape(id)}"]`, svg), pos = (window._lastPositions || {})[id];
+  if (el) el.classList.add('cs-rnode'); const cap = (R.say && R.say[P.i]) || '';
+  if (pos) { const g = svgEl('g', { class: 'cs-rcap', 'pointer-events': 'none' }); const w = Math.max(60, Math.min(260, cap.length * 6.2 + 16)); g.innerHTML = cap ? `<rect x="${pos.x - w / 2}" y="${pos.y - 52}" width="${w}" height="22" rx="6" fill="#0f1320" stroke="#4ade80" stroke-width="1"/><text x="${pos.x}" y="${pos.y - 37}" text-anchor="middle" font-size="11" fill="#e8ecf8" font-family="system-ui,sans-serif">${escX(cap)}</text>` : ''; svg.appendChild(g); }
+  const next = ids[P.i + 1]; let ms = 900;
+  if (next) { const e = $(`.edge[data-from="${CSS.escape(id)}"][data-to="${CSS.escape(next)}"] path`, svg) || $(`.edge[data-from="${CSS.escape(next)}"][data-to="${CSS.escape(id)}"] path`, svg); const rev = !$(`.edge[data-from="${CSS.escape(id)}"][data-to="${CSS.escape(next)}"] path`, svg);
+    if (e && e.getTotalLength && !prefersReduced()) { const len = e.getTotalLength(), dot = svgEl('circle', { class: 'cs-rdot', r: 5, fill: '#4ade80', stroke: '#052e16', 'stroke-width': 1.5, 'pointer-events': 'none' }); svg.appendChild(dot); const t0 = performance.now(), D = 650; const tick = now => { if (!CS.rep || CS.rep !== P) { dot.remove(); return; } let f = Math.min(1, (now - t0) / D); if (rev) f = 1 - f; const pt = e.getPointAtLength(len * f); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); if (now - t0 < D) requestAnimationFrame(tick); else dot.remove(); }; requestAnimationFrame(tick); ms = 1500; } }
+  P.t = setTimeout(() => { if (CS.rep === P) { P.i++; csReplayStep(); } }, ms);
+}
+function csReplayStop() { const P = CS.rep; if (!P) return; clearTimeout(P.t); CS.rep = null; const svg = $('#diag-out svg'); if (svg) { $$('.cs-rdot,.cs-rcap', svg).forEach(e => e.remove()); $$('.node.cs-rnode', svg).forEach(n => n.classList.remove('cs-rnode')); } }
+
+// ── drills ──
+function csDrillHtml() {
+  const c = CS.c, D = (CS.drillState = CS.drillState && CS.drillState.id === c.id ? CS.drillState : { id: c.id, res: {} });
+  return c.drills.map((d, i) => `<div class="cs-q"><p><b>${i + 1}.</b> ${escX(d.q)}</p><div class="cs-in"><input id="cs-d${i}" type="number" step="any" placeholder="your estimate (${escX(d.unit)})" ${D.res[i] ? 'disabled' : ''}><button class="v3-btn" onclick="csDrillCheck(${i})" ${D.res[i] ? 'disabled' : ''}>Check</button></div><div class="cs-ans" id="cs-da${i}" ${D.res[i] ? '' : 'hidden'}>${D.res[i] ? D.res[i] : ''}</div></div>`).join('') + '<p class="cs-hint">Within a factor of ~' + 'tolerance counts as correct — order of magnitude is what matters.</p>';
+}
+function csDrillCheck(i) {
+  const c = CS.c, d = c.drills[i], v = parseFloat($('#cs-d' + i).value); if (!isFinite(v) || v <= 0) { toast('Enter a number', 'info'); return; }
+  const r = v / d.a, ok = r >= 1 / d.tol && r <= d.tol, D = CS.drillState; D.res[i] = `${ok ? '✔ Close enough.' : '✘ Off.'} Answer ≈ ${d.a} ${d.unit}. ${d.work}`; D.ok = (D.ok || 0) + (ok ? 1 : 0);
+  if (Object.keys(D.res).length === c.drills.length) { csMark(c.id, { drills: Math.round(100 * D.ok / c.drills.length) }); csSpaced(c.id); } csPanel('drills');
+}
+// ── quiz ──
+function csQuizHtml() {
+  const c = CS.c, Q = (CS.quizState = CS.quizState && CS.quizState.id === c.id ? CS.quizState : { id: c.id, a: {} });
+  return c.quiz.map((q, i) => `<div class="cs-q"><p><b>${i + 1}.</b> ${escX(q.q)}</p>${q.o.map((o, j) => `<button class="cs-opt ${Q.a[i] != null ? (j === q.a ? 'good' : j === Q.a[i] ? 'bad' : '') : ''}" ${Q.a[i] != null ? 'disabled' : ''} onclick="csQuizPick(${i},${j})">${escX(o)}</button>`).join('')}${Q.a[i] != null ? `<div class="cs-ans">${Q.a[i] === q.a ? 'Right. ' : 'Not quite. '}${escX(q.w)}</div>` : ''}</div>`).join('') + (Object.keys(Q.a).length === c.quiz.length ? `<p class="cs-score">Score ${c.quiz.filter((q, i) => Q.a[i] === q.a).length}/${c.quiz.length}</p>` : '');
+}
+function csQuizPick(i, j) { const c = CS.c, Q = CS.quizState; Q.a[i] = j; if (Object.keys(Q.a).length === c.quiz.length) { csMark(c.id, { quiz: Math.round(100 * c.quiz.filter((q, k) => Q.a[k] === q.a).length / c.quiz.length) }); csSpaced(c.id); } csPanel('quiz'); }
+// ── interview mode ──
+function csInterview() {
+  const c = CS.c; CS.iv = { id: c.id, sel: new Set(), done: false, opts: null }; const final = csBuilt(c, c.steps.length - 1).data.nodes.map(n => String(n.label).split('\n')[0]);
+  const uniq = [...new Set(final)], pool = [...uniq, ...c.distract.slice(0, 6)]; let seed = 7; for (const ch of c.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296; pool.sort(() => rnd() - 0.5);
+  CS.iv.opts = pool; CS.iv.right = new Set(uniq); csPanel('interview');
+}
+function csInterviewHtml() {
+  const I = CS.iv; if (!I || I.id !== CS.c.id) return '<p class="cs-p">Press “Interview mode” in Practice to start.</p><button class="v3-btn" onclick="csInterview()">Start</button>';
+  const body = `<p class="cs-p">A blank canvas and 45 minutes. Pick the components you would put in your final design. Extra boxes cost you — good designs are as simple as they can be.</p><div class="cs-chips">${I.opts.map((o, i) => `<button class="cs-chip ${I.sel.has(o) ? 'on' : ''} ${I.done ? (I.right.has(o) ? 'good' : I.sel.has(o) ? 'bad' : '') : ''}" ${I.done ? 'disabled' : ''} onclick="csIvToggle(${i})">${escX(o)}</button>`).join('')}</div>`;
+  if (!I.done) return body + `<button class="v3-btn" onclick="csIvGrade()">Grade my design</button>`;
+  const tp = [...I.sel].filter(o => I.right.has(o)).length, prec = I.sel.size ? tp / I.sel.size : 0, rec = tp / I.right.size, f = prec + rec ? 2 * prec * rec / (prec + rec) : 0;
+  const miss = [...I.right].filter(o => !I.sel.has(o)), extra = [...I.sel].filter(o => !I.right.has(o));
+  return body + `<p class="cs-score">Score ${Math.round(f * 100)}% · recall ${Math.round(rec * 100)}% · precision ${Math.round(prec * 100)}%</p>${miss.length ? `<p class="cs-p"><b>Missed:</b> ${miss.map(escX).join(', ')}</p>` : ''}${extra.length ? `<p class="cs-p"><b>Not needed:</b> ${extra.map(escX).join(', ')}</p>` : ''}<button class="v3-btn" onclick="csInterview()">Try again</button>`;
+}
+function csIvToggle(i) { const I = CS.iv, o = I.opts[i]; I.sel.has(o) ? I.sel.delete(o) : I.sel.add(o); csPanel('interview'); }
+function csIvGrade() { const I = CS.iv; I.done = true; const tp = [...I.sel].filter(o => I.right.has(o)).length, prec = I.sel.size ? tp / I.sel.size : 0, rec = tp / I.right.size, f = prec + rec ? 2 * prec * rec / (prec + rec) : 0; csMark(I.id, { interview: Math.max(Math.round(f * 100), (csProg()[I.id] || {}).interview || 0) }); csSpaced(I.id); csPanel('interview'); }
+
+// ── spaced review (simple: revisit weak or old cases) ──
+function csSpaced(id) { const p = csProg(), e = p[id]; if (!e) return; const sc = [e.quiz, e.drills, e.predict, e.interview].filter(x => x >= 0); const avg = sc.length ? sc.reduce((a, b) => a + b, 0) / sc.length : 0; e.due = Date.now() + (avg >= 80 ? 7 : avg >= 50 ? 3 : 1) * 864e5; csSave(p); }
+function csReview() { const p = csProg(), now = Date.now(); const due = CASES.filter(c => p[c.id] && (p[c.id].due || 0) <= now && csPct(c, p[c.id]) > 0 && csPct(c, p[c.id]) < 100).sort((a, b) => (p[a.id].due || 0) - (p[b.id].due || 0)); if (!due.length) { toast('Nothing due for review yet', 'info'); return; } toast('Review: ' + due[0].title, 'info'); csStart(due[0].id, due[0].steps.length - 1); setTimeout(() => csPanel('practice'), 200); }
+
+// ── narration (browser speech; optional) ──
+function csTts() { CS.tts = !CS.tts; if (!CS.tts) { try { speechSynthesis.cancel(); } catch (e) { } } else if (!('speechSynthesis' in window)) { CS.tts = false; toast('Speech is not available in this browser', 'info'); } csBar(); csNarrate(); }
+function csNarrate() { if (!CS.tts || !CS.c) return; try { speechSynthesis.cancel(); const s = CS.c.steps[CS.k], u = new SpeechSynthesisUtterance(s.t + '. ' + s.why); u.rate = 1; speechSynthesis.speak(u); } catch (e) { } }
+
+// ── exports (all watermarked) ──
+function csRfc() {
+  const c = CS.c; if (!c) return; let md = `# ${c.title} — system design\n\n${c.sum}\n\n## Requirements\n${c.reqs.map(r => '- ' + r).join('\n')}\n\n## Back-of-envelope\n| Quantity | Value | How |\n|---|---|---|\n${c.est.map(e => `| ${e[0]} | ${e[1]} | ${e[2]} |`).join('\n')}\n\n## Architecture, stage by stage\n`;
+  c.steps.forEach((s, i) => { const B = csBuilt(c, i); md += `\n### ${i + 1}. ${s.t} _(${s.sc}, ~${fmtN(s.rps || c.rps)} req/s)_\n${s.why}\n`; if (B.added.size) md += `\n**Added:** ${[...B.added].map(id => csLabel(B, id)).join('; ')}\n`; if (s.dec) md += `\n> **Decision:** ${s.dec.q} → **${s.dec.o[s.dec.a]}**. ${s.dec.w}\n`; });
+  md += `\n## Trade-offs\n${c.trade.map(t => '- ' + t).join('\n')}\n\n## Final component list\n${csBuilt(c, c.steps.length - 1).data.nodes.map(n => '- ' + String(n.label).replace(/\n/g, ' — ')).join('\n')}\n`;
+  downloadText(slugName(c.title) + '-design-doc-eknathalabs.md', wmMd('Design doc — ' + c.title, md), 'text/markdown'); toast('Design doc saved');
+}
+function csSvg() {
+  const c = CS.c; if (!c) return; const real = currentData; try { currentData = validateAndRepair(JSON.parse(JSON.stringify(csBuilt(c, c.steps.length - 1).data))); const s = animatedSvgString(); downloadText(slugName(c.title) + '-case-animated-eknathalabs.svg', s, 'image/svg+xml'); toast('Animated SVG saved'); } catch (e) { toast('Could not export: ' + e.message, 'err'); } finally { currentData = real; }
+}
+async function csGif() {
+  const c = CS.c; if (!c) return; toast('Rendering GIF…', 'info', 2500); const real = currentData;
+  try {
+    const last = validateAndRepair(JSON.parse(JSON.stringify(csBuilt(c, c.steps.length - 1).data))); currentData = last; const { W, H, vw, vh } = animDims(), frames = [];
+    for (let k = 0; k < c.steps.length; k++) { currentData = validateAndRepair(JSON.parse(JSON.stringify(csBuilt(c, k).data))); const svg = exportSvgString(false); const { ctx } = await svgToCanvasFrame(svg, W, H, vw, vh); const d = ctx.getImageData(0, 0, W, H).data; for (let r = 0; r < 8; r++) frames.push(d); }
+    saveBlob(slugName(c.title) + '-build-up-eknathalabs.gif', new Blob([gifEncode(frames, W, H, 25)], { type: 'image/gif' })); toast('GIF saved (' + frames.length + ' frames, watermarked)');
+  } catch (e) { toast('GIF failed: ' + e.message, 'err', 5000); } finally { currentData = real; }
+}
+function csScorecard() {
+  const P = csProg(), W = 1200, H = 800, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  x.fillStyle = '#0b0e16'; x.fillRect(0, 0, W, H); x.fillStyle = '#e8ecf8'; x.font = 'bold 40px system-ui,sans-serif'; x.fillText('System design scorecard', 50, 80);
+  const done = CASES.filter(c => csPct(c, P[c.id]) >= 90).length, started = CASES.filter(c => P[c.id]).length;
+  x.fillStyle = '#9aa7c7'; x.font = '20px system-ui,sans-serif'; x.fillText(`${started} of ${CASES.length} cases started · ${done} mastered · ${new Date().toISOString().slice(0, 10)}`, 50, 118);
+  CASES.forEach((c, i) => { const col = i % 2, row = Math.floor(i / 2), X = 50 + col * 570, Y = 160 + row * 56, p = csPct(c, P[c.id]); x.fillStyle = '#e8ecf8'; x.font = '17px system-ui,sans-serif'; x.fillText(c.title.slice(0, 38), X, Y + 14); x.fillStyle = '#1c2233'; x.fillRect(X + 300, Y, 220, 14); x.fillStyle = p >= 90 ? '#4ade80' : p > 0 ? '#fbbf24' : '#334'; x.fillRect(X + 300, Y, 2.2 * p, 14); x.fillStyle = '#9aa7c7'; x.font = '13px system-ui,sans-serif'; x.fillText(p + '%', X + 526, Y + 12); });
+  stampCanvas(x, W, H, 1.6); cv.toBlob(b => { saveBlob('archlab-scorecard-eknathalabs.png', b); toast('Scorecard saved (watermarked)'); }, 'image/png');
+}
+
+// ── integration ──
+{
+  const _anch = attachNodeClickHandlers;
+  attachNodeClickHandlers = function () {
+    _anch.apply(this, arguments); if (!CS.on) return; const svg = $('#diag-out svg'); if (!svg) return;
+    $$('.node', svg).forEach(n => { n.addEventListener('click', ev => { if (!CS.on) return; const id = n.dataset.id; if (CS.pred) { ev.stopPropagation(); ev.preventDefault(); csPredictClick(id); return; } CS.sel = id; ev.stopPropagation(); ev.preventDefault(); if (V33.panel === 'case') csPanel(CS.tab === 'step' ? 'step' : CS.tab); else csPanel('step'); }, true); });
+    if (CS.rep) { /* replay overlays are re-drawn by the next tick */ }
+    try { paintDiff(); } catch (e) { }
+  };
+  const _sem = setEditMode; setEditMode = function (on) { if (CS.on && on) { toast('Editing is off during a case study — use Fork to copy it into the editor', 'info'); return; } return _sem.apply(this, arguments); };
+  const _gc2 = getCommands;
+  getCommands = function () { return _gc2.apply(this, arguments).concat([{ cat: 'Explore', label: 'Case studies (design walkthroughs)…', run: openCases, need: false }].concat(CASES.map(c => ({ cat: 'Case study', label: 'Case · ' + c.title, run: () => csStart(c.id), need: false })))); };
+  document.addEventListener('keydown', e => { if (!CS.on || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return; if (e.key === 'Escape' && CS.lib) closeCases(); else if (e.key === 'ArrowRight' && e.altKey) { csShow(CS.k + 1); } else if (e.key === 'ArrowLeft' && e.altKey) { csShow(CS.k - 1); } });
+}
 
 </script>
 </body>
