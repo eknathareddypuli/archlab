@@ -1597,6 +1597,89 @@ body.focus-on .lensbar{display:none}body.focus-on .csbar{bottom:78px}
 .hm-int{text-align:left}
 #empty .empty-gfx{margin:0 0 6px;transform:scale(.7);transform-origin:center bottom;height:100px}
 
+/* v3.7 fixes */
+.critique-panel:not(.open){box-shadow:none!important}
+@media(max-width:480px){
+  #cs-top-n{display:none}
+  header .mode-pill .mode-btn{padding:4px 5px;font-size:9px}
+  header{gap:4px}
+  header .logo .logo-text,header .logo b{font-size:15px}
+  #mode-badge,.header-right .vis-dot,.header-right .live-dot{display:none!important}
+}
+@media(max-width:480px){
+  header .logo{flex-shrink:0!important}
+  header .logo .logo-text{display:block}
+  header .mode-pill .mode-btn:not(.active){padding:4px 6px}
+  header .off-chip,header #hdr-off{display:none!important}
+  .header-right .off-chip{display:none!important}
+}
+@media(max-width:480px){
+  header .mode-pill .mode-btn:first-of-type{font-size:0!important;padding:4px 6px}
+  header .mode-pill .mode-btn:first-of-type::after{content:'AI';font-size:10px}
+  header .logo-mark{width:30px;height:30px}
+}
+@media(max-width:480px){
+  header .logo{gap:6px} header .logo .logo-text{font-size:16px!important}
+  header .header-center{gap:0} header .mode-pill{padding:2px} header .mode-pill .mode-btn{padding:4px 7px;font-size:9.5px}
+  header .mode-pill .mode-btn:first-of-type{font-size:0!important;padding:4px 5px}
+  .header-right{gap:4px} .theme-btn,#theme-btn{width:28px;height:28px} #mobile-toggle{width:32px;height:32px}
+}
+@media(max-width:480px){
+  header .mode-pill .mode-btn{min-width:0!important;width:auto!important;flex:0 0 auto}
+  header .mode-pill .mode-thumb{display:none}
+  header .mode-pill .mode-btn.active,header .mode-pill .mode-btn[aria-pressed=true],header .mode-pill .mode-btn[aria-selected=true]{background:var(--surface3,#222a3d);border-radius:8px}
+}
+
+/* ═══ v3.7 ═══ */
+.v3-modal.wide{width:min(900px,94vw);max-height:90vh}
+.mm-t{width:100%;font:11px/1.5 'JetBrains Mono',monospace;margin-top:8px;min-height:240px}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.cc-grid label{display:flex;flex-direction:column;gap:4px;font:11px 'JetBrains Mono',monospace;color:var(--text2)}
+.cc-grid input{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:7px 9px;color:var(--text);font:13px 'JetBrains Mono',monospace}
+.cc-out td:nth-child(2){white-space:nowrap}.cc-out td:nth-child(3){color:var(--text3);font-size:11px}
+.diy{position:fixed;top:112px;right:14px;width:310px;max-height:calc(100vh - 140px);overflow:auto;z-index:60;background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.diy h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 2px;font-size:14px}.diy small{color:var(--text3);font:10px 'JetBrains Mono',monospace}
+.diy h5{margin:12px 0 4px;font:10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.diy ul{margin:0;padding-left:18px;font-size:12px;color:var(--text2);line-height:1.5}.diy-p{font-size:12px;color:var(--text2)}
+.diy details{margin-top:8px;font-size:12px}.diy summary{cursor:pointer;color:var(--text3)}
+.diy-score{display:flex;align-items:baseline;gap:10px;margin:10px 0 2px}.diy-score b{font-size:30px;color:var(--c)}.diy-score span{color:var(--text2);font-size:12px}
+.diy-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0}.diy-tags i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #2dd4a0;color:#2dd4a0}
+.diy-miss{list-style:none;padding:0!important}.diy-miss li{margin-bottom:6px}
+.diy .nc-act{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}.diy .nc-act button{flex:1}
+@media(max-width:768px){.diy{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:46vh}}
+.sw-wrap{overflow:auto}.sw-t{border-collapse:collapse;width:100%;font-size:12px}
+.sw-t th,.sw-t td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.sw-t td:first-child{color:var(--text3);white-space:nowrap;font:11px 'JetBrains Mono',monospace}
+.sw-t th em{display:block;font:9px 'JetBrains Mono',monospace;color:var(--accent);font-style:normal}.sw-t .cur{background:rgba(255,153,0,.07)}
+.sw-sys td b{font-size:13px}.sw-sys em{font-style:normal;margin-left:6px;font-size:11px}.sw-sys .up{color:#2dd4a0}.sw-sys .dn{color:#f87171}
+.in-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.in-card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);cursor:pointer}
+.in-card:hover{border-color:var(--accent)}.in-card span{font-size:12px;color:var(--text2)}.in-card em{font:10px 'JetBrains Mono',monospace;color:var(--text3);font-style:normal}
+.in-dots{display:flex;gap:6px;margin-bottom:8px}.in-dots i{flex:1;height:4px;border-radius:2px;background:var(--border2)}.in-dots i.d{background:var(--accent)}.in-dots i.on{background:#2dd4a0}
+.in-svg{width:100%;height:auto;max-height:46vh;color:var(--text3);background:var(--surface2);border-radius:12px;border:1px solid var(--border)}
+.in-n rect,.in-n circle{fill:var(--surface);stroke:var(--border2);stroke-width:1.5;transition:all .3s}.in-n text{fill:var(--text);font:600 12px 'JetBrains Mono',monospace}.in-n .sb{font-weight:400;font-size:10px;fill:var(--text2)}
+.in-n.key circle{fill:#5b8def}.in-n.key text{fill:#fff;font-size:9px}
+.in-n.good rect,.in-n.good circle{stroke:#2dd4a0;fill:rgba(45,212,160,.15)}.in-n.warn rect,.in-n.warn circle{stroke:#fbbf24;fill:rgba(251,191,36,.15)}.in-n.dead rect,.in-n.dead circle{stroke:#f87171;fill:rgba(248,113,113,.14)}.in-n.hot rect,.in-n.hot circle{stroke:var(--accent);fill:rgba(255,153,0,.18)}
+.in-e{stroke:var(--text3);stroke-width:1.5;opacity:.7}.in-e.pk{stroke:var(--accent);stroke-dasharray:6 5;animation:inflow .9s linear infinite;opacity:1}@keyframes inflow{to{stroke-dashoffset:-22}}
+@media(prefers-reduced-motion:reduce){.in-e.pk{animation:none}}
+.in-cap{margin-top:12px}.in-cap p{margin:4px 0 0;color:var(--text2);line-height:1.55;font-size:13.5px}
+.in-q p{color:var(--text2)}.in-opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);cursor:pointer}.in-opt.ok{border-color:#2dd4a0;background:rgba(45,212,160,.12)}.in-opt.bad{border-color:#f87171;background:rgba(248,113,113,.12)}.in-w{font-size:12.5px}
+.v7t{display:inline-flex;gap:6px;flex-wrap:wrap}.v7t .on{border-color:var(--accent);color:var(--accent)}
+.cs-card{position:relative}.v7c{position:absolute;top:8px;right:8px;display:flex;gap:6px;align-items:center}
+.v7s,.v7d{font:11px 'JetBrains Mono',monospace;color:var(--text3);padding:2px 6px;border-radius:6px;border:1px solid transparent;cursor:pointer}.v7s.on{color:#fbbf24}.v7s:hover,.v7d:hover{border-color:var(--border2);color:var(--text)}
+.cs-card .cs-ct{padding-right:78px}
+.cs-x7{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}.cs-x7-r{display:flex;gap:6px}.cs-note{display:block;margin-top:10px;font:10px 'JetBrains Mono',monospace;color:var(--text3);letter-spacing:.06em;text-transform:uppercase}
+.cs-note textarea{width:100%;margin-top:4px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px;font:13px/1.5 inherit;text-transform:none;letter-spacing:0}
+#sidepanel .cs-p,#sidepanel .cs-ul{font-size:var(--cs-fs,13px)}
+.pl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.pl-next{background:none;border:none;color:var(--accent);cursor:pointer;font:inherit;text-decoration:underline}
+.pl-len{display:flex;gap:4px}.pl-len button{padding:4px 10px;border-radius:999px;border:1px solid var(--border2);background:none;color:var(--text2);cursor:pointer}.pl-len .on{border-color:var(--accent);color:var(--accent)}
+.pl-w{margin:12px 0}.pl-w h4{display:flex;justify-content:space-between;margin:0 0 6px;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.pl-i{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;margin-bottom:5px}
+.pl-i i{font-style:normal;width:16px;color:var(--text3)}.pl-i.d i{color:#2dd4a0}.pl-i.d span{color:var(--text3);text-decoration:line-through}.pl-i span{flex:1}.pl-i small{font:9.5px 'JetBrains Mono',monospace;color:var(--text3)}
+.sw-same{font-size:12px;color:var(--text2);margin:8px 0}
+.tbarbtn{flex-shrink:0;white-space:nowrap}
+.toolbar-title{min-width:0;flex:1 1 60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 [data-theme="light"] header { background: rgba(255,255,255,.92); }
 .lens-opt { display:inline-flex; align-items:center; gap:5px; }
 .lens-opt .ico { width:13px; height:13px; }
@@ -5992,7 +6075,7 @@ toggleExpandMode = function () { if (!expandModeActive) exitModes('expand'); _to
 //  self-contained copies. No third-party requests are ever made by this file.
 // ═══════════════════════════════════════════════════════════════════
 const OFFLINE_ONLY = false;
-const APP_VERSION = "3e6f492286";
+const APP_VERSION = "8ee34b664a";
 let swWaiting = null;
 
 function setChip(cls, text, title) {
@@ -8741,7 +8824,7 @@ function boot() {
       try { const a = JSON.parse(localStorage.getItem('archlab_autosave') || 'null'); if (a && a.d && a.d.nodes && a.d.nodes.length) { loadDiagramObject({ diagram: a.d, title: a.t, platform: a.p }, 'RESTORED'); loaded = true; toast('Restored your last diagram', 'info'); } } catch (e) {}
     }
     if (!loaded && !EMBED) loaded = loadEmbedded();
-    if (!loaded) useTpl('aws3tier');
+    if (!loaded) { try { showEmpty && showEmpty(); } catch (e) {} }
     V3.booting = false;
     try { if (localStorage.getItem('archlab_minimap') === '1' && !minimapVisible && currentData) toggleMinimap(); } catch (e) {}
     document.body.classList.add('ready');
@@ -11595,6 +11678,253 @@ function mExport() { const items = $$('.tmenu.right .tmenu-pop .tmenu-item'), s 
   document.addEventListener('keydown', e => { if (e.key === '\\' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') && !(e.target && e.target.isContentEditable)) { e.preventDefault(); toggleFocus(); } else if (e.key === 'Escape' && document.body.classList.contains('focus-on') && !document.querySelector('.modal.open') && !$('#cs-lib.open')) toggleFocus(false); });
   window.addEventListener('load', () => { lensInit(); hmContinue(); ncInit(); if (mMQ.matches) mTab('canvas'); const o = new MutationObserver(() => { const b = $('#btn-focus'), e = $('#btn-edit'); if (b && e) b.disabled = e.disabled; lensInit(); }); const e = $('#btn-edit'); if (e) o.observe(e, { attributes: true, attributeFilter: ['disabled'] }); const b = $('#btn-focus'); if (b && e) b.disabled = e.disabled; });
 }
+
+// v3.7 — Mermaid editor, capacity calculator, design-it-yourself, component swap, internals lessons, study flow
+const V7K = { notes: 'archlab_notes_v1', stars: 'archlab_stars_v1', diy: 'archlab_diy_v1', inn: 'archlab_internals_v1', plan: 'archlab_plan_v1' };
+const v7get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const v7set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+function v7modal(id, title, body, foot, cls) {
+  let m = document.getElementById(id);
+  if (!m) { m = document.createElement('div'); m.className = 'v3-backdrop'; m.id = id; m.addEventListener('mousedown', e => { if (e.target === m) closeModal(id); }); document.body.appendChild(m); }
+  m.innerHTML = `<div class="v3-modal ${cls || 'mid'}" role="dialog" aria-modal="true" aria-label="${escX(title)}"><div class="v3-head"><h3>${escX(title)}</h3><button class="v3-x" onclick="closeModal('${id}')" aria-label="Close">✕</button></div><div class="v3-body">${body}</div>${foot ? `<div class="v3-foot">${foot}</div>` : ''}</div>`;
+  openModal(id); return m;
+}
+const v7n = (x, d) => { x = +x; return isFinite(x) ? x : d; };
+const v7h = x => x >= 1e9 ? (x / 1e9).toFixed(x >= 1e10 ? 0 : 1) + ' B' : x >= 1e6 ? (x / 1e6).toFixed(x >= 1e7 ? 0 : 1) + ' M' : x >= 1e3 ? (x / 1e3).toFixed(x >= 1e4 ? 0 : 1) + ' K' : String(Math.round(x * 10) / 10);
+const v7b = x => { const u = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']; let i = 0; while (x >= 1000 && i < u.length - 1) { x /= 1000; i++; } return (x >= 100 ? Math.round(x) : x.toFixed(1)) + ' ' + u[i]; };
+
+// ═══ 1 · Mermaid editor (round trip) ═══
+function mmOpen() {
+  if (!currentData || !currentData.nodes || !currentData.nodes.length) { toast('Draw or open a diagram first', 'warn'); return; }
+  let t = ''; try { t = genMermaid(); } catch (e) { t = '%% could not generate: ' + e.message; }
+  v7modal('mm-modal', 'Mermaid code', `<div class="v3-note">Edit the code and press <b>Apply to canvas</b> to round-trip it. Paste it in GitHub READMEs, Notion or docs. The watermark is kept as a comment.</div><textarea id="mm-t" class="v3-input mm-t" rows="14" spellcheck="false" aria-label="Mermaid code" oninput="mmCheck()">${escX(t)}</textarea><div class="imp-det" id="mm-s" aria-live="polite"></div>`,
+    `<button class="v3-btn" onclick="mmReset()">Reset</button><button class="v3-btn" onclick="mmCopy(false)">Copy</button><button class="v3-btn" onclick="mmCopy(true)">Copy as markdown</button><button class="v3-btn" onclick="mmDownload()">Download .mmd</button><button class="v3-btn primary" onclick="mmApply()">Apply to canvas</button>`, 'wide');
+  mmCheck();
+}
+function mmCheck() { const t = $('#mm-t').value, s = $('#mm-s'); try { const d = fromMermaid(t); s.style.color = ''; s.textContent = `✓ ${d.nodes.length} components · ${d.edges.length} connections`; return d; } catch (e) { s.style.color = '#f87171'; s.textContent = '⚠ ' + e.message; return null; } }
+function mmReset() { $('#mm-t').value = genMermaid(); mmCheck(); }
+function mmCopy(md) { const t = $('#mm-t').value; copyText(md ? '```mermaid\n' + t.trim() + '\n```' : t, md ? 'Markdown block copied' : 'Mermaid copied'); }
+function mmDownload() { downloadText(slugName(currentTitle) + '-eknathalabs.mmd', $('#mm-t').value, 'text/plain'); }
+function mmApply() { const t = $('#mm-t').value; if (!mmCheck()) return; try { const r = importApply(importToData(t, 'diagram.mmd')); closeModal('mm-modal'); toast(`Applied ${r.nodes} components`, 'ok'); } catch (e) { toast(e.message, 'warn'); } }
+
+// ═══ 2 · Back-of-envelope calculator ═══
+const CALC_F = [['dau', 'Daily active users', 10e6], ['act', 'Requests per user per day', 20], ['rd', 'Read share (%)', 90], ['pk', 'Peak ÷ average', 3], ['kb', 'Payload per request (KB)', 2], ['yr', 'Retention (years)', 3], ['rf', 'Replication factor', 3], ['rps', 'Requests/s per server', 1000]];
+function calcVals() { const v = {}; CALC_F.forEach(([k, , d]) => v[k] = Math.max(0, v7n(($('#cc-' + k) || {}).value, d))); return v; }
+function calcOut(v) {
+  const perDay = v.dau * v.act, avg = perDay / 86400, peak = avg * v.pk, rd = v.rd / 100, rq = peak * rd, wq = peak * (1 - rd), wDay = perDay * (1 - rd), rDay = perDay * rd;
+  const stDay = wDay * v.kb * 1e3, stTot = stDay * 365 * v.yr * v.rf, bwOut = rq * v.kb * 1e3 * 8 / 1e6, bwIn = wq * v.kb * 1e3 * 8 / 1e6, hot = rDay * v.kb * 1e3 * .2, srv = Math.ceil(peak / (v.rps * .7));
+  return { perDay, avg, peak, rq, wq, wDay, stDay, stTot, bwOut, bwIn, hot, srv, rows: [
+    ['Requests / day', v7h(perDay), `${v7h(v.dau)} users × ${v.act}`],
+    ['Average QPS', v7h(avg) + '/s', `${v7h(perDay)} ÷ 86,400 s`],
+    ['Peak QPS', v7h(peak) + '/s', `average × ${v.pk}`],
+    ['Read QPS (peak)', v7h(rq) + '/s', `peak × ${v.rd}%`],
+    ['Write QPS (peak)', v7h(wq) + '/s', `peak × ${100 - v.rd}%`],
+    ['New data / day', v7b(stDay), `${v7h(wDay)} writes × ${v.kb} KB`],
+    [`Storage, ${v.yr} yr × ${v.rf} copies`, v7b(stTot), 'per day × 365 × years × replicas'],
+    ['Egress at peak', v7h(bwOut) + ' Mbps', 'read QPS × payload × 8 bits'],
+    ['Ingress at peak', v7h(bwIn) + ' Mbps', 'write QPS × payload × 8 bits'],
+    ['Cache to hold the hot 20%', v7b(hot), 'daily read bytes × 0.2 (80/20 rule)'],
+    ['App servers (70% fill)', v7h(srv), `peak ÷ (${v.rps} × 0.7)`]] };
+}
+function calcOpen() {
+  const sv = v7get('archlab_calc_v1', {});
+  v7modal('calc-modal', 'Capacity calculator', `<div class="v3-note">Back-of-envelope sizing. Change a number, read the result, then send the peak to the load model.</div><div class="cc-grid">${CALC_F.map(([k, l, d]) => `<label>${l}<input id="cc-${k}" type="number" min="0" step="any" value="${sv[k] != null ? sv[k] : d}" oninput="calcRun()"></label>`).join('')}</div><table class="cs-tb cc-out" id="cc-out"></table>`,
+    `<button class="v3-btn" onclick="calcCopy()">Copy as notes</button><button class="v3-btn primary" id="cc-apply" onclick="calcApply()">Use peak in load model</button>`, 'wide'); calcRun();
+}
+function calcRun() { const v = calcVals(); v7set('archlab_calc_v1', v); const o = calcOut(v); $('#cc-out').innerHTML = o.rows.map(r => `<tr><td>${escX(r[0])}</td><td><b>${escX(r[1])}</b></td><td>${escX(r[2])}</td></tr>`).join(''); const b = $('#cc-apply'); if (b) b.disabled = !currentData; return o; }
+function calcCopy() { const o = calcRun(); copyText('## Capacity estimate\n\n| Quantity | Value | How |\n|---|---|---|\n' + o.rows.map(r => `| ${r[0]} | ${r[1]} | ${r[2]} |`).join('\n') + '\n\n_Made with ArchLab — eknathalabs.com_', 'Notes copied'); }
+function calcApply() { const o = calcRun(); if (!currentData) { toast('Open a diagram first', 'warn'); return; } V33.load.ov = Math.max(1, Math.round(o.peak)); closeModal('calc-modal'); try { rerender(); } catch (e) { } try { if (!V33.panel || V33.panel !== 'load') toggleLoad(); } catch (e) { } toast(`Load model set to ${v7h(o.peak)} req/s`, 'ok'); }
+
+// ═══ 3 · Design it yourself ═══
+const DIY_CLS = [['load balancer / gateway', /balanc|\blb\b|gateway|ingress|proxy|\bapi gw/i], ['cache', /redis|cache|memcach/i], ['queue / stream', /queue|kafka|sqs|stream|pub\/?sub|rabbit|kinesis|broker/i], ['CDN', /cdn|cloudfront|edge/i], ['object storage', /\bs3\b|blob|object|bucket|storage/i], ['search index', /search|elastic|opensearch|index/i], ['database', /\bdb\b|database|sql|postgres|mysql|dynamo|cassandra|mongo|store|ledger|kv|shard/i], ['worker / consumer', /worker|consumer|aggregat|processor|job|pipeline|transcod/i], ['auth', /auth|identity|login|token|kyc/i], ['client', /client|user|browser|mobile|app\b/i]];
+const DIY_STOP = new Set(['the', 'and', 'for', 'api', 'service', 'server', 'store', 'new', 'stateless', 'tier']);
+const diyCls = n => { const l = String(n.label || '').split('\n').join(' '); const m = DIY_CLS.find(c => c[1].test(l)); return m ? m[0] : null; };
+const diyTok = n => String(n.label || '').split('\n')[0].toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2 && !DIY_STOP.has(w));
+const DIY = { id: null, hints: 0 };
+function diyOpen(id) {
+  const c = csById(id); if (!c) return; closeCases(); if (CS.on) csExit(true);
+  try { if (typeof closeAllPanels === 'function') closeAllPanels(true); } catch (e) { }
+  DIY.id = id; DIY.hints = 0; window._diyOn = true;
+  currentTitle = 'My design · ' + c.title; try { loadDiagramObject({ diagram: { title: currentTitle, nodes: [{ id: 'users', label: 'Users\nClients', color: '#8b95b0' }], edges: [], groups: [] }, title: currentTitle, platform: 'net' }, 'NEW'); } catch (e) { }
+  try { setEditMode(true); } catch (e) { }
+  diyPanel(); toast('Draw your design — add components and connect them', 'ok', 3500);
+}
+function diyPanel(res) {
+  const c = csById(DIY.id); if (!c) return; let b = $('#diy'); if (!b) { b = document.createElement('div'); b.id = 'diy'; b.className = 'diy'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Design it yourself'); document.body.appendChild(b); }
+  const best = (v7get(V7K.diy, {})[c.id] || 0);
+  b.innerHTML = `<h4><span>✎ ${escX(c.title)}</span><button class="nc-x" onclick="diyExit()" aria-label="Exit">✕</button></h4><small>Design it yourself · best ${best}%</small>
+  <h5>Requirements</h5><ul>${c.reqs.map(r => `<li>${escX(r)}</li>`).join('')}</ul><details><summary>Numbers</summary><table class="cs-tb">${c.est.slice(0, 4).map(e => `<tr><td>${escX(e[0])}</td><td><b>${escX(e[1])}</b></td></tr>`).join('')}</table></details>
+  ${res ? diyResHtml(res) : '<p class="diy-p">Use <b>Add node</b> and <b>Connect</b> on the canvas. When you are done, press Check.</p>'}
+  <div class="nc-act"><button onclick="diyCheck()"><b>Check my design</b></button><button onclick="diyHint()">Hint</button><button onclick="diySolution()">Show solution</button></div>`;
+}
+function diyResHtml(r) {
+  const col = r.score >= 75 ? '#2dd4a0' : r.score >= 45 ? '#fbbf24' : '#f87171';
+  return `<div class="diy-score" style="--c:${col}"><b>${r.score}%</b><span>${r.score >= 75 ? 'Solid design' : r.score >= 45 ? 'Getting there' : 'Keep building'}</span></div>
+  ${r.have.length ? `<h5>You have</h5><p class="diy-tags">${r.have.map(x => `<i class="ok">${escX(x)}</i>`).join('')}</p>` : ''}
+  ${r.miss.length ? `<h5>Missing</h5><ul class="diy-miss">${r.miss.map(m => `<li><b>${escX(m[0])}</b> — ${escX(m[1])}</li>`).join('')}</ul>` : '<p class="diy-p">Every component in the reference design is covered.</p>'}
+  ${r.notes.length ? `<h5>Structure</h5><ul>${r.notes.map(n => `<li>${escX(n)}</li>`).join('')}</ul>` : ''}`;
+}
+function diyEval() {
+  const c = csById(DIY.id), RB = csBuilt(c, c.steps.length - 1), ref = RB.data.nodes, mine = (currentData && currentData.nodes) || [], used = new Set(), have = [], miss = [];
+  const refCls = ref.map(n => [n, diyCls(n)]);
+  refCls.forEach(([r, k]) => {
+    const rt = diyTok(r); let hit = mine.find(m => !used.has(m.id) && (k ? diyCls(m) === k : false)) || mine.find(m => !used.has(m.id) && rt.some(t => diyTok(m).includes(t)));
+    if (!hit && !k) hit = mine.find(m => !used.has(m.id) && !diyCls(m));
+    const nm = String(r.label).split('\n')[0];
+    if (hit) { used.add(hit.id); have.push(nm); } else miss.push([nm, ((RB.why.get(r.id) || '').split(/(?<=[.!?])\s/)[0]) || 'part of the reference design']);
+  });
+  const edges = (currentData && currentData.edges) || [], linked = new Set(); edges.forEach(e => { linked.add(e.from); linked.add(e.to); });
+  const notes = []; const orphan = mine.filter(m => !linked.has(m.id)).length;
+  if (mine.length > 1 && orphan) notes.push(`${orphan} component${orphan > 1 ? 's are' : ' is'} not connected to anything.`);
+  if (mine.length && !mine.some(m => diyCls(m) === 'client')) notes.push('No client or user at the start of the flow.');
+  const refQ = refCls.some(r => r[1] === 'queue / stream'), refC = refCls.some(r => r[1] === 'cache');
+  if (refC && !mine.some(m => diyCls(m) === 'cache')) notes.push('Reads are hot in this system — think about a cache.');
+  if (refQ && !mine.some(m => diyCls(m) === 'queue / stream')) notes.push('Something here should be asynchronous — think about a queue.');
+  if (mine.length >= 3 && !mine.some(m => (m.replicas || 0) > 1 || m.redundant)) notes.push('Nothing is marked redundant — a single failure takes you down.');
+  const score = Math.max(0, Math.min(100, Math.round(100 * have.length / ref.length - notes.length * 4)));
+  return { score, have, miss, notes };
+}
+function diyCheck() {
+  if (!currentData || !currentData.nodes.length) { toast('Add some components first', 'warn'); return; }
+  const r = diyEval(), d = v7get(V7K.diy, {}); if (r.score > (d[DIY.id] || 0)) { d[DIY.id] = r.score; v7set(V7K.diy, d); } diyPanel(r);
+}
+function diyHint() { const c = csById(DIY.id), r = diyEval(); if (!r.miss.length) { toast('Nothing missing — press Check', 'ok'); return; } const m = r.miss[Math.min(DIY.hints, r.miss.length - 1)]; DIY.hints++; const k = diyCls(csBuilt(c, c.steps.length - 1).data.nodes.find(n => String(n.label).split('\n')[0] === m[0]) || {}); toast('Hint: you may be missing ' + (k ? 'a ' + k : 'a supporting service') + '.', 'info', 4500); }
+function diySolution() { const id = DIY.id; diyExit(true); csStart(id, csById(id).steps.length - 1); }
+function diyExit(keep) { const b = $('#diy'); b && b.remove(); window._diyOn = false; DIY.id = null; if (!keep) { try { setEditMode(false); } catch (e) { } } }
+
+// ═══ 4 · Component swap ═══
+const SW_FAM = {
+  database: { re: /aurora|\brds\b|postgres|mysql|mariadb|dynamo|cassandra|mongo|cosmos|\bdatabase\b|\bdb\b/i, opts: [
+    { n: 'PostgreSQL', cap: 3000, p99: '5–15 ms', sla: '99.95% (Multi-AZ)', cost: '$$', ops: 'Medium', cons: 'Strong, single primary', best: 'Relational data, transactions, joins', warn: 'Write scaling is vertical; sharding late is painful' },
+    { n: 'Aurora', cap: 8000, p99: '4–10 ms', sla: '99.99%', cost: '$$$', ops: 'Low', cons: 'Strong, fast replicas', best: 'Postgres/MySQL semantics with more read headroom', warn: 'Vendor lock-in; cost grows with I/O' },
+    { n: 'DynamoDB', cap: 20000, p99: '< 10 ms', sla: '99.99%', cost: '$$$ at scale', ops: 'Very low', cons: 'Eventual (strong per read)', best: 'Key-value at huge scale and spiky traffic', warn: 'Access patterns fixed up front; hot partitions' },
+    { n: 'Cassandra', cap: 15000, p99: '5–20 ms', sla: '99.99% multi-DC', cost: '$$', ops: 'High', cons: 'Tunable', best: 'Write-heavy, multi-region', warn: 'No joins; compaction tuning is real work' },
+    { n: 'MongoDB', cap: 10000, p99: '5–15 ms', sla: '99.95%', cost: '$$', ops: 'Medium', cons: 'Tunable', best: 'Flexible documents, secondary indexes', warn: 'Shard-key choice is hard to undo' }] },
+  cache: { re: /redis|elasticache|memcach|memorystore|\bcache\b/i, opts: [
+    { n: 'Redis', cap: 80000, p99: '< 1 ms', sla: '99.9% (replicas)', cost: '$$', ops: 'Low', cons: 'n/a (cache)', best: 'Rich types, TTLs, atomic scripts, persistence', warn: 'Single-threaded hot keys; memory cost' },
+    { n: 'Memcached', cap: 100000, p99: '< 1 ms', sla: '99.9%', cost: '$', ops: 'Low', cons: 'n/a (cache)', best: 'Simple, multi-threaded key-value caching', warn: 'No persistence, no data structures' },
+    { n: 'In-process cache', cap: 500000, p99: '< 0.1 ms', sla: 'Dies with the app', cost: '$', ops: 'None', cons: 'Per-instance copies', best: 'Tiny hot sets, config, lookups', warn: 'Stale across instances; cold on every deploy' }] },
+  queue: { re: /kafka|\bsqs\b|rabbit|kinesis|pub\/?sub|service bus|\bqueue\b|stream/i, opts: [
+    { n: 'Kafka', cap: 50000, p99: '5–20 ms', sla: '99.95% (3+ brokers)', cost: '$$', ops: 'High', cons: 'Ordered per partition', best: 'High-volume streams, replay, multiple consumers', warn: 'Partition planning; cluster operations' },
+    { n: 'SQS', cap: 30000, p99: '10–50 ms', sla: '99.9%', cost: '$', ops: 'None', cons: 'At-least-once, unordered (standard)', best: 'Simple work queues, retries, DLQ', warn: 'No replay; duplicates possible' },
+    { n: 'RabbitMQ', cap: 20000, p99: '2–10 ms', sla: '99.9% (mirrored)', cost: '$$', ops: 'Medium', cons: 'Ordered per queue', best: 'Routing, priorities, request/reply', warn: 'Throughput ceiling; broker memory pressure' },
+    { n: 'Kinesis', cap: 50000, p99: '70–200 ms', sla: '99.9%', cost: '$$', ops: 'Low', cons: 'Ordered per shard', best: 'Managed streams on AWS', warn: 'Shard limits; per-shard read caps' }] },
+  lb: { re: /balanc|\balb\b|\bnlb\b|\belb\b|nginx|haproxy/i, opts: [
+    { n: 'ALB (L7)', cap: 25000, p99: '1–3 ms added', sla: '99.99%', cost: '$$', ops: 'None', cons: 'n/a', best: 'HTTP routing, auth, path rules', warn: 'Warm-up for sudden spikes' },
+    { n: 'NLB (L4)', cap: 100000, p99: '< 1 ms added', sla: '99.99%', cost: '$$', ops: 'None', cons: 'n/a', best: 'TCP/TLS, static IPs, extreme throughput', warn: 'No content-based routing' },
+    { n: 'Nginx / HAProxy', cap: 20000, p99: '< 1 ms added', sla: 'You run it', cost: '$', ops: 'High', cons: 'n/a', best: 'Custom rules, on-prem, cost control', warn: 'You own HA, patching, scaling' }] }
+};
+function swFam(n) { const l = String(n.label || '').split('\n').join(' '); const order = ['cache', 'queue', 'lb', 'database']; for (const k of order) if (SW_FAM[k].re.test(l)) return k; return null; }
+function swBreak(id, opt) {
+  const n = nodeById(id), old = { label: n.label, capacity: n.capacity }, keep = String(n.label).split('\n').slice(1);
+  try { n.label = [opt.n].concat(keep).join('\n'); n.capacity = opt.cap; const A = analysisCtx(); return loadBreakpoint(false, A); } catch (e) { return null; } finally { n.label = old.label; if (old.capacity == null) delete n.capacity; else n.capacity = old.capacity; }
+}
+function swOpen(id) {
+  const n = nodeById(id); if (!n) return; const fam = swFam(n); if (!fam) { toast('No alternatives are modelled for this component', 'warn'); return; }
+  const F = SW_FAM[fam], cur = String(n.label).split('\n')[0], curIdx = F.opts.findIndex(o => new RegExp(o.n.split(/[ (]/)[0], 'i').test(cur));
+  const brk = F.opts.map(o => swBreak(id, o)), base = swBreak(id, { n: cur, cap: n.capacity > 0 ? n.capacity : (F.opts[Math.max(0, curIdx)].cap) });
+  const same = brk.every(b => b === base || (b != null && base != null && Math.abs(b / base - 1) <= .005));
+  const rows = [['Capacity / instance', o => v7h(o.cap) + '/s'], ['p99 latency', o => o.p99], ['Availability', o => o.sla], ['Relative cost', o => o.cost], ['Ops burden', o => o.ops], ['Consistency', o => o.cons], ['Best for', o => o.best], ['Watch out', o => o.warn]];
+  const fmtB = b => b == null ? '—' : b === Infinity ? '∞' : v7h(b) + ' req/s';
+  const th = F.opts.map((o, i) => `<th class="${i === curIdx ? 'cur' : ''}">${escX(o.n)}${i === curIdx ? '<em>current</em>' : ''}</th>`).join('');
+  const body = rows.map(r => `<tr><td>${r[0]}</td>${F.opts.map((o, i) => `<td class="${i === curIdx ? 'cur' : ''}">${escX(r[1](o))}</td>`).join('')}</tr>`).join('') + `<tr class="sw-sys"><td>Whole system holds to</td>${brk.map((b, i) => `<td class="${i === curIdx ? 'cur' : ''}"><b>${fmtB(b)}</b>${base != null && b != null && b !== Infinity && base !== Infinity && i !== curIdx && Math.abs(b / base - 1) > .005 ? `<em class="${b >= base ? 'up' : 'dn'}">${b >= base ? '+' : '−'}${Math.abs(Math.round((b / base - 1) * 100))}%</em>` : ''}</td>`).join('')}</tr><tr><td></td>${F.opts.map((o, i) => `<td>${i === curIdx ? '' : `<button class="v3-btn" onclick="swApply('${id}','${fam}',${i})">Swap in</button>`}</td>`).join('')}</tr>`;
+  v7modal('sw-modal', 'Swap ' + cur, `<div class="v3-note">Illustrative numbers for teaching. The last row re-runs ArchLab's load model with each option in place of <b>${escX(cur)}</b>; nothing changes until you press Swap in.</div>${same ? `<p class="sw-same">Capacity is limited elsewhere in this diagram, so swapping this component does not change where the system saturates. Latency, availability, cost and operations still differ.</p>` : ''}<div class="sw-wrap"><table class="sw-t"><thead><tr><th></th>${th}</tr></thead><tbody>${body}</tbody></table></div>`, '', 'wide');
+}
+function swApply(id, fam, i) { const n = nodeById(id), o = SW_FAM[fam].opts[i]; if (!n || !o) return; commit(); n.label = [o.n].concat(String(n.label).split('\n').slice(1)).join('\n'); n.capacity = o.cap; closeModal('sw-modal'); rerender(); try { ncOpen(id); } catch (e) { } toast(`Swapped to ${o.n}`, 'ok'); }
+
+// ═══ 5 · Internals mini-lessons ═══
+const ringP = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [Math.round(320 + r * Math.cos(a)), Math.round(150 + r * Math.sin(a))]; };
+const INN = [];
+(() => {
+  const S = (id, deg, r, label, o) => Object.assign({ id, x: ringP(deg, r)[0], y: ringP(deg, r)[1], label }, o || {});
+  INN.push({ id: 'hash', title: 'Consistent hashing', blurb: 'Add or remove a server and only a small share of keys move.', nodes: [S('A', 20, 105, 'A', { r: 18 }), S('B', 140, 105, 'B', { r: 18 }), S('C', 260, 105, 'C', { r: 18 }), S('D', 230, 105, 'D', { r: 18, from: 3 }), S('k1', 60, 75, 'k1', { r: 9, k: 1 }), S('k2', 100, 75, 'k2', { r: 9, k: 1 }), S('k3', 200, 75, 'k3', { r: 9, k: 1 }), S('k4', 300, 75, 'k4', { r: 9, k: 1 }), S('k5', 350, 75, 'k5', { r: 9, k: 1 })],
+    steps: [{ h: 'A ring of positions', p: 'Hash every server and every key onto the same circle of positions.', hl: {} }, { h: 'Walk clockwise', p: 'Each key belongs to the first server clockwise from it.', e: [['k1', 'B'], ['k2', 'B'], ['k3', 'C'], ['k4', 'A'], ['k5', 'A']] }, { h: 'Add server D', p: 'D lands between k3 and C. Only the keys between its neighbour and D move — here just k3.', hl: { D: 'hot', k3: 'hot' }, e: [['k1', 'B'], ['k2', 'B'], ['k3', 'D'], ['k4', 'A'], ['k5', 'A']] }, { h: 'Remove server B', p: 'B leaves; its keys slide clockwise to the next server. Everything else stays put.', hl: { B: 'dead', k1: 'hot', k2: 'hot' }, gone: ['B'], e: [['k1', 'D'], ['k2', 'D'], ['k3', 'D'], ['k4', 'A'], ['k5', 'A']] }],
+    q: { q: 'With N servers and simple hash(key) mod N, what happens when N changes?', o: ['Almost every key moves', 'Only 1/N of keys move', 'No keys move'], a: 0, w: 'Mod-N reshuffles nearly everything. A ring moves about 1/N of the keys.' } });
+  INN.push({ id: 'raft', title: 'Raft leader election', blurb: 'How five servers agree on one leader, and replace it when it dies.', nodes: [S('S1', 0, 100, 'S1', { r: 22 }), S('S2', 72, 100, 'S2', { r: 22 }), S('S3', 144, 100, 'S3', { r: 22 }), S('S4', 216, 100, 'S4', { r: 22 }), S('S5', 288, 100, 'S5', { r: 22 })],
+    steps: [{ h: 'Everyone follows', p: 'All servers start as followers and wait for heartbeats from a leader.', sub: { S1: 'follower', S2: 'follower', S3: 'follower', S4: 'follower', S5: 'follower' } }, { h: 'A timeout fires', p: 'S2 hears nothing for a random 150–300 ms, so it becomes a candidate for term 2 and votes for itself.', hl: { S2: 'warn' }, sub: { S1: 'follower', S2: 'candidate t2', S3: 'follower', S4: 'follower', S5: 'follower' } }, { h: 'Ask for votes', p: 'S2 sends RequestVote to everyone. Each server votes once per term.', hl: { S2: 'warn' }, pk: [['S2', 'S1'], ['S2', 'S3'], ['S2', 'S4'], ['S2', 'S5']], sub: { S2: 'candidate t2' } }, { h: 'Majority wins', p: 'Three of five (including itself) is a majority, so S2 becomes leader for term 2 and starts heartbeats.', hl: { S2: 'good' }, e: [['S2', 'S1'], ['S2', 'S3'], ['S2', 'S4'], ['S2', 'S5']], sub: { S2: 'LEADER t2', S1: 'follower', S3: 'follower', S4: 'follower', S5: 'follower' } }, { h: 'The leader dies', p: 'Heartbeats stop. The next follower to time out, S4, starts term 3.', hl: { S2: 'dead', S4: 'warn' }, sub: { S2: 'down', S4: 'candidate t3' } }, { h: 'New leader', p: 'S4 gets votes from S1, S3 and S5. Four servers are alive and three is still a majority of five, so the cluster keeps working.', hl: { S2: 'dead', S4: 'good' }, e: [['S4', 'S1'], ['S4', 'S3'], ['S4', 'S5']], sub: { S2: 'down', S4: 'LEADER t3' } }],
+    q: { q: 'Why does Raft need a majority and not just any reply?', o: ['Speed', 'Two majorities always overlap, so two leaders cannot both win a term', 'It saves memory'], a: 1, w: 'Any two majorities share at least one server, which will not vote twice in a term.' } });
+  INN.push({ id: 'quorum', title: 'Quorum reads and writes', blurb: 'N=3, W=2, R=2: why reads see the latest write.', nodes: [{ id: 'C', x: 90, y: 150, label: 'Client', w: 90 }, { id: 'R1', x: 370, y: 60, label: 'Replica 1', w: 110 }, { id: 'R2', x: 370, y: 150, label: 'Replica 2', w: 110 }, { id: 'R3', x: 370, y: 240, label: 'Replica 3', w: 110 }],
+    steps: [{ h: 'Three copies', p: 'Every key lives on three replicas. All hold version 1.', sub: { R1: 'v1', R2: 'v1', R3: 'v1' } }, { h: 'Write with W=2', p: 'The client sends v2 to all three and returns success after two acknowledgements.', pk: [['C', 'R1'], ['C', 'R2'], ['C', 'R3']], hl: { R1: 'good', R2: 'good' }, sub: { R1: 'v2 ✓', R2: 'v2 ✓', R3: 'v1 (slow)' } }, { h: 'Read with R=2', p: 'Ask two replicas and take the newest version. Any two replicas overlap the two that acknowledged the write, so v2 is always seen.', e: [['C', 'R2'], ['C', 'R3']], hl: { R2: 'good', R3: 'warn' }, sub: { R2: 'v2', R3: 'v1' } }, { h: 'The rule', p: 'R + W > N (2 + 2 > 3) guarantees overlap. With R=1 and W=1 you are faster, but a read of R3 returns stale v1.', e: [['C', 'R3']], hl: { R3: 'dead' }, sub: { R3: 'stale v1' } }],
+    q: { q: 'With N=5 and W=3, what is the smallest R that guarantees the latest value?', o: ['1', '3', '2'], a: 2, w: 'You need R + W > N, so R > 2, giving R = 3. R=2 gives 2 + 3 = 5, which is not greater than 5.' } });
+  INN[2].q = { q: 'With N=5 and W=3, what is the smallest R that guarantees the latest value?', o: ['1', '2', '3'], a: 2, w: 'You need R + W > N, so R > 2, which means R = 3.' };
+  INN.push({ id: '2pc', title: 'Two-phase commit', blurb: 'All-or-nothing across databases, and why a coordinator crash hurts.', nodes: [{ id: 'K', x: 100, y: 150, label: 'Coordinator', w: 120 }, { id: 'P1', x: 440, y: 50, label: 'Orders DB', w: 120 }, { id: 'P2', x: 440, y: 150, label: 'Payments DB', w: 120 }, { id: 'P3', x: 440, y: 250, label: 'Stock DB', w: 120 }],
+    steps: [{ h: 'Phase 1: prepare', p: 'The coordinator asks each participant to get ready and promise it can commit.', pk: [['K', 'P1'], ['K', 'P2'], ['K', 'P3']], sub: { P1: 'preparing', P2: 'preparing', P3: 'preparing' } }, { h: 'Everyone votes yes', p: 'Each one writes the change to its log, locks the rows and replies YES.', pk: [['P1', 'K'], ['P2', 'K'], ['P3', 'K']], hl: { P1: 'good', P2: 'good', P3: 'good' }, sub: { P1: 'ready, locked', P2: 'ready, locked', P3: 'ready, locked' } }, { h: 'Phase 2: commit', p: 'All yes, so the coordinator logs COMMIT and tells everyone. Locks are released.', pk: [['K', 'P1'], ['K', 'P2'], ['K', 'P3']], hl: { K: 'good', P1: 'good', P2: 'good', P3: 'good' }, sub: { P1: 'committed', P2: 'committed', P3: 'committed' } }, { h: 'One says no', p: 'If Stock replies NO the coordinator sends ABORT to all, and everything rolls back.', pk: [['P3', 'K']], hl: { P3: 'dead', P1: 'warn', P2: 'warn' }, sub: { P1: 'abort', P2: 'abort', P3: 'voted NO' } }, { h: 'Coordinator crash', p: 'If the coordinator dies after prepare, participants hold locks and cannot decide alone. This blocking is why 2PC is avoided across services; sagas are the usual alternative.', hl: { K: 'dead', P1: 'warn', P2: 'warn', P3: 'warn' }, sub: { K: 'down', P1: 'blocked', P2: 'blocked', P3: 'blocked' } }],
+    q: { q: 'What is the main weakness of two-phase commit?', o: ['It is too fast', 'Participants can block while holding locks if the coordinator fails', 'It needs more than three nodes'], a: 1, w: 'After voting yes a participant must wait for the coordinator, holding locks.' } });
+  INN.push({ id: 'lsm', title: 'LSM write path', blurb: 'Why writes are fast: log, memory, then sorted files.', nodes: [{ id: 'C', x: 70, y: 150, label: 'Write', w: 80 }, { id: 'W', x: 230, y: 60, label: 'WAL (disk)', w: 110 }, { id: 'M', x: 230, y: 150, label: 'MemTable', w: 110 }, { id: 'L0', x: 430, y: 100, label: 'SSTable L0', w: 110 }, { id: 'L1', x: 430, y: 220, label: 'SSTable L1', w: 110 }, { id: 'B', x: 230, y: 240, label: 'Bloom filter', w: 110 }],
+    steps: [{ h: 'Append to the log', p: 'Every write is first appended to the write-ahead log, a sequential disk write that survives a crash.', pk: [['C', 'W']], hl: { W: 'good' } }, { h: 'Update memory', p: 'Then it goes into the sorted in-memory MemTable. The client is acknowledged now. No random disk I/O.', pk: [['C', 'M']], hl: { M: 'good' } }, { h: 'Flush', p: 'When the MemTable is full it is written out as an immutable sorted file (SSTable) at level 0 and the log is trimmed.', pk: [['M', 'L0']], hl: { L0: 'good' } }, { h: 'Read path', p: 'A read checks the MemTable, then asks each file\'s Bloom filter whether the key could be there, skipping most files.', e: [['M', 'B'], ['B', 'L0']], hl: { B: 'warn' } }, { h: 'Compaction', p: 'In the background, files are merged into bigger sorted files at the next level, dropping overwritten and deleted keys.', pk: [['L0', 'L1']], hl: { L1: 'good' } }],
+    q: { q: 'Why are LSM writes fast?', o: ['They update a B-tree in place', 'They only append sequentially and sort in memory', 'They skip durability'], a: 1, w: 'Appending to a log and a memory table avoids random disk writes.' } });
+  INN.push({ id: 'bloom', title: 'Bloom filter', blurb: 'Answer "definitely not here" with a handful of bits.', nodes: [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ id: 'b' + i, x: 90 + i * 66, y: 160, label: String(i), w: 48, h: 48 })), steps: [{ h: 'Empty bit array', p: 'Eight bits, all 0. Three hash functions pick three bits for any item.', sub: {} }, { h: 'Add "cat"', p: 'The hashes pick bits 1, 4 and 6. Set them to 1.', hl: { b1: 'good', b4: 'good', b6: 'good' }, sub: { b1: '1', b4: '1', b6: '1' } }, { h: 'Add "dog"', p: 'Bits 2, 4 and 7. Bit 4 was already set; sharing bits is what saves space.', hl: { b1: 'good', b2: 'good', b4: 'good', b6: 'good', b7: 'good' }, sub: { b1: '1', b2: '1', b4: '1', b6: '1', b7: '1' } }, { h: 'Query "eel"', p: 'Bits 0, 3 and 5. They are 0, so "eel" is definitely not in the set.', hl: { b0: 'dead', b3: 'dead', b5: 'dead', b1: 'good', b2: 'good', b4: 'good', b6: 'good', b7: 'good' }, sub: { b1: '1', b2: '1', b4: '1', b6: '1', b7: '1', b0: '0', b3: '0', b5: '0' } }, { h: 'Query "cow"', p: 'Bits 1, 2 and 6 are all 1, so the answer is "maybe". "cow" was never added, so this is a false positive. Bloom filters never give false negatives.', hl: { b1: 'warn', b2: 'warn', b6: 'warn', b4: 'good', b7: 'good' }, sub: { b1: '1', b2: '1', b4: '1', b6: '1', b7: '1' } }],
+    q: { q: 'A Bloom filter says "not present". How sure can you be?', o: ['Maybe wrong', 'Certain', 'Wrong half the time'], a: 1, w: 'False negatives cannot happen. Only "maybe present" can be wrong.' } });
+  INN.push({ id: 'bucket', title: 'Token bucket', blurb: 'Allow bursts, enforce an average rate.', nodes: [{ id: 'C', x: 90, y: 150, label: 'Requests', w: 100 }, { id: 'T', x: 320, y: 150, label: 'Bucket', w: 140, h: 80 }, { id: 'A', x: 540, y: 80, label: 'Allowed', w: 100 }, { id: 'X', x: 540, y: 230, label: '429 Rejected', w: 110 }, { id: 'R', x: 320, y: 40, label: 'Refill +1/s', w: 120 }],
+    steps: [{ h: 'A full bucket', p: 'The bucket holds up to 5 tokens. Each request must take one.', sub: { T: '5 / 5' } }, { h: 'A burst of 5', p: 'Five requests arrive at once and take all five tokens. A burst is fine up to the bucket size.', pk: [['C', 'T'], ['T', 'A']], hl: { A: 'good' }, sub: { T: '0 / 5' } }, { h: 'The sixth', p: 'No token left, so the request is rejected with HTTP 429 (and Retry-After).', pk: [['C', 'T'], ['T', 'X']], hl: { X: 'dead' }, sub: { T: '0 / 5' } }, { h: 'Refill', p: 'One token drips in every second, capping the long-run rate at one request per second.', pk: [['R', 'T']], hl: { R: 'good' }, sub: { T: '1 / 5' } }, { h: 'Allowed again', p: 'The next request spends that token and goes through.', pk: [['C', 'T'], ['T', 'A']], hl: { A: 'good' }, sub: { T: '0 / 5' } }],
+    q: { q: 'Which knob sets the largest burst?', o: ['Refill rate', 'Bucket size', 'Number of servers'], a: 1, w: 'The bucket size is the burst; the refill rate is the sustained rate.' } });
+  INN.push({ id: 'cache', title: 'Cache patterns', blurb: 'Cache-aside vs write-through, and the stale-read trap.', nodes: [{ id: 'A', x: 100, y: 150, label: 'App', w: 90 }, { id: 'C', x: 320, y: 70, label: 'Cache', w: 110 }, { id: 'D', x: 320, y: 230, label: 'Database', w: 110 }],
+    steps: [{ h: 'Cache-aside read (miss)', p: 'The app asks the cache first. On a miss it reads the database and then fills the cache.', pk: [['A', 'C'], ['A', 'D'], ['A', 'C']], hl: { C: 'warn' } }, { h: 'Cache-aside read (hit)', p: 'Next time the cache answers in about a millisecond and the database is not touched.', pk: [['A', 'C']], hl: { C: 'good' } }, { h: 'Write: update, then invalidate', p: 'Write to the database, then delete the cache entry so the next read reloads it.', pk: [['A', 'D'], ['A', 'C']], hl: { D: 'good', C: 'dead' } }, { h: 'The race', p: 'A slow reader can fetch the old row before the update and fill the cache after the delete, leaving stale data. A TTL bounds how long it lasts.', hl: { C: 'warn' } }, { h: 'Write-through', p: 'Alternative: every write goes through the cache, which writes the database too. Reads are always fresh, but writes are slower.', pk: [['A', 'C'], ['C', 'D']], hl: { C: 'good', D: 'good' } }],
+    q: { q: 'What bounds how long a stale cache entry can survive?', o: ['The TTL', 'The database size', 'Nothing'], a: 0, w: 'A time-to-live limits staleness even when invalidation races happen.' } });
+})();
+const INL = { i: 0, k: 0, timer: null, ans: null };
+function inOpen() {
+  const d = v7get(V7K.inn, {});
+  v7modal('in-modal', 'Internals mini-lessons', `<div class="v3-note">How the building blocks actually work. Each lesson is 4–6 steps and one question.</div><div class="in-grid">${INN.map((l, i) => `<button class="in-card" onclick="inStart(${i})"><b>${escX(l.title)}</b><span>${escX(l.blurb)}</span><em>${d[l.id] ? '✓ done' : l.steps.length + ' steps'}</em></button>`).join('')}</div>`, '', 'wide');
+}
+function inStart(i) { INL.i = i; INL.k = 0; INL.ans = null; inRender(); }
+function inSvg(l, k) {
+  const s = l.steps[k], hl = Object.assign({}, ...l.steps.slice(0, k + 1).map(x => x.sub ? {} : {}), s.hl || {}), subs = {}, gone = new Set();
+  l.steps.slice(0, k + 1).forEach(x => { if (x.sub) Object.assign(subs, x.sub); (x.gone || []).forEach(g => gone.add(g)); });
+  const vis = n => (n.from == null || k >= n.from) && !gone.has(n.id), byId = {}; l.nodes.forEach(n => byId[n.id] = n);
+  const edges = (s.e || []).concat(s.pk || []).filter(e => vis(byId[e[0]]) && vis(byId[e[1]])).map((e, i) => { const a = byId[e[0]], b = byId[e[1]], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, tr = (n) => n.r ? n.r + 3 : Math.min((n.w || 100) / 2 / (Math.abs(ux) || 1e-6), (n.h || 40) / 2 / (Math.abs(uy) || 1e-6)) + 3; return `<line class="in-e ${s.pk && s.pk.includes(e) ? 'pk' : ''}" x1="${Math.round(a.x + ux * tr(a))}" y1="${Math.round(a.y + uy * tr(a))}" x2="${Math.round(b.x - ux * tr(b))}" y2="${Math.round(b.y - uy * tr(b))}" marker-end="url(#in-ar)"></line>`; }).join('');
+  const nodes = l.nodes.filter(vis).map(n => { const c = hl[n.id] || '', sub = subs[n.id]; if (n.r) return `<g class="in-n ${c}${n.k ? ' key' : ''}"><circle cx="${n.x}" cy="${n.y}" r="${n.r}"></circle><text x="${n.x}" y="${n.y + (n.k ? 3 : 4)}" text-anchor="middle">${escX(n.label)}</text>${sub ? `<text class="sb" x="${n.x}" y="${n.y + n.r + 13}" text-anchor="middle">${escX(sub)}</text>` : ''}</g>`; const w = n.w || 100, h = n.h || 40; return `<g class="in-n ${c}"><rect x="${n.x - w / 2}" y="${n.y - h / 2}" width="${w}" height="${h}" rx="9"></rect><text x="${n.x}" y="${n.y + (sub ? -2 : 4)}" text-anchor="middle">${escX(n.label)}</text>${sub ? `<text class="sb" x="${n.x}" y="${n.y + 13}" text-anchor="middle">${escX(sub)}</text>` : ''}</g>`; }).join('');
+  return `<svg class="in-svg" viewBox="0 0 640 300" role="img" aria-label="${escX(l.title)} step ${k + 1}"><defs><marker id="in-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"></path></marker></defs>${edges}${nodes}</svg>`;
+}
+function inRender() {
+  const l = INN[INL.i], n = l.steps.length, k = INL.k, last = k === n, s = l.steps[Math.min(k, n - 1)];
+  const dots = l.steps.map((_, j) => `<i class="${j < k ? 'd' : j === k ? 'on' : ''}"></i>`).join('') + `<i class="${last ? 'on' : ''}"></i>`;
+  let body;
+  if (!last) body = `${inSvg(l, k)}<div class="in-cap" aria-live="polite"><b>${escX(s.h)}</b><p>${escX(s.p)}</p></div>`;
+  else body = `<div class="in-q"><b>Check yourself</b><p>${escX(l.q.q)}</p>${l.q.o.map((o, j) => `<button class="in-opt ${INL.ans === j ? (j === l.q.a ? 'ok' : 'bad') : (INL.ans != null && j === l.q.a ? 'ok' : '')}" ${INL.ans != null ? 'disabled' : ''} onclick="inAnswer(${j})">${escX(o)}</button>`).join('')}${INL.ans != null ? `<p class="in-w">${escX(l.q.w)}</p>` : ''}</div>`;
+  v7modal('in-modal', l.title, `<div class="in-dots">${dots}</div>${body}`, `<button class="v3-btn" onclick="inOpen()">All lessons</button><button class="v3-btn" onclick="inStep(-1)" ${k === 0 ? 'disabled' : ''}>Back</button><button class="v3-btn primary" onclick="inStep(1)" ${last ? 'disabled' : ''}>${k === n - 1 ? 'Question' : 'Next'}</button>`, 'wide');
+}
+function inStep(d) { INL.k = Math.max(0, Math.min(INN[INL.i].steps.length, INL.k + d)); inRender(); }
+function inAnswer(j) { const l = INN[INL.i]; INL.ans = j; if (j === l.q.a) { const d = v7get(V7K.inn, {}); d[l.id] = 1; v7set(V7K.inn, d); } inRender(); }
+
+// ═══ 6 · Study flow: stars, notes, plan, text size ═══
+const v7star = id => !!v7get(V7K.stars, {})[id];
+function v7toggleStar(id) { const s = v7get(V7K.stars, {}); if (s[id]) delete s[id]; else s[id] = 1; v7set(V7K.stars, s); if (CS.lib) csLibRender(); if (CS.on && CS.c) { csPanel(CS.tab); } }
+const v7notes = () => v7get(V7K.notes, {});
+function v7saveNote(v) { if (!CS.c) return; const n = v7notes(), key = CS.c.id + ':' + CS.k; if (v.trim()) n[key] = v; else delete n[key]; v7set(V7K.notes, n); }
+function v7panelExtras(tab) {
+  const list = $('#sidepanel .sp-list'); if (!list || !CS.c) return; if (!list.querySelector('.cs-x7')) {
+    const key = CS.c.id + ':' + CS.k, star = v7star(CS.c.id), big = document.body.classList.contains('cs-big'); const d = document.createElement('div'); d.className = 'cs-x7';
+    d.innerHTML = `<div class="cs-x7-r"><button class="v3-btn" onclick="v7toggleStar('${CS.c.id}')" aria-pressed="${star}">${star ? '★ Starred' : '☆ Star'}</button><button class="v3-btn" onclick="v7size(-1)" aria-label="Smaller text">A−</button><button class="v3-btn" onclick="v7size(1)" aria-label="Larger text">A+</button></div>${tab === 'step' ? `<label class="cs-note">My notes — step ${CS.k + 1}<textarea rows="3" placeholder="What would you say in an interview?" oninput="v7saveNote(this.value)">${escX(v7notes()[key] || '')}</textarea></label>` : ''}`; list.appendChild(d);
+  }
+  if (tab === 'practice' && !list.querySelector('.diy-btn')) { const p = list.querySelector('.cs-prac'); if (p) { const b = document.createElement('button'); b.className = 'cs-pb2 diy-btn'; b.innerHTML = `<b>Design it yourself</b><span>Blank canvas, then check your drawing</span>`; b.onclick = () => diyOpen(CS.c.id); p.appendChild(b); } }
+}
+function v7size(d) { const cur = +(localStorage.getItem('archlab_cs_fs') || 0), n = Math.max(-1, Math.min(3, cur + d)); try { localStorage.setItem('archlab_cs_fs', String(n)); } catch (e) { } v7applySize(); }
+function v7applySize() { const n = +(localStorage.getItem('archlab_cs_fs') || 0); document.documentElement.style.setProperty('--cs-fs', (13 + n * 1.5) + 'px'); document.body.classList.toggle('cs-big', n > 0); }
+const PLAN_ORDER = () => ['urlshort', 'ratelimit', 'notify', 'typeahead', 'kvstore', 'cicd', 'crawler', 'logs', 'metrics', 'identity', 'whatsapp', 'uber', 'instagram', 'twitter', 'youtube', 'netflix', 'maps', 'food', 'bms', 'dropbox', 'videocall', 'livestream', 'ticketmaster', 'irctc', 'darshan', 'upi', 'flashsale', 'saas', 'gdocs', 'leader', 'matching', 'ads', 'recsys', 'llmchat'].filter(id => csById(id)).map(id => ({ t: 'case', id, title: csById(id).title }));
+function v7plan(weeks) {
+  weeks = weeks || v7get(V7K.plan, 4); v7set(V7K.plan, weeks); const P = csProg(), inn = v7get(V7K.inn, {}), items = [], cs = PLAN_ORDER(), ls = INN.map(l => ({ t: 'lesson', id: l.id, title: l.title }));
+  let li = 0; cs.forEach((c, i) => { items.push(c); if ((i + 1) % 4 === 0 && li < ls.length) items.push(ls[li++]); }); while (li < ls.length) items.push(ls[li++]);
+  const done = it => it.t === 'case' ? csPct(csById(it.id), P[it.id]) >= 90 : !!inn[it.id], next = items.find(i => !done(i)), nDone = items.filter(done).length;
+  let html = `<div class="pl-top"><div><b>${nDone}/${items.length}</b> done${next ? ` · Up next: <button class="pl-next" onclick="v7open('${next.t}','${next.id}')">${escX(next.title)}</button>` : ' · all done'}</div><div class="pl-len">${[2, 4, 8].map(w => `<button class="${w === weeks ? 'on' : ''}" onclick="v7plan(${w})">${w} weeks</button>`).join('')}</div></div>`;
+  for (let w = 0; w < weeks; w++) { const ws = items.filter((_, i) => Math.floor(i * weeks / items.length) === w); if (!ws.length) break; html += `<div class="pl-w"><h4>Week ${w + 1}<em>${ws.filter(done).length}/${ws.length}</em></h4>${ws.map(it => `<button class="pl-i ${done(it) ? 'd' : ''}" onclick="v7open('${it.t}','${it.id}')"><i>${done(it) ? '✓' : it.t === 'lesson' ? '◆' : '○'}</i><span>${escX(it.title)}</span><small>${it.t === 'lesson' ? 'internals' : 'case'}</small></button>`).join('')}</div>`; }
+  v7modal('pl-modal', 'Study plan', html, '', 'wide');
+}
+function v7open(t, id) { closeModal('pl-modal'); if (t === 'case') csStart(id); else { inOpen(); inStart(INN.findIndex(l => l.id === id)); } }
+
+// ═══ wiring ═══
+{
+  const _ov = ncOverview; ncOverview = function (n) { const r = _ov.apply(this, arguments); try { if (swFam(n)) r.html = r.html.replace(/<button onclick="ncEdit/, `<button onclick="swOpen('${n.id}')">Swap…</button><button onclick="ncEdit`); } catch (e) { } return r; };
+  const _p = csPanel; csPanel = function () { const r = _p.apply(this, arguments); setTimeout(() => { try { v7panelExtras(CS.tab); } catch (e) { } }, 0); return r; };
+  const _lib = csLibRender; csLibRender = function () {
+    _lib.apply(this, arguments); const ov = $('#cs-lib'); if (!ov) return; const tools = $('.cs-tools', ov), S = v7get(V7K.stars, {}), D = v7get(V7K.diy, {});
+    if (tools && !tools.querySelector('.v7t')) { const w = document.createElement('span'); w.className = 'v7t'; w.innerHTML = `<button class="v3-btn" onclick="v7plan()">Study plan</button><button class="v3-btn" onclick="closeCases();inOpen()">Internals</button><button class="v3-btn" onclick="v7interview()">Interview me</button><button class="v3-btn ${CS.filt.star ? 'on' : ''}" onclick="CS.filt.star=!CS.filt.star;csLibRender()">★ Starred</button>`; tools.appendChild(w); }
+    $$('.cs-card', ov).forEach(el => { const m = /csStart\('([a-z0-9]+)'/.exec(el.getAttribute('onclick') || ''); if (!m) return; const id = m[1]; if (CS.filt.star && !S[id]) { el.style.display = 'none'; return; } if (el.querySelector('.v7c')) return; const sp = document.createElement('span'); sp.className = 'v7c'; sp.innerHTML = `<span class="v7s ${S[id] ? 'on' : ''}" role="button" tabindex="0" aria-label="Star" onclick="event.stopPropagation();v7toggleStar('${id}')">${S[id] ? '★' : '☆'}</span><span class="v7d" role="button" tabindex="0" aria-label="Design it yourself" title="Design it yourself" onclick="event.stopPropagation();diyOpen('${id}')">✎${D[id] ? ' ' + D[id] + '%' : ''}</span>`; el.appendChild(sp); });
+  };
+  const _gc = getCommands; getCommands = function () { return _gc.apply(this, arguments).concat([{ cat: 'Build', label: 'Mermaid code editor', run: () => mmOpen(), need: true }, { cat: 'Build', label: 'Capacity calculator', run: () => calcOpen(), need: false }, { cat: 'Learn', label: 'Internals mini-lessons', run: () => inOpen(), need: false }, { cat: 'Learn', label: 'Study plan', run: () => v7plan(), need: false }, { cat: 'Learn', label: 'Interview me: design it yourself', run: () => v7interview(), need: false }]); };
+  window.addEventListener('load', () => { v7applySize(); const ex = $('#btn-svg'); if (ex && !$('#btn-mmd')) { const b = document.createElement('button'); b.className = 'tmenu-item needs-dx'; b.id = 'btn-mmd'; b.onclick = mmOpen; b.innerHTML = '<span class="grow">Mermaid code…</span>'; ex.parentNode.insertBefore(b, ex); b.disabled = ex.disabled; new MutationObserver(() => { b.disabled = ex.disabled; }).observe(ex, { attributes: true, attributeFilter: ['disabled'] }); } const bd = $('#btn-iac'); if (bd && !$('#btn-calc')) { const b = document.createElement('button'); b.className = 'tmenu-item'; b.id = 'btn-calc'; b.onclick = calcOpen; b.innerHTML = '<span class="grow">Capacity calculator</span>'; bd.parentNode.insertBefore(b, bd); const il = document.createElement('button'); il.className = 'tmenu-item'; il.id = 'btn-int'; il.onclick = inOpen; il.innerHTML = '<span class="grow">Internals mini-lessons</span>'; bd.parentNode.insertBefore(il, bd); } });
+}
+function v7interview() { const P = csProg(), pool = CASES.filter(c => csPct(c, P[c.id]) < 90 && c.lvl <= 2); const c = (pool.length ? pool : CASES)[Math.floor(Math.random() * (pool.length ? pool.length : CASES.length))]; diyOpen(c.id); }
 
 </script>
 </body>
