@@ -1530,6 +1530,72 @@ body.case-on .cs-top{border-color:#4ade80}
 .cs-cmpt{margin:12px 0}.cs-cmpt th{text-align:left;font-size:12px;padding:4px 6px}.cs-pairs{display:flex;gap:4px;flex-wrap:wrap}.cs-pairs .cs-t{font-size:11px}
 @media(max-width:720px){.cs-cmpgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.cs-hero,.cs-top{transition:none}.cs-hero:hover{transform:none}}
+/* ══ v3.6 designs ══ */
+/* A: home */
+#empty.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:24px 20px;text-align:center}
+#empty .hm-title{font:700 clamp(22px,3.2vw,32px)/1.2 'Syne',system-ui,sans-serif;color:var(--text);letter-spacing:-.01em}
+#empty .hm-sub{margin:8px 0 18px;font:12.5px/1.6 'JetBrains Mono',monospace;color:var(--text2,#9aa7c7);max-width:520px}
+.hm-prompt{display:flex;gap:8px;align-items:center;width:min(620px,100%);padding:8px 8px 8px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--green,#2dd4a0) 70%,var(--border));background:var(--surface2,#121726);transition:box-shadow .2s}
+.hm-prompt:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--green,#2dd4a0) 22%,transparent)}
+.hm-prompt input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:14px 'JetBrains Mono',monospace;padding:8px 0}
+.hm-go{background:var(--green,#2dd4a0);color:#06281d;border:0;border-radius:9px;padding:9px 18px;font:600 13px system-ui;cursor:pointer;white-space:nowrap}
+.hm-go:hover{filter:brightness(1.08)}.hm-err{min-height:16px;margin:6px 0 0;font-size:12px;color:#f87171}
+.hm-intents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(680px,100%);margin:10px 0 0;text-align:left}
+.hm-int{display:grid;gap:4px;align-content:start;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2,#121726);color:var(--text);cursor:pointer;transition:transform .15s,border-color .15s}
+.hm-int:hover,.hm-int:focus-visible{transform:translateY(-2px);border-color:var(--plat,#6c8cff)}
+.hm-int svg.ico{width:20px;height:20px;color:var(--plat,#6c8cff);margin-bottom:2px}.hm-int#cs-hero svg.ico{color:#fbbf24}.hm-int b{font:600 14px 'Syne',system-ui,sans-serif}.hm-int span{font:11px/1.5 'JetBrains Mono',monospace;color:var(--text3,#8892b0)}
+.hm-cont{width:min(680px,100%);margin:14px 0 0;text-align:left}.hm-cont[hidden]{display:none}.hm-cont small{font:10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--text3,#8892b0)}
+.hm-cont-row{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.hm-cont-row button{flex:1;min-width:200px;text-align:left;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface2,#121726);color:var(--text);cursor:pointer;font:12px system-ui}.hm-cont-row button:hover{border-color:#fbbf24}.hm-cont-row em{font:normal 10.5px 'JetBrains Mono',monospace;color:var(--text3);margin-left:6px}
+.hm-try{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;margin:16px 0 4px;font:11px 'JetBrains Mono',monospace;color:var(--text3)}
+.hm-try .empty-card{display:inline-flex;padding:4px 10px;border-radius:14px;min-height:0;width:auto}.hm-try .empty-card b{font:500 11.5px system-ui}
+@media(max-width:720px){.hm-intents{grid-template-columns:1fr}.hm-int{grid-template-columns:auto 1fr;column-gap:10px;align-items:center}.hm-int svg.ico{grid-row:span 2}}
+/* B: top bar */
+.tbarbtn.tb-primary:not(:disabled){background:var(--green,#2dd4a0);color:#06281d;border-color:transparent;font-weight:600}
+.tbarbtn.tb-primary:not(:disabled):hover{filter:brightness(1.08)}
+.lensbar.lens-collapsed .lens-opt:not(.active){display:none}
+.lensbar .lens-more{background:none;border:1px dashed var(--border2,#2c3550);color:var(--text2);border-radius:14px;padding:3px 9px;font:11px 'JetBrains Mono',monospace;cursor:pointer}
+.lensbar:not(.lens-collapsed) .lens-more{border-style:solid}
+.cs-top .cs-top-n{min-width:16px;text-align:center}
+/* C: learning path */
+.cs-resume{display:flex;gap:14px;align-items:center;margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid #fbbf24;background:color-mix(in srgb,#fbbf24 8%,var(--surface2,#121726));cursor:pointer;width:100%;text-align:left;color:var(--text)}
+.cs-ring{--p:0;width:42px;height:42px;border-radius:50%;background:conic-gradient(#fbbf24 calc(var(--p)*1%),var(--border2,#252c3f) 0);display:grid;place-items:center;flex:none}.cs-ring i{font:normal 600 11px 'JetBrains Mono',monospace;background:var(--surface2,#121726);width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.cs-resume b{font:600 14px system-ui;display:block}.cs-resume span{font:11px 'JetBrains Mono',monospace;color:var(--text3)}.cs-resume .go{margin-left:auto;background:#fbbf24;color:#2a1c00;border-radius:8px;padding:6px 14px;font:600 12px system-ui}
+.cs-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.cs-lane h3{font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--text3);margin:0 0 8px}.cs-lane h3 em{font-style:normal;color:var(--text2);margin-left:6px}
+.cs-lane .cs-card{width:100%;margin:0 0 8px}.cs-lane .cs-card.soft{opacity:.72}.cs-lane .cs-card.soft:hover{opacity:1}.cs-lane .cs-soft-note{font:10.5px 'JetBrains Mono',monospace;color:var(--text3);margin:-2px 0 8px}
+@media(max-width:900px){.cs-path{grid-template-columns:1fr}}
+/* D: focus dock */
+.fdock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;gap:2px;padding:5px;border-radius:16px;background:var(--surface2,#121726);border:1px solid var(--border2,#2c3550);box-shadow:0 10px 30px rgba(0,0,0,.45)}.fdock[hidden]{display:none}
+.fdock button{display:inline-flex;gap:6px;align-items:center;border:0;background:none;color:var(--text);padding:8px 11px;border-radius:11px;cursor:pointer;font:12px system-ui}.fdock button:hover,.fdock button:focus-visible{background:var(--surface3,#1b2336)}.fdock svg.ico{width:15px;height:15px}
+body.focus-on .sidebar{display:none}body.focus-on .toolbar>:not(.toolbar-title):not(#btn-focus):not(.tmenu.right){display:none}body.focus-on header .header-center,body.focus-on .badge,body.focus-on .privacy-btn{display:none}
+body.focus-on .lensbar{display:none}body.focus-on .csbar{bottom:78px}
+@media(max-width:768px){.fdock span{display:none}.fdock button{padding:10px}}
+/* E: case timeline */
+.cs-seg{display:flex;gap:4px;flex:1;min-width:0;margin:2px 0}.cs-seg button{flex:1;height:8px;border:0;border-radius:4px;background:var(--border2,#252c3f);cursor:pointer;padding:0;transition:background .2s,transform .15s}.cs-seg button.done{background:#2dd4a0}.cs-seg button.cur{background:#fbbf24;transform:scaleY(1.5)}.cs-seg button:hover,.cs-seg button:focus-visible{transform:scaleY(1.8)}
+.csbar .cs-scale input[type=range]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.csbar .cs-scale{position:relative;display:flex;align-items:center;gap:10px}
+/* F: node card */
+.nodecard{position:absolute;right:16px;top:64px;width:300px;z-index:30;background:var(--surface2,#121726);border:1px solid var(--border2,#2c3550);border-radius:14px;padding:14px;box-shadow:0 12px 34px rgba(0,0,0,.4);color:var(--text);font-size:12.5px}
+.nodecard h4{margin:0;font:600 15px 'Syne',system-ui,sans-serif;display:flex;justify-content:space-between;gap:8px}.nodecard .nc-x{background:none;border:0;color:var(--text3);cursor:pointer;font-size:15px}
+.nodecard small{color:var(--text3,#8892b0);font:10.5px 'JetBrains Mono',monospace}.nc-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}.nc-m b{display:block;font:600 17px 'JetBrains Mono',monospace}
+.nc-bar{height:6px;border-radius:3px;background:var(--border2,#252c3f);overflow:hidden}.nc-bar i{display:block;height:100%;border-radius:3px}
+.nc-b{border-left:3px solid var(--border2,#2c3550);padding:2px 0 2px 10px;margin:10px 0 0}.nc-b em{font:normal 10px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--text3)}.nc-b p{margin:2px 0 0;line-height:1.55;color:var(--text2,#c4cbe0)}
+.nc-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.nc-act button{background:none;border:1px solid var(--border2,#2c3550);color:var(--text);border-radius:8px;padding:5px 9px;font:11.5px system-ui;cursor:pointer}.nc-act button:hover{border-color:var(--plat,#6c8cff)}
+@media(max-width:768px){.nodecard{left:8px;right:8px;top:auto;bottom:74px;width:auto}}
+/* G: mobile tabs */
+.m-tabs,.m-sheet{display:none}
+@media(max-width:768px){
+ .m-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface2,#121726);border-top:1px solid var(--border2,#252c3f);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .m-tabs button{flex:1;display:grid;justify-items:center;gap:2px;background:none;border:0;color:var(--text3,#8892b0);padding:6px 0;font:10.5px system-ui;cursor:pointer;min-height:44px}.m-tabs button.on{color:var(--green,#2dd4a0)}.m-tabs svg.ico{width:20px;height:20px}
+ .m-sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);align-items:flex-end}.m-sheet:not([hidden]){display:flex}.m-sheet-in{width:100%;max-height:70vh;overflow:auto;background:var(--surface2,#121726);border-radius:16px 16px 0 0;padding:10px 10px 76px}.m-sheet-in button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);padding:13px 8px;font:13.5px system-ui}
+ body{padding-bottom:58px}.app{padding-bottom:0}
+ .csbar{bottom:62px !important}.fdock{bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){.hm-int,.cs-seg button{transition:none}.hm-int:hover{transform:none}}
+
+@media(min-width:1100px){body.case-on .diagram-view:has(#sidepanel.open) > .diagram-wrap{margin-right:396px;transition:margin .25s}body.case-on .diagram-view:has(#sidepanel.open) #diag-out{transform:none}}
+.hm-int{text-align:left}
+#empty .empty-gfx{margin:0 0 6px;transform:scale(.7);transform-origin:center bottom;height:100px}
 
 [data-theme="light"] header { background: rgba(255,255,255,.92); }
 .lens-opt { display:inline-flex; align-items:center; gap:5px; }
@@ -1569,7 +1635,7 @@ body.no-motion *, body.no-motion *::before, body.no-motion *::after { animation-
   <div class="header-right">
     <span class="off-chip" id="off-chip" role="status" aria-live="polite" title="Offline status"><span class="off-dot"></span><span id="off-chip-t">Local</span></span>
     <span class="badge badge-ai" id="mode-badge">✦ AI Powered</span>
-    <button class="cs-top" id="cs-top" onclick="openCases()" aria-label="Open case studies" title="System-design case studies — build up step by step"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span class="t">Case studies</span><span class="cs-top-n" id="cs-top-n">34</span></button>
+    <button class="cs-top" id="cs-top" onclick="openCases()" aria-label="Open case studies" title="System-design case studies — build up step by step"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span class="t">Learn</span><span class="cs-top-n" id="cs-top-n">34</span></button>
     <button class="hdr-icon-btn" onclick="openCmdk()" aria-label="Open command palette" title="Command palette (Ctrl/⌘ K)"><svg class="ico" aria-hidden="true"><use href="#i-cmd"/></svg><span class="kbd">⌘K</span></button>
     <button class="privacy-btn" onclick="openModal('priv-modal')" aria-label="Privacy and data storage"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="t">Privacy</span></button>
     <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme" title="Toggle light/dark"></button>
@@ -1655,6 +1721,7 @@ Press Ctrl+Enter to generate."></textarea>
       <button class="tbarbtn icon-only needs-dx" id="btn-undo" onclick="undo()" disabled aria-label="Undo" title="Undo (Ctrl Z)"><svg class="ico" aria-hidden="true"><use href="#i-undo"/></svg></button>
       <button class="tbarbtn icon-only needs-dx" id="btn-redo" onclick="redo()" disabled aria-label="Redo" title="Redo (Ctrl Y)"><svg class="ico" aria-hidden="true"><use href="#i-redo"/></svg></button>
       <button class="tbarbtn needs-dx" id="btn-edit" onclick="setEditMode(!editMode)" disabled aria-label="Edit canvas" title="Edit canvas (E)"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg> Edit</button>
+      <button class="tbarbtn needs-dx" id="btn-focus" onclick="toggleFocus()" aria-label="Focus mode" title="Focus mode (\)" disabled><svg class="ico" aria-hidden="true"><use href="#i-fit"/></svg> Focus</button>
       <span id="edit-extra">
         <button class="tbarbtn" onclick="openAdd()" aria-label="Add component"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Add</button>
         <button class="tbarbtn" onclick="autoLayout()" title="Reset manual positions"><svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg> Auto-layout</button>
@@ -1701,7 +1768,7 @@ Press Ctrl+Enter to generate."></textarea>
         <button class="tmenu-item" onclick="openImport()"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span class="grow">Import Terraform / Compose / K8s / Mermaid…</span></button>
       </div></div>
 
-      <div class="tmenu right"><button class="tbarbtn tmenu-btn needs-dx" disabled>Export <span class="caret"><svg class="ico" aria-hidden="true"><use href="#i-caret"/></svg></span></button><div class="tmenu-pop">
+      <div class="tmenu right"><button class="tbarbtn tmenu-btn needs-dx tb-primary" disabled>Export <span class="caret"><svg class="ico" aria-hidden="true"><use href="#i-caret"/></svg></span></button><div class="tmenu-pop">
         <div class="tmenu-head">Every export carries the ArchLab watermark</div>
         <button class="tmenu-item needs-dx" id="btn-svg" onclick="exportSVG()" disabled><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="grow">Download SVG</span></button>
         <button class="tmenu-item needs-dx" id="btn-png" onclick="exportPNG()" disabled><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="grow">Download PNG</span></button>
@@ -1769,19 +1836,25 @@ Press Ctrl+Enter to generate."></textarea>
     <div class="view diagram-view" id="view-diagram">
       <div class="empty-state" id="empty">
         <div class="empty-gfx"></div>
-        <div class="empty-title">Ready to Architect</div>
-        <div class="empty-sub">Pick a template, or describe your system in plain English — then explore it, break it, and export it.</div>
-        <button class="cs-hero" id="cs-hero" onclick="openCases()" aria-label="Learn system design with case studies"><span class="cs-hero-k">NEW · LEARN BY BUILDING</span><b>Design WhatsApp, Uber, Netflix… step by step</b><span class="cs-hero-s" id="cs-hero-s">34 case studies · animated build-up · predict, drills, quiz &amp; interview mode · works offline</span><span class="cs-hero-go">Start a case study →</span></button>
-        <div class="empty-cards">
-          <button class="empty-card" data-q="aws-3tier"><b>AWS 3-Tier</b><span>CDN, ALB, Auto Scaling, Multi-AZ RDS</span></button>
-          <button class="empty-card" data-q="eks-prod"><b>EKS Cluster</b><span>Mesh, microservices, Kafka, Postgres</span></button>
-          <button class="empty-card" data-q="cicd-github"><b>GitHub CI/CD</b><span>Test, scan, build, deploy</span></button>
-          <button class="empty-card" data-q="observability"><b>Observability</b><span>OTel, Prometheus, Loki, Jaeger</span></button>
-          <button class="empty-card" data-q="zero-trust"><b>Zero Trust</b><span>ZTNA, IdP, policy enforcement</span></button>
-          <button class="empty-card" onclick="openTplPicker()"><b>Browse all…</b><span>Templates, patterns &amp; platforms</span></button>
+        <div class="hm-title">What are you designing today?</div>
+        <div class="hm-sub">Describe it in plain English. It works offline and nothing leaves your browser.</div>
+        <form class="hm-prompt" id="hm-form" onsubmit="return hmDraw(event)"><input id="hm-in" type="text" maxlength="400" autocomplete="off" placeholder="WhatsApp-style chat for 50M users" aria-label="Describe your system"><button class="hm-go" type="submit">Draw it</button></form>
+        <div class="hm-err" id="hm-err" role="alert"></div>
+        <div class="hm-intents">
+          <button class="hm-int" id="cs-hero" onclick="openCases()" aria-label="Learn system design with case studies"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><b>Learn</b><span id="cs-hero-s">34 case studies, built step by step</span></button>
+          <button class="hm-int" id="hm-tpl" onclick="openTplPicker()"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><b>Start from a template</b><span>41 AWS, Azure, Kubernetes patterns</span></button>
+          <button class="hm-int" id="hm-imp" onclick="openImport()"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><b>Review my diagram</b><span>Import Terraform, Compose, Mermaid or JSON</span></button>
+        </div>
+        <div class="hm-cont" id="hm-cont" hidden></div>
+        <div class="hm-try"><span>Or try</span>
+          <button class="empty-card" data-q="aws-3tier"><b>AWS 3-Tier</b></button>
+          <button class="empty-card" data-q="eks-prod"><b>EKS Cluster</b></button>
+          <button class="empty-card" data-q="cicd-github"><b>GitHub CI/CD</b></button>
+          <button class="empty-card" data-q="observability"><b>Observability</b></button>
+          <button class="empty-card" data-q="zero-trust"><b>Zero Trust</b></button>
         </div>
         <div class="empty-promise">Free · private · no accounts · works on a plane</div>
-        <div class="empty-hint">Tip: press <span class="kbd">Ctrl</span> <span class="kbd">K</span> for every command</div>
+        <div class="empty-hint">Tip: press <span class="kbd">Ctrl</span> <span class="kbd">K</span> for every command, <span class="kbd">\</span> for focus mode</div>
       </div>
       <div class="loading" id="loading">
         <div class="ring"></div>
@@ -2008,6 +2081,10 @@ Press Ctrl+Enter to generate."></textarea>
 <div id="toasts" role="status" aria-live="polite"></div>
 </div><!-- /app -->
 
+
+<nav class="m-tabs" id="m-tabs" aria-label="Main"><button data-t="home" onclick="mTab('home')"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span>Home</span></button><button data-t="learn" onclick="mTab('learn')"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span>Learn</span></button><button data-t="canvas" class="on" onclick="mTab('canvas')"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>Canvas</span></button><button data-t="export" onclick="mTab('export')"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><span>Export</span></button></nav>
+<div class="m-sheet" id="m-sheet" hidden role="dialog" aria-label="Export"><div class="m-sheet-in" id="m-sheet-in"></div></div>
+<div class="fdock" id="fdock" role="toolbar" aria-label="Focus dock" hidden><button onclick="fdSelect()"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>Select</span></button><button onclick="openAdd()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Add node</span></button><button onclick="fdConnect()"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span>Connect</span></button><button onclick="fdAnalyze()"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>Analyze</span></button><button onclick="openCases()"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span>Learn</span></button><button onclick="openCmdk()"><span>Ctrl K</span></button><button onclick="toggleFocus()" aria-label="Exit focus mode"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span>Exit</span></button></div>
 <div id="print-sheet" aria-hidden="true"></div>
 <div id="print-wm" aria-hidden="true"></div>
 <noscript><p style="padding:2rem;font-family:sans-serif">ArchLab needs JavaScript to draw diagrams.</p></noscript>
@@ -5915,7 +5992,7 @@ toggleExpandMode = function () { if (!expandModeActive) exitModes('expand'); _to
 //  self-contained copies. No third-party requests are ever made by this file.
 // ═══════════════════════════════════════════════════════════════════
 const OFFLINE_ONLY = false;
-const APP_VERSION = "2e9d4c2721";
+const APP_VERSION = "3e6f492286";
 let swWaiting = null;
 
 function setChip(cls, text, title) {
@@ -11426,6 +11503,97 @@ function csHeroRotate() { const b = $('#cs-hero b'); if (!b || prefersReduced())
   window.addEventListener('hashchange', () => { if (/^#case=/.test(location.hash)) csFromHash(); });
   window.addEventListener('load', () => { csLibCount(); csHeroRotate(); setTimeout(() => { try { csFromHash(); } catch (e) { } }, 700); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { const ov = $('#cs-cmp'); if (ov && ov.classList.contains('open')) csCompareClose(); } });
+}
+
+// v3.6 — home, top bar, learning path, focus dock, case timeline, node card, mobile tabs
+// ── A: home ──
+function hmDraw(ev) {
+  ev && ev.preventDefault(); const v = ($('#hm-in').value || '').trim(), er = $('#hm-err'); er.textContent = '';
+  if (!v) { er.textContent = 'Describe your system first, or pick a card below.'; $('#hm-in').focus(); return false; }
+  $('#prompt').value = v; generate(); return false;
+}
+const CS_LAST = 'archlab_last_case';
+function hmContinue() {
+  const box = $('#hm-cont'); if (!box) return; const items = [];
+  try { const l = JSON.parse(localStorage.getItem(CS_LAST) || 'null'), c = l && csById(l.id); if (c) { const pc = csPct(c); items.push(`<button onclick="csStart('${c.id}',${l.k || 0})"><b>${escX(c.title)}</b><em>step ${(l.k || 0) + 1} of ${c.steps.length}${pc ? ' · ' + pc + '%' : ''}</em></button>`); } } catch (e) { }
+  try { const a = JSON.parse(localStorage.getItem('archlab_autosave') || 'null'); if (a && a.d && a.d.nodes && a.d.nodes.length) items.push(`<button onclick="hmOpenLast()"><b>${escX(a.t || 'Last diagram')}</b><em>${a.d.nodes.length} components</em></button>`); } catch (e) { }
+  box.hidden = !items.length; box.innerHTML = items.length ? `<small>CONTINUE</small><div class="hm-cont-row">${items.join('')}</div>` : '';
+}
+function hmOpenLast() { try { const a = JSON.parse(localStorage.getItem('archlab_autosave')); loadDiagramObject({ diagram: a.d, title: a.t, platform: a.p }, 'RESTORED'); } catch (e) { toast('Could not open it', 'warn'); } }
+csHeroRotate = function () { };
+
+// ── B: top bar ──
+function lensCollapse(on) { const b = $('#lensbar'); if (!b) return; b.classList.toggle('lens-collapsed', on); const m = $('#lens-more'); if (m) { m.textContent = on ? 'Lens ▾' : 'Lens ▴'; m.setAttribute('aria-expanded', String(!on)); } }
+function lensInit() { const o = $('#lensbar .lens-opts'); if (!o || $('#lens-more')) return; const b = document.createElement('button'); b.className = 'lens-more'; b.id = 'lens-more'; b.type = 'button'; b.setAttribute('aria-label', 'Choose lens'); b.onclick = () => lensCollapse(!$('#lensbar').classList.contains('lens-collapsed')); o.appendChild(b); lensCollapse(true); }
+
+// ── D: focus mode ──
+function toggleFocus(force) {
+  const on = force != null ? force : !document.body.classList.contains('focus-on');
+  if (on && !currentData) { toast('Draw or open something first', 'info'); return; }
+  document.body.classList.toggle('focus-on', on); $('#fdock').hidden = !on; try { window.dispatchEvent(new Event('resize')); } catch (e) { }
+  if (on) toast('Focus mode — press \\ or Exit to come back', 'info');
+}
+function fdSelect() { if (editMode) setEditMode(false); toast('Click a component for details', 'info'); }
+function fdConnect() { if (!editMode) setEditMode(true); if (selection && selection.type === 'node') startConnect(selection.id); else toast('Select a component first, then Connect', 'info'); }
+function fdAnalyze() { const b = $('.tmenu .tmenu-btn:not(.tb-primary)'); openCmdk(); const i = $('#cmdk-input'); if (i) { i.value = 'analy'; i.dispatchEvent(new Event('input')); } }
+
+// ── E: case timeline segments ──
+function csSegs() {
+  const c = CS.c, bar = $('#csbar'); if (!c || !bar) return; const sc = $('.cs-scale', bar); if (!sc) return; $('.cs-seg', sc) && $('.cs-seg', sc).remove();
+  const d = document.createElement('div'); d.className = 'cs-seg'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Steps');
+  d.innerHTML = c.steps.map((s, i) => `<button type="button" class="${i < CS.k ? 'done' : i === CS.k ? 'cur' : ''}" onclick="csShow(${i})" aria-label="Step ${i + 1}: ${escX(s.t)}" aria-current="${i === CS.k ? 'step' : 'false'}" title="${i + 1}. ${escX(s.t)}"></button>`).join('');
+  const r = $('input[type=range]', sc); r ? sc.insertBefore(d, r) : sc.appendChild(d);
+}
+
+// ── F: node card ──
+function ncOverview(n) {
+  const A = analysisCtx(), C = A.C[n.id] || {}; let load = null; try { const M = loadModel(loadEffRps(), false, A); load = M.rows.find(r => r.id === n.id); } catch (e) { }
+  const sim = (() => { try { const r = simEval(new Set([n.id]), A), tot = currentData.nodes.length, bad = Object.values(r.st).filter(x => x === 'dead' || x === 'down').length; return { bad, tot, avail: r.avail, red: !!C.redundant }; } catch (e) { return null; } })();
+  const fill = load && load.cap < 1e11 ? load.load / (load.cap * (load.rep || 1)) : null, col = fill == null ? '#8892b0' : fill > 1 ? '#f87171' : fill > .7 ? '#fbbf24' : '#2dd4a0';
+  const m = load && fill != null ? `<div class="nc-m"><div><small>Load</small><b>${fmtN(load.load)}/s</b></div><div><small>Capacity</small><b>${fmtN(load.cap * (load.rep || 1))}/s</b></div><div><small>Fill</small><b style="color:${col}">${Math.round(fill * 100)}%</b></div></div><div class="nc-bar"><i style="width:${Math.min(100, Math.round(fill * 100))}%;background:${col}"></i></div>` : `<p class="nc-b" style="border-color:transparent;padding:0;margin-top:8px"><small>Not capacity-modelled (set a capacity in the editor, or use the Load simulation).</small></p>`;
+  const why = n.why || ({ edge: 'Sits at the edge: terminates traffic and absorbs load before it reaches your services.', compute: 'Runs application logic.', data: 'Stores state, so its loss or corruption is the costly kind.', obs: 'Observability: tells you when things are wrong.', security: 'Controls who may reach what.' }[C.tier] || 'A component in this design.');
+  const fails = sim ? (sim.red ? `Marked redundant: peers carry on, degraded. ${sim.bad ? sim.bad + ' downstream component' + (sim.bad > 1 ? 's' : '') + ' still affected.' : ''}` : sim.bad ? `${sim.bad} of ${sim.tot} components lose service. User-facing availability drops to ${sim.avail}%.` : 'Nothing else loses service.') : '';
+  return { html: `<h4><span>${escX(String(n.label).split('\n')[0])}</span><button class="nc-x" onclick="ncClose()" aria-label="Close">✕</button></h4><small>${escX(C.tier || 'service')}${n.stateful || C.stateful ? ' · stateful' : ''} · ${n.replicas || 1} ${(n.replicas || 1) > 1 ? 'replicas' : 'instance'}</small>${m}
+  <div class="nc-b"><em>WHY IT EXISTS</em><p>${escX(why)}</p></div><div class="nc-b" style="border-color:${sim && !sim.red && sim.bad ? '#f87171' : 'var(--border2)'}"><em>IF IT FAILS</em><p>${escX(fails)}</p></div>
+  <div class="nc-act"><button onclick="ncReplica('${n.id}')">Add replica</button><button onclick="ncBlast('${n.id}')">Blast radius</button><button onclick="ncEdit('${n.id}')">Edit</button></div>`, fill };
+}
+function ncOpen(id) { const n = nodeById(id); if (!n) return; let b = $('#nodecard'); if (!b) { b = document.createElement('div'); b.id = 'nodecard'; b.className = 'nodecard'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Component details'); $('#view-diagram').appendChild(b); } b.dataset.id = id; b.innerHTML = ncOverview(n).html; b.hidden = false; selection = { type: 'node', id }; try { paintSelection(); } catch (e) { } }
+function ncClose() { const b = $('#nodecard'); if (b) b.hidden = true; selection = null; try { paintSelection(); } catch (e) { } }
+function ncReplica(id) { const n = nodeById(id); if (!n) return; commit(); n.replicas = Math.min(1000, (n.replicas || 1) + 1); n.redundant = true; rerender(); ncOpen(id); toast('Replica added', 'ok'); }
+function ncBlast(id) { ncClose(); try { if (!blastModeActive) toggleBlastMode(); showBlastRadius(id); } catch (e) { } }
+function ncEdit(id) { ncClose(); setEditMode(true); select({ type: 'node', id }); }
+function ncBusy() { try { return CS.on || blastModeActive || expandModeActive || simActive || (V33.chaos && V33.chaos.on) || (V33.kb && V33.kb.on) || document.body.classList.contains('modal-open') || document.querySelector('.modal.open'); } catch (e) { return false; } }
+function ncInit() { $('#diag-out').addEventListener('click', e => { if (editMode || ncBusy()) return; const el = e.target.closest && e.target.closest('.node'); if (!el) { if ($('#nodecard') && !$('#nodecard').hidden && !(e.target.closest && e.target.closest('#nodecard'))) ncClose(); return; } ncOpen(el.dataset.id); }); }
+
+// ── G: mobile tabs ──
+const mMQ = window.matchMedia('(max-width:768px)');
+function mTab(t) {
+  $$('#m-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('#m-sheet').hidden = true;
+  if (t === 'learn') { openCases(); return; } if (t === 'export') { mExport(); return; }
+  const sb = $('.sidebar'), tg = $('#mobile-toggle'); if (sb) { const open = t === 'home'; sb.classList.toggle('mobile-open', open); if (tg) tg.textContent = open ? '✕' : '☰'; } window.scrollTo(0, 0);
+}
+function mExport() { const items = $$('.tmenu.right .tmenu-pop .tmenu-item'), s = $('#m-sheet'), inn = $('#m-sheet-in'); if (!currentData) { toast('Nothing to export yet', 'info'); return; } inn.innerHTML = ''; items.forEach(it => { if (it.disabled) return; const b = document.createElement('button'); b.innerHTML = it.innerHTML.replace(/<span class="kbd">.*?<\/span>/g, ''); b.onclick = () => { s.hidden = true; it.click(); }; inn.appendChild(b); }); s.hidden = false; s.onclick = e => { if (e.target === s) s.hidden = true; }; }
+
+{
+  const _show = csShow; csShow = function () { const r = _show.apply(this, arguments); try { csSegs(); if (CS.c) localStorage.setItem(CS_LAST, JSON.stringify({ id: CS.c.id, k: CS.k, t: Date.now() })); } catch (e) { } return r; };
+  const _bar = csBar; csBar = function () { const r = _bar.apply(this, arguments); try { csSegs(); } catch (e) { } return r; };
+  const _start = csStart; csStart = function () { const r = _start.apply(this, arguments); try { if (window.innerWidth >= 1100 && CS.on && !CS.flaw && !CS.cmp_open) setTimeout(() => { if (CS.on && !$('#sidepanel.open')) { csPanel('step'); setTimeout(() => { try { zoomFit(); } catch (e) { } }, 350); } }, 450); } catch (e) { } return r; };
+  const _lib = csLibRender; csLibRender = function () {
+    _lib.apply(this, arguments); const ov = $('#cs-lib'), F = CS.filt; if (!ov || F.q || F.tag || F.lvl) return; const grid = $('.cs-grid', ov); if (!grid) return;
+    const P = csProg(), started = CASES.filter(c => P[c.id]).length; let lastC = null, lastK = 0; try { const l = JSON.parse(localStorage.getItem(CS_LAST) || 'null'); if (l && csById(l.id) && csPct(csById(l.id)) < 90) { lastC = csById(l.id); lastK = l.k || 0; } } catch (e) { }
+    const cards = {}; $$('.cs-card', grid).forEach(el => { const m = /csStart\('([a-z0-9]+)'/.exec(el.getAttribute('onclick') || ''); if (m) cards[m[1]] = el; });
+    const LANES = [['1 · FOUNDATIONS', ['urlshort', 'ratelimit', 'notify', 'typeahead', 'kvstore', 'cicd', 'crawler', 'logs', 'metrics', 'identity']], ['2 · REAL-TIME AND SCALE', ['whatsapp', 'uber', 'instagram', 'twitter', 'youtube', 'netflix', 'maps', 'food', 'bms', 'dropbox', 'videocall', 'livestream']], ['3 · HARD PROBLEMS', ['ticketmaster', 'irctc', 'darshan', 'upi', 'flashsale', 'saas', 'gdocs', 'leader', 'matching', 'ads', 'recsys', 'llmchat']]];
+    const path = document.createElement('div'); path.className = 'cs-path';
+    LANES.forEach(([name, ids], li) => { const lane = document.createElement('div'); lane.className = 'cs-lane'; const n = ids.map(csById).filter(Boolean), dn = n.filter(c => csPct(c, P[c.id]) >= 90).length; lane.innerHTML = `<h3>${name}<em>${dn}/${n.length}</em></h3>`; if (li === 2 && started < 2) { const t = document.createElement('div'); t.className = 'cs-soft-note'; t.textContent = 'Best after two other cases — still open to everyone.'; lane.appendChild(t); } n.forEach(c => { const el = cards[c.id]; if (el) { if (li === 2 && started < 2) el.classList.add('soft'); lane.appendChild(el); } }); path.appendChild(lane); });
+    grid.replaceWith(path);
+    if (lastC) { const pc = csPct(lastC), r = document.createElement('button'); r.className = 'cs-resume'; r.setAttribute('onclick', `csStart('${lastC.id}',${lastK})`); r.innerHTML = `<span class="cs-ring" style="--p:${pc}"><i>${pc}</i></span><span><b>Continue ${escX(lastC.title)}, step ${lastK + 1}: ${escX(lastC.steps[lastK].t)}</b><span>${lastC.steps.length - lastK - 1} steps to go · pick up where you stopped</span></span><span class="go">Resume</span>`; path.before(r); }
+  };
+  const _cnt = csLibCount; csLibCount = function () { _cnt.apply(this, arguments); const mi = $('#cs-hero-s'); if (mi) mi.textContent = CASES.length + ' case studies, built step by step'; };
+  const _sl = setLens; setLens = function () { const r = _sl.apply(this, arguments); lensCollapse(true); return r; };
+  const _gc = getCommands; getCommands = function () { return _gc.apply(this, arguments).concat([{ cat: 'View', label: 'Toggle focus mode', run: () => toggleFocus(), need: false }]); };
+  const _ca = clearCanvas; clearCanvas = function () { const r = _ca.apply(this, arguments); try { hmContinue(); } catch (e) { } return r; };
+  document.addEventListener('keydown', e => { if (e.key === '\\' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') && !(e.target && e.target.isContentEditable)) { e.preventDefault(); toggleFocus(); } else if (e.key === 'Escape' && document.body.classList.contains('focus-on') && !document.querySelector('.modal.open') && !$('#cs-lib.open')) toggleFocus(false); });
+  window.addEventListener('load', () => { lensInit(); hmContinue(); ncInit(); if (mMQ.matches) mTab('canvas'); const o = new MutationObserver(() => { const b = $('#btn-focus'), e = $('#btn-edit'); if (b && e) b.disabled = e.disabled; lensInit(); }); const e = $('#btn-edit'); if (e) o.observe(e, { attributes: true, attributeFilter: ['disabled'] }); const b = $('#btn-focus'); if (b && e) b.disabled = e.disabled; });
 }
 
 </script>

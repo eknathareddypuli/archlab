@@ -102,7 +102,16 @@ Vanilla HTML / CSS / JS, inline SVG. No framework, no bundler, no runtime depend
 
 ## Changelog
 
-### v3.5 (current)
+### v3.6 (current)
+- **Home screen** — one prompt, three intents (Learn, Template, Import), Continue card for your last diagram, five starter chips.
+- **Simpler top bar** — Export is primary, Lens collapses to the active lens, "Learn" shows progress.
+- **Learning path** — case library in lanes, with a Resume card for your last case.
+- **Focus mode** — `\` hides chrome; floating dock (Select, Add, Connect, Analyze, Learn, Ctrl K, Exit).
+- **Case player** — segmented step timeline; panel docks beside the diagram instead of covering it.
+- **Node card** — click a node for load, capacity, replicas, availability, and quick actions.
+- **Mobile** — bottom tabs (Home, Canvas, Learn, Export); Home opens the tools sheet.
+
+### v3.5
 - **14 more case studies** (34 total) — key-value store, leader election / locks, collaborative editing, matching engine, metrics, logs, video calls, live streaming, flash sale, multi-tenant SaaS, CI/CD, ad serving, recommendations, identity / KYC.
 - **Spot the flaw**, **Compare**, **API / Data model / Why-not** tab, **Regions & latency** tab, **Sources** tab, deep links (`#case=<id>&step=<n>`), top-bar **Case studies** button with progress count, and a hero card on the empty canvas.
 - Every comparison export remains watermarked; mini-diagrams in Compare carry the ArchLab stamp.
