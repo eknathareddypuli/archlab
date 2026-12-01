@@ -102,7 +102,13 @@ Vanilla HTML / CSS / JS, inline SVG. No framework, no bundler, no runtime depend
 
 ## Changelog
 
-### v3.8
+### v3.9
+- **10 new case studies (44 total):** job scheduler, object store, payment gateway and ledger, Kafka-style log, multi-region active-active and DR, internal developer platform, feature flags and A/B, leaderboard, email delivery, config and service discovery. Each has steps, drills, quiz, replay, API, data model, why-not, sources, spot-the-flaw.
+- **8 more internals lessons (16):** B-tree, Kafka log, TCP/TLS cost, connection pooling, CDN hit/miss, MVCC, replication lag, cache stampede.
+- **Practice hub:** failure drills (answers computed from the diagram engine), estimation drills, trade-off cards, printable cheat sheets (latency, CAP/PACELC, HTTP, database picker).
+- **About and limits** (illustrative figures, simulated results, simplified cases, interview use, privacy and data, exports, legal and trust), first-use notice, "Illustrative"/"Simulated" tags, disclaimers in the review report, local data backup file.
+
+## v3.8
 - Header: visible "Search or run a command" bar, **⋯** menu (Privacy, study plan, lessons, calculator); platform picker collapsed to a dropdown.
 - Home: proof strip; returning-user dashboard (mastered, lessons, review due, streak, today's pick).
 - Bottom status bar: components/links, holds-to req/s, single points of failure; **Layers** panel; **Comments** pins (stored locally, never exported); **Review** report (grade, pillars, findings; copy markdown, HTML, PDF).
