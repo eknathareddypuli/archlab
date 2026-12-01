@@ -47,8 +47,9 @@ Describe an architecture (or pick a template) and get an editable, animated diag
 - 12 architecture patterns with *use when / breaks when* notes, first-run tour, clickable lens counts, flow particles, inspector tabs, pinch / long-press on touch, print options (A3/A4/Letter/Tabloid, title block, legend), command-palette recents.
 - **Local AI (optional)** — choose *Local model (Ollama)* in the AI box. Only `http://localhost:11434` / `127.0.0.1:11434` is allowed; start Ollama with `OLLAMA_ORIGINS` set to this site's origin.
 
-**Case studies (v3.4)** — *Explore → Case studies*
-- **20 system-design walkthroughs**, each built up from a single server in 5–6 stages with a scale label (“1 K users” → “1 B users”), animated flow, and an explanation of why each component arrives: URL shortener, rate limiter, notifications, WhatsApp, Uber, Netflix, Instagram, YouTube, Google Maps, Ticketmaster, Dropbox, food delivery, BookMyShow, train ticket booking (IRCTC-style), temple darshan ticketing, UPI-style payments, Twitter timeline, search autocomplete, web crawler, LLM chat.
+**Case studies (v3.4, extended in v3.5)** — top-bar **Case studies** button, the hero card on the empty canvas, *Explore → Case studies*, or a link like `#case=uber&step=3`
+- **34 system-design walkthroughs**, each built up from a single server in 5–6 stages with a scale label (“1 K users” → “1 B users”), animated flow, and an explanation of why each component arrives: URL shortener, rate limiter, notifications, WhatsApp, Uber, Netflix, Instagram, YouTube, Google Maps, Ticketmaster, Dropbox, food delivery, BookMyShow, train ticket booking (IRCTC-style), temple darshan ticketing, UPI-style payments, Twitter timeline, search autocomplete, web crawler, LLM chat — plus (v3.5) key-value store, leader election / locks, Google-Docs-style collaborative editing, stock matching engine, metrics monitoring, log aggregation, video conferencing, live streaming, e-commerce flash sale, multi-tenant SaaS, CI/CD platform, ad serving / RTB, recommendation system, digital identity / KYC.
+- **v3.5 additions**: **Spot the flaw** (the final design is altered to hide one mistake; read the symptom, click the culprit), **Compare** (two final architectures side by side with a metrics table and shared/unique patterns; exports a watermarked .md), **Design** tab (API sketch, data model, “Why not X?” cards), **Regions** tab (choose deployment regions, see per-city read/write latency against the case’s budget — a distance-based teaching model, not a measurement), **Sources** tab (reading list: titles, publishers and years only, no links — verify before citing), **Share this step** deep links, and a progress badge on the top-bar button.
 - Every stage adds components with a spring-in highlight and shows how much traffic it holds (computed by the Load simulation model, not hand-typed). Scrub, step, or press Auto.
 - **What breaks at 10×** opens the load view at ten times the stage’s traffic. **Predict** asks you to click the component that saturates first, then reveals the answer.
 - **Decision cards**, **request replay** (a dot travels the real edges with a caption per hop), **estimation drills**, a **quiz**, **interview mode** (pick the components for your design from a mixed list; scored on precision and recall), progress tracking, a simple review schedule, and a watermarked **scorecard** PNG.
@@ -101,7 +102,12 @@ Vanilla HTML / CSS / JS, inline SVG. No framework, no bundler, no runtime depend
 
 ## Changelog
 
-### v3.4 (current)
+### v3.5 (current)
+- **14 more case studies** (34 total) — key-value store, leader election / locks, collaborative editing, matching engine, metrics, logs, video calls, live streaming, flash sale, multi-tenant SaaS, CI/CD, ad serving, recommendations, identity / KYC.
+- **Spot the flaw**, **Compare**, **API / Data model / Why-not** tab, **Regions & latency** tab, **Sources** tab, deep links (`#case=<id>&step=<n>`), top-bar **Case studies** button with progress count, and a hero card on the empty canvas.
+- Every comparison export remains watermarked; mini-diagrams in Compare carry the ArchLab stamp.
+
+### v3.4
 - **Case studies** — 20 staged system-design walkthroughs with animated build-up, 10× load view, predict game, decision cards, request replay, estimation drills, quiz, interview mode, progress and scorecard, fork-to-editor, design-doc / GIF / animated-SVG export (all watermarked).
 - Nodes accept `replicas` (fixed instance count) alongside `capacity` and `sla`; Load simulation honours it.
 - Fixed: node-role detection no longer treats labels such as “Alpha” or “Charlie” as redundant clusters.

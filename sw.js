@@ -1,5 +1,5 @@
-/* ArchLab service worker — cache-first, same-origin only. Version c9b6253b60 */
-const CACHE = 'archlab-c9b6253b60';
+/* ArchLab service worker — cache-first, same-origin only. Version 2e9d4c2721 */
+const CACHE = 'archlab-2e9d4c2721';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'badge.svg', 'og-image.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(new Request(a, { cache: 'reload' })).catch(() => {})))));
