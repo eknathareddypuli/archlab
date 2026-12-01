@@ -1680,6 +1680,80 @@ body.focus-on .lensbar{display:none}body.focus-on .csbar{bottom:78px}
 .tbarbtn{flex-shrink:0;white-space:nowrap}
 .toolbar-title{min-width:0;flex:1 1 60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* ===== v3.8 ===== */
+.hdr-search{display:flex;align-items:center;gap:10px;min-width:220px;justify-content:space-between;padding:0 10px}
+.hdr-search .hs-t{font-size:12px;opacity:.7}
+.hdr-search svg{display:none}
+.hdr-more{background:none;border:1px solid var(--border,#2a2d36);color:inherit;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:18px;line-height:1}
+.hdr-menu{position:absolute;right:12px;top:48px;z-index:90;background:var(--bg-2,#15171c);border:1px solid var(--border,#2a2d36);border-radius:10px;padding:6px;min-width:200px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.hdr-menu[hidden]{display:none}
+.hdr-menu button,.hdr-menu a{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:8px 10px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+.hdr-menu button:hover,.hdr-menu a:hover{background:rgba(127,127,127,.15)}
+#mode-badge{display:none!important}
+.plat-fold .platforms{display:none}
+.plat-fold.plat-open .platforms{display:grid}
+.plat-cur{display:flex;align-items:center;gap:8px;width:100%;background:none;border:1px solid var(--border,#2a2d36);color:inherit;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;font-size:13px;margin-bottom:6px}
+.plat-cur span{opacity:.6}.plat-cur b{flex:1;text-align:left}
+.hm-dash{display:grid;gap:10px;margin:16px auto;max-width:640px}
+.hm-dash[hidden]{display:none}
+.hd-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hd-tiles>div{border:1px solid var(--border,#2a2d36);border-radius:10px;padding:10px 12px;text-align:left}
+.hd-tiles small{display:block;font-size:11px;opacity:.65}
+.hd-tiles b{font-size:22px;font-weight:600}.hd-tiles b i{font-size:13px;opacity:.5;font-style:normal}.hd-tiles b.w{color:#fbbf24}
+.hd-pick{text-align:left;border:1px solid var(--accent,#2dd4a0);background:rgba(45,212,160,.08);color:inherit;border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;display:grid;gap:2px}
+.hd-pick span{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em}.hd-pick em{font-size:12px;opacity:.7;font-style:normal}
+.hm-proof{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-top:18px;font-size:12px;opacity:.7}
+.hm-proof b{font-weight:600}
+.v8-status{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:16px;align-items:center;padding:5px 14px;font-size:12px;background:var(--bg-2,#15171c);border-top:1px solid var(--border,#2a2d36);white-space:nowrap;overflow:hidden}
+.v8-status[hidden]{display:none}
+.v8-status .sp{flex:1}.v8-status .hint{opacity:.5}
+.v8-status .w{color:#fbbf24}.v8-status .r{color:#f87171}.v8-status .g{color:#2dd4a0}
+.v8-status button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;opacity:.8;padding:0 2px}
+.v8-status button.on{color:var(--accent,#2dd4a0);opacity:1}
+.v8-layers,.v8-cm{position:fixed;right:12px;bottom:40px;width:260px;max-height:50vh;overflow:auto;z-index:60;background:var(--bg-2,#15171c);border:1px solid var(--border,#2a2d36);border-radius:10px;padding:8px}
+.v8-layers[hidden],.v8-cm[hidden]{display:none}
+.ly-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ly-g{font-size:11px;opacity:.55;text-transform:uppercase;letter-spacing:.08em;margin:8px 0 2px}
+.ly-n{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:13px;padding:5px 8px;border-radius:6px;cursor:pointer}
+.ly-n:hover{background:rgba(127,127,127,.15)}
+.node.ly-on{filter:drop-shadow(0 0 8px #2dd4a0)}
+.cm-i{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--border,#2a2d36);color:inherit;font:inherit;font-size:12px;padding:8px 2px;cursor:pointer}
+.cm-i i{background:#E24B4A;color:#fff;border-radius:50%;width:18px;height:18px;flex:none;text-align:center;font-style:normal;font-size:11px;line-height:18px}
+.cm-i b{display:block}.cm-p{font-size:12px;opacity:.7}.cm-ed textarea{width:100%;margin:6px 0;background:transparent;color:inherit;border:1px solid var(--border,#2a2d36);border-radius:6px;padding:6px;font:inherit;font-size:12px}
+body.cm-on #diag-out .node{cursor:crosshair}
+.rr-top{display:flex;justify-content:space-between;gap:16px}.rr-k{font-size:11px;letter-spacing:.14em;opacity:.6}.rr-t{font:24px Georgia,serif}.rr-s{font-size:12px;opacity:.7}
+.rr-g{width:72px;height:72px;border:6px solid;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.rr-g b{font-size:24px}.rr-g span{font-size:10px}
+.rr-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}.rr-bars div div{display:flex;justify-content:space-between;font-size:12px}.rr-bars i{display:block;height:5px;background:rgba(127,127,127,.25);border-radius:3px}.rr-bars u{display:block;height:5px;border-radius:3px}
+.rr-i{display:flex;gap:12px;border-top:1px solid var(--border,#2a2d36);padding:10px 0}.rr-i p{margin:2px 0;font-size:13px;opacity:.8}.rr-i .fx{color:#2dd4a0;opacity:1}
+.rr-sev{font-size:11px;border-radius:6px;padding:2px 8px;background:rgba(127,127,127,.25);height:fit-content;flex:none}.rr-sev.critical,.rr-sev.high{background:#f8717133;color:#f87171}.rr-sev.medium{background:#fbbf2433;color:#fbbf24}
+.rr-w{margin-top:14px;font-size:12px;opacity:.5}
+#rr-print{display:none}
+@media print{body.rr-printing>*:not(#rr-print){display:none!important}body.rr-printing #rr-print{display:block!important;color:#000;background:#fff;padding:24px}}
+.ex-wrap{display:grid;grid-template-columns:1fr 200px;gap:16px}.ex-pre{border:1px solid var(--border,#2a2d36);border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;min-height:220px;background:rgba(127,127,127,.08)}.ex-pre img{max-width:100%;max-height:50vh}
+.ex-k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin:6px 0 4px}.ex-fm{display:grid;gap:6px}.ex-fm button{background:none;border:1px solid var(--border,#2a2d36);color:inherit;border-radius:8px;padding:8px;cursor:pointer;font:inherit}.ex-fm button:hover{border-color:var(--accent,#2dd4a0)}.ex-i,.ex-n{font-size:12px;opacity:.65;margin-top:10px}
+@media(max-width:640px){.ex-wrap{grid-template-columns:1fr}}
+.sw-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.sw-c{border:1px solid var(--border,#2a2d36);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:12px}.sw-c.cur{border-color:var(--accent,#2dd4a0)}
+.sw-h{display:flex;justify-content:space-between;gap:6px;font-size:13px}.sw-h em{font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;background:rgba(127,127,127,.2);height:fit-content}.sw-h em.up{color:#2dd4a0}.sw-h em.dn{color:#f87171}
+.sw-big{font-size:24px;font-weight:600}.sw-big small{font-size:12px;opacity:.6;font-weight:400}.sw-bar{height:4px;background:rgba(127,127,127,.25);border-radius:2px}.sw-bar u{display:block;height:4px;background:var(--accent,#2dd4a0);border-radius:2px}
+.sw-c dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}.sw-c dt{opacity:.6}.sw-c dd{margin:0}.sw-g{margin:0}.sw-w{margin:0;opacity:.65}.sw-same{font-size:12px;opacity:.8}
+.diy-tm{font:12px monospace;opacity:.8}.diy-tm.late{color:#f87171}
+.diy-lv{display:flex;align-items:center;gap:8px}.diy-lv i{flex:1;height:5px;background:rgba(127,127,127,.25);border-radius:3px}.diy-lv u{display:block;height:5px;border-radius:3px}
+.diy-tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.diy-tags i{font-style:normal;font-size:11px;padding:2px 7px;border-radius:10px;border:1px solid var(--border,#2a2d36)}.diy-tags i.ok{color:#2dd4a0;border-color:#2dd4a0}
+body.present .header,body.present .sidebar,body.present .toolbar,body.present #ctxbar,body.present #lensbar,body.present .v8-status,body.present .cs-side,body.present #m-tabs{display:none!important}
+.pres{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;align-items:center;gap:20px;padding:14px 22px;background:rgba(10,11,14,.92);color:#fff}.pres[hidden]{display:none}
+.pr-c{flex:1}.pr-t{font:600 18px system-ui}.pr-s{font-size:13px;opacity:.75}.pr-d{display:flex;gap:4px}.pr-d i{width:18px;height:4px;border-radius:2px;background:#555}.pr-d i.d{background:#2dd4a0}.pr-d i.on{background:#fff}
+.pr-n button{background:none;border:1px solid #666;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;margin-left:6px}.pr-n button:disabled{opacity:.3}
+.cs-step3{display:flex;align-items:center;gap:8px;margin:12px 0}.cs-step3>div{display:flex;align-items:center;gap:8px;font-size:12px}.cs-step3 span{width:22px;height:22px;border-radius:50%;border:1px solid var(--border,#2a2d36);display:flex;align-items:center;justify-content:center;font-size:11px}
+.cs-step3 .done span{background:#2dd4a0;color:#000;border-color:#2dd4a0}.cs-step3 .cur span{border-color:var(--accent,#2dd4a0)}.cs-step3 em{opacity:.6;font-style:normal}.cs-step3 u{flex:1;height:1px;background:var(--border,#2a2d36);min-width:12px}
+.m-today{position:fixed;inset:0 0 56px 0;z-index:70;background:var(--bg,#0e0f13);overflow:auto;padding:16px}.m-today[hidden]{display:none}
+.mt-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.mt-h b{font:600 24px Georgia,serif}.mt-h span{font-size:12px;opacity:.7}
+.mt-pick{display:block;width:100%;text-align:left;border:1px solid var(--accent,#2dd4a0);background:rgba(45,212,160,.08);color:inherit;border-radius:12px;padding:14px;font:inherit;cursor:pointer}.mt-pick small{display:block;font-size:11px;opacity:.7}.mt-pick em{font-style:normal;font-size:12px;opacity:.7}
+.mt-k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.55;margin:16px 0 6px}
+.mt-row{display:flex;justify-content:space-between;width:100%;background:none;border:1px solid var(--border,#2a2d36);color:inherit;border-radius:10px;padding:12px;margin-bottom:6px;font:inherit;cursor:pointer;text-align:left}.mt-row small{opacity:.6}
+@media(max-width:768px){.v8-status{display:none!important}.hdr-search{min-width:0}.hdr-search .hs-t,.hdr-search .kbd{display:none}.hdr-search::after{content:"Search"}}
+.mt-pick b,.mt-pick em,.hd-pick b,.hd-pick em{display:block}.hm-proof{opacity:.85}.ly-n,.cm-i,.v8-status button{font-size:13px}.ly-h b{font-size:13px}
+
 [data-theme="light"] header { background: rgba(255,255,255,.92); }
 .lens-opt { display:inline-flex; align-items:center; gap:5px; }
 .lens-opt .ico { width:13px; height:13px; }
@@ -6075,7 +6149,7 @@ toggleExpandMode = function () { if (!expandModeActive) exitModes('expand'); _to
 //  self-contained copies. No third-party requests are ever made by this file.
 // ═══════════════════════════════════════════════════════════════════
 const OFFLINE_ONLY = false;
-const APP_VERSION = "8ee34b664a";
+const APP_VERSION = "2cfefeb837";
 let swWaiting = null;
 
 function setChip(cls, text, title) {
@@ -11925,6 +11999,200 @@ function v7open(t, id) { closeModal('pl-modal'); if (t === 'case') csStart(id); 
   window.addEventListener('load', () => { v7applySize(); const ex = $('#btn-svg'); if (ex && !$('#btn-mmd')) { const b = document.createElement('button'); b.className = 'tmenu-item needs-dx'; b.id = 'btn-mmd'; b.onclick = mmOpen; b.innerHTML = '<span class="grow">Mermaid code…</span>'; ex.parentNode.insertBefore(b, ex); b.disabled = ex.disabled; new MutationObserver(() => { b.disabled = ex.disabled; }).observe(ex, { attributes: true, attributeFilter: ['disabled'] }); } const bd = $('#btn-iac'); if (bd && !$('#btn-calc')) { const b = document.createElement('button'); b.className = 'tmenu-item'; b.id = 'btn-calc'; b.onclick = calcOpen; b.innerHTML = '<span class="grow">Capacity calculator</span>'; bd.parentNode.insertBefore(b, bd); const il = document.createElement('button'); il.className = 'tmenu-item'; il.id = 'btn-int'; il.onclick = inOpen; il.innerHTML = '<span class="grow">Internals mini-lessons</span>'; bd.parentNode.insertBefore(il, bd); } });
 }
 function v7interview() { const P = csProg(), pool = CASES.filter(c => csPct(c, P[c.id]) < 90 && c.lvl <= 2); const c = (pool.length ? pool : CASES)[Math.floor(Math.random() * (pool.length ? pool.length : CASES.length))]; diyOpen(c.id); }
+
+// v3.8 — shell, home dashboard, status bar, layers, mobile Today, presenter, export preview, review report, comments, swap cards, interview timer
+const V8K = { days: 'archlab_days_v1', cm: 'archlab_comments_v1' };
+const v8$ = (s, r) => (r || document).querySelector(s);
+const v8days = () => v7get(V8K.days, []);
+(function trackDay() { const d = new Date().toISOString().slice(0, 10), a = v8days(); if (a[a.length - 1] !== d) { a.push(d); v7set(V8K.days, a.slice(-120)); } })();
+function v8streak() { const a = new Set(v8days()); let n = 0; const d = new Date(); for (let i = 0; i < 120; i++) { const k = d.toISOString().slice(0, 10); if (a.has(k)) n++; else if (i > 0) break; d.setDate(d.getDate() - 1); } return n; }
+function v8stats() {
+  const P = csProg(), inn = v7get(V7K.inn, {}), now = Date.now();
+  return { mastered: CASES.filter(c => csPct(c, P[c.id]) >= 90).length, started: CASES.filter(c => P[c.id]).length, lessons: INN.filter(l => inn[l.id]).length, due: CASES.filter(c => P[c.id] && (P[c.id].due || 0) <= now && csPct(c, P[c.id]) < 100).length, streak: v8streak() };
+}
+function v8next() { const P = csProg(), inn = v7get(V7K.inn, {}), items = PLAN_ORDER(); const c = items.find(i => csPct(csById(i.id), P[i.id]) < 90); const l = INN.find(x => !inn[x.id]); const startedLessons = Object.keys(inn).length; return (l && c && (CASES.filter(x => csPct(x, P[x.id]) >= 90).length > 2 + startedLessons * 4)) ? { t: 'lesson', id: l.id, title: l.title } : (c || (l ? { t: 'lesson', id: l.id, title: l.title } : null)); }
+
+// ── header: search bar and a "more" menu ──
+function v8Header() {
+  const hr = v8$('.header-right'); if (!hr || v8$('#hdr-more')) return;
+  const cb = v8$('.hdr-icon-btn', hr); if (cb) { cb.classList.add('hdr-search'); cb.innerHTML = '<span class="hs-t">Search or run a command</span><span class="kbd">Ctrl K</span>'; }
+  const b = document.createElement('button'); b.className = 'hdr-more'; b.id = 'hdr-more'; b.type = 'button'; b.setAttribute('aria-label', 'More'); b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); b.textContent = '⋯';
+  const m = document.createElement('div'); m.className = 'hdr-menu'; m.id = 'hdr-menu'; m.hidden = true; m.setAttribute('role', 'menu');
+  m.innerHTML = `<button role="menuitem" onclick="openModal('priv-modal')">Privacy and data</button><button role="menuitem" onclick="v7plan()">Study plan</button><button role="menuitem" onclick="inOpen()">Internals lessons</button><button role="menuitem" onclick="calcOpen()">Capacity calculator</button><a role="menuitem" href="https://eknathalabs.com" target="_blank" rel="noopener">EknathaLabs</a>`;
+  b.onclick = e => { e.stopPropagation(); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); };
+  document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { m.hidden = true; b.focus(); } });
+  const t = v8$('#theme-btn', hr); hr.insertBefore(b, t ? t.nextSibling : null); hr.appendChild(m);
+}
+
+// ── sidebar: platform becomes a compact picker ──
+function v8Platform() {
+  const g = v8$('.sidebar .platforms'); if (!g || v8$('#plat-cur')) return; const sec = g.closest('.sec'); sec.classList.add('plat-fold');
+  const cur = document.createElement('button'); cur.id = 'plat-cur'; cur.type = 'button'; cur.className = 'plat-cur'; cur.setAttribute('aria-expanded', 'false');
+  const upd = () => { const a = v8$('.pbtn.active', g); cur.innerHTML = `<span>Platform</span><b>${a ? escX(a.textContent.trim()) : '—'}</b><i>▾</i>`; };
+  cur.onclick = () => { const o = sec.classList.toggle('plat-open'); cur.setAttribute('aria-expanded', String(o)); };
+  g.parentNode.insertBefore(cur, g); upd();
+  new MutationObserver(() => { upd(); sec.classList.remove('plat-open'); cur.setAttribute('aria-expanded', 'false'); }).observe(g, { subtree: true, attributes: true, attributeFilter: ['class'] });
+}
+
+// ── home: proof strip and returning-user dashboard ──
+function v8Home() {
+  const e = v8$('#empty'); if (!e) return; let d = v8$('#hm-dash');
+  if (!d) { d = document.createElement('div'); d.id = 'hm-dash'; d.className = 'hm-dash'; const f = v8$('#hm-form', e); f ? f.parentNode.insertBefore(d, f) : e.appendChild(d); }
+  const s = v8stats(), has = s.started || s.lessons || s.streak > 1, nx = v8next();
+  d.hidden = !has;
+  d.innerHTML = has ? `<div class="hd-tiles"><div><small>Cases mastered</small><b>${s.mastered}<i>/${CASES.length}</i></b></div><div><small>Lessons</small><b>${s.lessons}<i>/${INN.length}</i></b></div><div><small>Review due</small><b class="${s.due ? 'w' : ''}">${s.due}</b></div><div><small>Day streak</small><b>${s.streak}</b></div></div>${nx ? `<button class="hd-pick" onclick="v7open('${nx.t}','${nx.id}')"><span>Today's pick</span><b>${escX(nx.title)}</b><em>${nx.t === 'lesson' ? 'Internals lesson' : 'Case study'} →</em></button>` : ''}` : '';
+  if (!v8$('#hm-proof', e)) { const p = document.createElement('div'); p.id = 'hm-proof'; p.className = 'hm-proof'; p.innerHTML = `<span><b>${CASES.length}</b> case studies</span><span><b>${INN.length}</b> internals lessons</span><span><b>${Object.keys(TEMPLATES).length}</b> templates</span><span>No account</span><span>Works offline</span>`; e.appendChild(p); }
+}
+
+// ── status bar and layers ──
+function v8Status() {
+  let b = v8$('#v8-status'); if (!b) { b = document.createElement('div'); b.id = 'v8-status'; b.className = 'v8-status'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+  const show = currentData && currentData.nodes && currentData.nodes.length && !CS.on && !window._diyOn && !document.body.classList.contains('present'); b.hidden = !show; if (!show) return;
+  let bp = null, sp = 0, av = null; try { const A = analysisCtx(); bp = loadBreakpoint(false, A); const core = currentData.nodes.filter(n => ['compute', 'data'].includes(A.C[n.id].tier) && !ACTOR_RE.test(String(n.label).trim())).slice(0, 40); core.forEach(n => { const r = simEval(new Set([n.id]), A); if (r.avail < 100) sp++; }); av = simEval(new Set(), A).avail; } catch (e) { }
+  const nn = currentData.nodes.length, ne = (currentData.edges || []).length, cm = Object.keys(v8cm()).length;
+  b.innerHTML = `<span>${nn} components · ${ne} links</span>${bp != null ? `<span class="${bp < 1000 ? 'w' : ''}">Holds to ${bp === Infinity ? '∞' : v7h(bp)} req/s</span>` : ''}<span class="${sp ? 'r' : 'g'}">${sp ? sp + ' single point' + (sp > 1 ? 's' : '') + ' of failure' : 'No single points of failure'}</span><button type="button" onclick="v8LayersToggle()" class="${v8$('#v8-layers') && !v8$('#v8-layers').hidden ? 'on' : ''}">Layers</button><button type="button" onclick="v8CmToggle()" class="${V8.cm ? 'on' : ''}">Comments${cm ? ' ' + cm : ''}</button><button type="button" onclick="rrOpen()">Review</button><span class="sp"></span><span class="hint">Ctrl K commands · \\ focus · E edit</span>`;
+}
+const V8 = { cm: false, t: null };
+const v8soon = () => { clearTimeout(V8.t); V8.t = setTimeout(() => { try { v8Status(); v8LayersFill(); v8Pins(); diyLive(); } catch (e) { } }, 280); };
+function v8LayersToggle() { let p = v8$('#v8-layers'); if (!p) { p = document.createElement('div'); p.id = 'v8-layers'; p.className = 'v8-layers'; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Layers'); p.hidden = true; document.body.appendChild(p); } p.hidden = !p.hidden; v8LayersFill(); v8Status(); }
+function v8LayersFill() {
+  const p = v8$('#v8-layers'); if (!p || p.hidden || !currentData) return; const G = currentData.groups || [], by = {}; (currentData.nodes || []).forEach(n => { (by[n.group || ''] = by[n.group || ''] || []).push(n); });
+  const row = n => `<button class="ly-n" data-id="${escX(n.id)}" onclick="v8LayerPick('${escX(n.id)}')">${escX(String(n.label).split('\n')[0])}</button>`;
+  let h = `<div class="ly-h"><b>Layers</b><button class="nc-x" onclick="v8LayersToggle()" aria-label="Close layers">✕</button></div>`;
+  G.forEach(g => { if (by[g.id]) h += `<div class="ly-g">${escX(g.label || g.id)}</div>${by[g.id].map(row).join('')}`; });
+  if (by['']) h += (G.length ? '<div class="ly-g">Other</div>' : '') + by[''].map(row).join('');
+  p.innerHTML = h;
+}
+function v8LayerPick(id) { try { ncOpen(id); } catch (e) { } const el = v8$(`#diag-out .node[data-id="${id}"]`); if (el) { $$('#diag-out .node.ly-on').forEach(x => x.classList.remove('ly-on')); el.classList.add('ly-on'); try { el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); } catch (e) { } setTimeout(() => el.classList.remove('ly-on'), 1600); } }
+
+// ── comments: pins on nodes ──
+const v8cmAll = () => v7get(V8K.cm, {});
+const v8cm = () => v8cmAll()[currentTitle || ''] || {};
+function v8cmSave(id, text) { const a = v8cmAll(), t = currentTitle || '', m = a[t] || {}; if (text.trim()) m[id] = text.trim(); else delete m[id]; if (Object.keys(m).length) a[t] = m; else delete a[t]; v7set(V8K.cm, a); v8Pins(); v8CmFill(); v8Status(); }
+function v8Pins() {
+  $$('#diag-out .v8pin').forEach(x => x.remove()); const m = v8cm(), ids = Object.keys(m); if (!ids.length) return;
+  ids.forEach((id, i) => { const g = v8$(`#diag-out .node[data-id="${id}"]`); if (!g) return; let bb; try { bb = g.getBBox(); } catch (e) { return; } const p = document.createElementNS('http://www.w3.org/2000/svg', 'g'); p.setAttribute('class', 'v8pin'); p.setAttribute('data-n', i + 1); p.innerHTML = `<circle cx="${bb.x + bb.width}" cy="${bb.y}" r="10" fill="#E24B4A"></circle><text x="${bb.x + bb.width}" y="${bb.y + 4}" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">${i + 1}</text>`; g.appendChild(p); });
+}
+function v8CmToggle() { V8.cm = !V8.cm; document.body.classList.toggle('cm-on', V8.cm); let p = v8$('#v8-cm'); if (!p) { p = document.createElement('div'); p.id = 'v8-cm'; p.className = 'v8-cm'; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Comments'); document.body.appendChild(p); } p.hidden = !V8.cm; if (V8.cm) { V8.sel = null; v8CmFill(); toast('Click a component to comment on it', 'info', 2800); } v8Status(); }
+function v8CmFill() {
+  const p = v8$('#v8-cm'); if (!p || p.hidden) return; const m = v8cm(), ids = Object.keys(m), lab = id => { const n = nodeById(id); return n ? String(n.label).split('\n')[0] : id; };
+  const ed = V8.sel ? `<div class="cm-ed"><b>${escX(lab(V8.sel))}</b><textarea id="cm-t" rows="3" placeholder="What should change here?">${escX(m[V8.sel] || '')}</textarea><div class="nc-act"><button onclick="v8cmSave('${escX(V8.sel)}',document.getElementById('cm-t').value);V8.sel=null;v8CmFill()">Save</button><button onclick="v8cmSave('${escX(V8.sel)}','');V8.sel=null;v8CmFill()">Delete</button></div></div>` : '<p class="cm-p">Click a component on the canvas to add a note.</p>';
+  p.innerHTML = `<div class="ly-h"><b>Comments</b><button class="nc-x" onclick="v8CmToggle()" aria-label="Close comments">✕</button></div>${ed}${ids.map((id, i) => `<button class="cm-i" onclick="V8.sel='${escX(id)}';v8CmFill()"><i>${i + 1}</i><span><b>${escX(lab(id))}</b>${escX(m[id])}</span></button>`).join('')}`;
+}
+
+// ── review report ──
+function rrGrade(s) { return s >= 90 ? 'A' : s >= 80 ? 'B+' : s >= 70 ? 'B' : s >= 60 ? 'C' : s >= 45 ? 'D' : 'E'; }
+function rrData() {
+  const W = waScore(), pill = WA_PILLARS.map(p => [p, W.score[p]]), avg = Math.round(pill.reduce((s, x) => s + x[1], 0) / pill.length), F = detectAnti(), order = { critical: 0, high: 1, medium: 2, low: 3 };
+  const fs = F.slice().sort((a, b) => (order[a.sev] ?? 4) - (order[b.sev] ?? 4)).slice(0, 8); const A = analysisCtx(); let bp = null; try { bp = loadBreakpoint(false, A); } catch (e) { }
+  return { pill, avg, grade: rrGrade(avg), fs, bp, n: currentData.nodes.length, e: (currentData.edges || []).length };
+}
+function rrOpen() {
+  if (!currentData || !currentData.nodes.length) { toast('Draw or open a diagram first', 'warn'); return; }
+  const r = rrData(), col = r.avg >= 75 ? '#2dd4a0' : r.avg >= 55 ? '#fbbf24' : '#f87171', sev = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };
+  v7modal('rr-modal', 'Architecture review', `<div class="rr-top"><div><div class="rr-k">ARCHITECTURE REVIEW</div><div class="rr-t">${escX(currentTitle || 'Diagram')}</div><div class="rr-s">${r.n} components · ${r.e} connections${r.bp != null ? ' · holds to ' + (r.bp === Infinity ? '∞' : v7h(r.bp)) + ' req/s' : ''}</div></div><div class="rr-g" style="border-color:${col}"><b>${r.grade}</b><span>${r.avg}/100</span></div></div>
+  <div class="rr-bars">${r.pill.map(([p, s]) => `<div><div><span>${p}</span><span>${s}</span></div><i><u style="width:${s}%;background:${s >= 75 ? '#2dd4a0' : s >= 55 ? '#fbbf24' : '#f87171'}"></u></i></div>`).join('')}</div>
+  <div class="rr-f">${r.fs.length ? r.fs.map(f => `<div class="rr-i"><span class="rr-sev ${f.sev}">${sev[f.sev] || f.sev}</span><div><b>${escX(f.title)}</b><p>${escX(f.why || '')}</p>${f.fix ? `<p class="fx">Fix: ${escX(f.fix)}</p>` : ''}</div></div>`).join('') : '<p class="rr-ok">No anti-patterns found.</p>'}</div><div class="rr-w">Made with ArchLab · eknathalabs.com</div>`,
+    `<button class="v3-btn" onclick="rrCopy()">Copy markdown</button><button class="v3-btn" onclick="rrHtml()">Download HTML</button><button class="v3-btn primary" onclick="rrPrint()">Print or save PDF</button>`, 'wide');
+}
+function rrMd() { const r = rrData(); return `# Architecture review: ${currentTitle || 'Diagram'}\n\n**Grade ${r.grade} (${r.avg}/100)** · ${r.n} components · ${r.e} connections\n\n| Pillar | Score |\n|---|---|\n${r.pill.map(([p, s]) => `| ${p} | ${s} |`).join('\n')}\n\n## Findings\n\n${r.fs.map(f => `- **${f.sev.toUpperCase()}: ${f.title}.** ${f.why || ''}${f.fix ? ' _Fix: ' + f.fix + '_' : ''}`).join('\n') || '- None'}\n\n_Made with ArchLab · eknathalabs.com_\n`; }
+function rrCopy() { copyText(rrMd(), 'Review copied'); }
+function rrHtml() {
+  const body = v8$('#rr-modal .v3-body').innerHTML, css = 'body{font:14px/1.6 system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 20px;color:#1b1c1f}.rr-top{display:flex;justify-content:space-between;gap:16px}.rr-k{font-size:11px;letter-spacing:.14em;color:#777}.rr-t{font:26px Georgia,serif}.rr-g{width:72px;height:72px;border:6px solid;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}.rr-g b{font-size:24px}.rr-g span{font-size:10px}.rr-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}.rr-bars div div{display:flex;justify-content:space-between;font-size:12px}.rr-bars i{display:block;height:5px;background:#eee;border-radius:3px}.rr-bars u{display:block;height:5px;border-radius:3px}.rr-i{display:flex;gap:12px;border-top:1px solid #ddd;padding:10px 0}.rr-sev{font-size:11px;border-radius:6px;padding:2px 8px;background:#eee;height:fit-content}.rr-i p{margin:2px 0;color:#555}.rr-w{margin-top:18px;font-size:12px;color:#888}';
+  downloadText(slugName(currentTitle) + '-review-eknathalabs.html', `<!doctype html><meta charset="utf-8"><title>Review: ${escX(currentTitle || '')}</title><style>${css}</style>${body}`, 'text/html');
+}
+function rrPrint() { const b = v8$('#rr-modal .v3-body').innerHTML; const f = document.createElement('div'); f.id = 'rr-print'; f.innerHTML = b; document.body.appendChild(f); document.body.classList.add('rr-printing'); setTimeout(() => { try { window.print(); } finally { document.body.classList.remove('rr-printing'); f.remove(); } }, 60); }
+
+// ── export preview ──
+function expOpen() {
+  if (!currentData || !currentData.nodes.length) { toast('Draw or open a diagram first', 'warn'); return; }
+  let svg = ''; try { svg = exportSvgString(false); } catch (e) { toast('Could not build the preview', 'warn'); return; }
+  const m = svg.match(/viewBox="0 0 (\d+) (\d+)"/), url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  v7modal('exp-modal', 'Export', `<div class="ex-wrap"><div class="ex-pre"><img alt="Preview of the exported diagram" src="${url}"></div><div class="ex-side"><div class="ex-k">Format</div><div class="ex-fm"><button onclick="exportPNG()">PNG</button><button onclick="exportSVG()">SVG</button><button onclick="printDiagram()">PDF</button></div><div class="ex-k">Code</div><div class="ex-fm"><button onclick="closeModal('exp-modal');mmOpen()">Mermaid</button><button onclick="closeModal('exp-modal');openIaC()">IaC</button><button onclick="closeModal('exp-modal');rrOpen()">Review</button></div><div class="ex-i">${m ? m[1] + ' × ' + m[2] + ' px' : ''} · current lens and theme</div><div class="ex-n">The ArchLab watermark is part of every export.</div></div></div>`, '', 'wide');
+}
+
+// ── swap: option cards ──
+swOpen = function (id) {
+  const n = nodeById(id); if (!n) return; const fam = swFam(n); if (!fam) { toast('No alternatives are modelled for this component', 'warn'); return; }
+  const F = SW_FAM[fam], cur = String(n.label).split('\n')[0], ci = F.opts.findIndex(o => new RegExp(o.n.split(/[ (]/)[0], 'i').test(cur)), brk = F.opts.map(o => swBreak(id, o));
+  const base = ci >= 0 ? brk[ci] : swBreak(id, { n: cur, cap: n.capacity > 0 ? n.capacity : F.opts[0].cap }), same = brk.every(b => b === base || (b != null && base != null && Math.abs(b / base - 1) <= .005));
+  const fb = b => b == null ? '—' : b === Infinity ? '∞' : v7h(b), best = Math.max(...brk.map(b => b == null ? 0 : b));
+  const card = (o, i) => { const d = base && brk[i] != null && base !== Infinity && brk[i] !== Infinity && Math.abs(brk[i] / base - 1) > .005 ? Math.round((brk[i] / base - 1) * 100) : null, isC = i === ci;
+    return `<div class="sw-c ${isC ? 'cur' : ''}"><div class="sw-h"><b>${escX(o.n)}</b>${isC ? '<em>Current</em>' : d != null ? `<em class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${Math.abs(d)}%</em>` : ''}</div><div class="sw-big">${fb(brk[i])}<small> req/s</small></div><div class="sw-bar"><u style="width:${best ? Math.max(4, Math.round((brk[i] === Infinity ? 1 : (brk[i] || 0) / best) * 100)) : 4}%"></u></div>
+    <dl><dt>Latency</dt><dd>${escX(o.p99)}</dd><dt>Availability</dt><dd>${escX(o.sla)}</dd><dt>Cost</dt><dd>${escX(o.cost)}</dd><dt>Ops</dt><dd>${escX(o.ops)}</dd><dt>Consistency</dt><dd>${escX(o.cons)}</dd></dl><p class="sw-g">${escX(o.best)}</p><p class="sw-w">${escX(o.warn)}</p>${isC ? '' : `<button class="v3-btn primary" onclick="swApply('${id}','${fam}',${i})">Swap in ${escX(o.n)}</button>`}</div>`; };
+  v7modal('sw-modal', 'Swap ' + cur, `<div class="v3-note">Illustrative numbers for teaching. The big number re-runs ArchLab's load model with that option in place; nothing changes until you press Swap in.</div>${same ? '<p class="sw-same">Capacity is limited elsewhere in this diagram, so swapping this component does not change where the system saturates. Latency, availability, cost and operations still differ.</p>' : ''}<div class="sw-cards">${F.opts.map(card).join('')}</div>`, '', 'wide');
+};
+
+// ── interview mode: timer and live rubric ──
+function diyRubric() { const c = csById(DIY.id); if (!c) return []; const ref = csBuilt(c, c.steps.length - 1).data.nodes, mine = (currentData && currentData.nodes) || []; const want = [...new Set(ref.map(diyCls).filter(Boolean))]; return want.map(k => [k, mine.some(m => diyCls(m) === k)]); }
+function diyLive() {
+  if (!DIY.id) return; const L = v8$('#diy-live'); if (!L) return; const r = diyEval(), ru = diyRubric(), col = r.score >= 75 ? '#2dd4a0' : r.score >= 45 ? '#fbbf24' : '#f87171';
+  L.innerHTML = `<div class="diy-lv"><b style="color:${col}">${r.score}%</b><i><u style="width:${r.score}%;background:${col}"></u></i></div><p class="diy-tags">${ru.map(([k, ok]) => `<i class="${ok ? 'ok' : 'no'}">${escX(k)}</i>`).join('')}</p>`;
+}
+{
+  const _dp = diyPanel; diyPanel = function (res) { _dp.apply(this, arguments); const b = v8$('#diy'); if (!b) return; const h = v8$('h4', b); if (h && !v8$('#diy-tm', b)) { const t = document.createElement('div'); t.id = 'diy-tm'; t.className = 'diy-tm'; h.insertAdjacentElement('afterend', t); } if (!v8$('#diy-live', b)) { const l = document.createElement('div'); l.id = 'diy-live'; const nx = v8$('h5', b); b.insertBefore(l, nx); } tick(); diyLive(); };
+  const tick = () => { const t = v8$('#diy-tm'); if (!t || !DIY.t0) return; const s = Math.floor((Date.now() - DIY.t0) / 1000), m = Math.floor(s / 60); t.textContent = `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} of 45:00`; t.classList.toggle('late', m >= 45); };
+  const _do = diyOpen; diyOpen = function (id) { _do.apply(this, arguments); DIY.t0 = Date.now(); clearInterval(DIY.iv); DIY.iv = setInterval(() => { if (!DIY.id) { clearInterval(DIY.iv); return; } tick(); }, 1000); tick(); };
+  const _de = diyExit; diyExit = function () { clearInterval(DIY.iv); DIY.t0 = 0; const r = _de.apply(this, arguments); v8soon(); return r; };
+}
+
+// ── presenter ──
+const PR = { on: false };
+function presOpen() {
+  if (!currentData && !CS.on) { toast('Open a diagram or case study first', 'warn'); return; } PR.on = true; document.body.classList.add('present');
+  let b = v8$('#pres'); if (!b) { b = document.createElement('div'); b.id = 'pres'; b.className = 'pres'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Presentation'); document.body.appendChild(b); } b.hidden = false; presFill(); setTimeout(() => { try { zoomFit(); } catch (e) { } }, 160);
+}
+function presFill() {
+  const b = v8$('#pres'); if (!b) return; let cap = '', sub = '', dots = '', nav = '';
+  if (CS.on && CS.c) { const s = CS.c.steps[CS.k], n = CS.c.steps.length; cap = s.t; sub = String(s.why || '').split(/(?<=[.!?])\s/)[0]; dots = CS.c.steps.map((_, i) => `<i class="${i < CS.k ? 'd' : i === CS.k ? 'on' : ''}"></i>`).join(''); nav = `<button onclick="presGo(-1)" aria-label="Previous step" ${CS.k === 0 ? 'disabled' : ''}>←</button><button onclick="presGo(1)" aria-label="Next step" ${CS.k === n - 1 ? 'disabled' : ''}>→</button>`; }
+  else { cap = currentTitle || 'Diagram'; sub = `${currentData.nodes.length} components · ${(currentData.edges || []).length} connections`; }
+  b.innerHTML = `<div class="pr-c"><div class="pr-t">${escX(cap)}</div><div class="pr-s">${escX(sub)}</div></div><div class="pr-d">${dots}</div><div class="pr-n">${nav}<button onclick="presClose()" aria-label="Exit presentation">Exit</button></div>`;
+}
+function presGo(d) { if (!CS.on) return; const k = Math.max(0, Math.min(CS.c.steps.length - 1, CS.k + d)); if (k === CS.k) return; csShow(k); setTimeout(presFill, 60); }
+function presClose() { PR.on = false; document.body.classList.remove('present'); const b = v8$('#pres'); if (b) b.hidden = true; setTimeout(() => { try { zoomFit(); } catch (e) { } v8soon(); }, 120); }
+document.addEventListener('keydown', e => { if (!PR.on) return; if (e.key === 'Escape') { presClose(); e.stopPropagation(); } else if (e.key === 'ArrowRight' || e.key === ' ') { presGo(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { presGo(-1); e.preventDefault(); } }, true);
+
+// ── library roadmap stepper ──
+const V8LANES = [['Foundations', ['urlshort', 'ratelimit', 'notify', 'typeahead', 'kvstore', 'cicd', 'crawler', 'logs', 'metrics', 'identity']], ['Real-time and scale', ['whatsapp', 'uber', 'instagram', 'twitter', 'youtube', 'netflix', 'maps', 'food', 'bms', 'dropbox', 'videocall', 'livestream']], ['Hard problems', ['ticketmaster', 'irctc', 'darshan', 'upi', 'flashsale', 'saas', 'gdocs', 'leader', 'matching', 'ads', 'recsys', 'llmchat']]];
+function v8Stepper() {
+  const ov = v8$('#cs-lib'); if (!ov || v8$('.cs-step3', ov)) return; const grid = v8$('.cs-grid', ov), path = v8$('.cs-path', ov), host = path || grid; if (!host) return; const P = csProg();
+  const st = V8LANES.map(([n, ids]) => { const c = ids.map(csById).filter(Boolean), d = c.filter(x => csPct(x, P[x.id]) >= 90).length; return { n, d, t: c.length }; }); const cur = st.findIndex(x => x.d < x.t);
+  const el = document.createElement('div'); el.className = 'cs-step3'; el.innerHTML = st.map((s, i) => `<div class="${i < cur || cur < 0 ? 'done' : i === cur ? 'cur' : ''}"><span>${s.d === s.t ? '✓' : i + 1}</span><b>${s.n}</b><em>${s.d} / ${s.t}</em></div>${i < st.length - 1 ? '<u></u>' : ''}`).join(''); host.parentNode.insertBefore(el, host);
+}
+
+// ── mobile: Today tab and sheet-style node card ──
+function v8Today() {
+  let s = v8$('#m-today'); if (!s) { s = document.createElement('div'); s.id = 'm-today'; s.className = 'm-today'; document.body.appendChild(s); }
+  const st = v8stats(), nx = v8next(), P = csProg(); let cont = null; try { const l = JSON.parse(localStorage.getItem(CS_LAST) || 'null'), c = l && csById(l.id); if (c && csPct(c) < 90) cont = { c, k: l.k || 0 }; } catch (e) { }
+  s.innerHTML = `<div class="mt-h"><b>Today</b><span>${st.streak} day streak</span></div>${nx ? `<button class="mt-pick" onclick="v8TodayGo('${nx.t}','${nx.id}')"><small>Daily pick</small><b>${escX(nx.title)}</b><em>${nx.t === 'lesson' ? 'Internals lesson' : 'Case study'} · start</em></button>` : ''}${cont ? `<div class="mt-k">Continue</div><button class="mt-row" onclick="v8TodayHide();csStart('${cont.c.id}',${cont.k})"><span>${escX(cont.c.title)}</span><small>${cont.k + 1} / ${cont.c.steps.length}</small></button>` : ''}${st.due ? `<div class="mt-k">Review due</div><button class="mt-row" onclick="v8TodayHide();openCases();csReview()"><span>${st.due} case${st.due > 1 ? 's' : ''}</span><small>Today</small></button>` : ''}<div class="mt-k">Quick start</div><button class="mt-row" onclick="v8TodayHide();mTab('home')"><span>Describe a system</span><small>Draw</small></button><button class="mt-row" onclick="v8TodayHide();openTplPicker()"><span>Browse templates</span><small>${Object.keys(TEMPLATES).length}</small></button><button class="mt-row" onclick="v8TodayHide();inOpen()"><span>Internals lessons</span><small>${INN.length}</small></button>`;
+  s.hidden = false;
+}
+function v8TodayHide() { const s = v8$('#m-today'); if (s) s.hidden = true; $$('#m-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === 'canvas')); }
+function v8TodayGo(t, id) { v8TodayHide(); v7open(t, id); }
+{
+  const _m = mTab; mTab = function (t) { const s = v8$('#m-today'); if (s) s.hidden = true; if (t === 'today') { $$('#m-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === 'today')); const sh = v8$('#m-sheet'); if (sh) sh.hidden = true; v8Today(); return; } return _m.apply(this, arguments); };
+}
+
+// ── wiring ──
+{
+  const _rr = rerender; rerender = function () { const r = _rr.apply(this, arguments); v8soon(); return r; };
+  const _gc = getCommands; getCommands = function () { return _gc.apply(this, arguments).concat([{ cat: 'Export', label: 'Export preview', run: () => expOpen(), need: true }, { cat: 'Analyze', label: 'Architecture review report', run: () => rrOpen(), need: true }, { cat: 'View', label: 'Present full screen', run: () => presOpen(), need: false }, { cat: 'View', label: 'Toggle layers panel', run: () => v8LayersToggle(), need: true }, { cat: 'Review', label: 'Toggle comments', run: () => v8CmToggle(), need: true }]); };
+  const _ls = csLibRender; csLibRender = function () { _ls.apply(this, arguments); try { v8Stepper(); } catch (e) { } };
+  const _cs = csShow; csShow = function () { const r = _cs.apply(this, arguments); setTimeout(() => { try { presFill(); v8Status(); } catch (e) { } }, 80); return r; };
+  const _ce = csExit; csExit = function () { const r = _ce.apply(this, arguments); if (PR.on) presClose(); setTimeout(() => { try { v8Status(); v8Home(); } catch (e) { } }, 100); return r; };
+  document.addEventListener('click', e => { if (!V8.cm) return; const n = e.target.closest && e.target.closest('#diag-out .node'); if (!n) return; e.stopPropagation(); e.preventDefault(); V8.sel = n.dataset.id; v8CmFill(); }, true);
+  window.addEventListener('load', () => {
+    v8Header(); v8Platform(); v8Home(); v8Status();
+    const dg = v8$('#diag-out'); if (dg) new MutationObserver(v8soon).observe(dg, { childList: true });
+    const bar = v8$('#csbar'); const pb = document.createElement('button'); pb.id = 'btn-present'; pb.hidden = true;
+    const exm = v8$('#btn-svg'); if (exm && !v8$('#btn-exp')) { const b = document.createElement('button'); b.className = 'tmenu-item needs-dx'; b.id = 'btn-exp'; b.onclick = expOpen; b.innerHTML = '<span class="grow">Export preview…</span>'; exm.parentNode.insertBefore(b, exm.parentNode.querySelector('.tmenu-head') ? exm : exm); const hd = exm.parentNode.querySelector('.tmenu-head'); if (hd) hd.insertAdjacentElement('afterend', b); b.disabled = exm.disabled; new MutationObserver(() => { b.disabled = exm.disabled; }).observe(exm, { attributes: true, attributeFilter: ['disabled'] }); }
+    const ml = v8$('#btn-mmd'); if (ml && !v8$('#btn-pres')) { const b = document.createElement('button'); b.className = 'tmenu-item'; b.id = 'btn-pres'; b.onclick = presOpen; b.innerHTML = '<span class="grow">Present full screen</span>'; ml.parentNode.appendChild(b); const r = document.createElement('button'); r.className = 'tmenu-item needs-dx'; r.id = 'btn-rev'; r.onclick = rrOpen; r.innerHTML = '<span class="grow">Architecture review report…</span>'; ml.parentNode.appendChild(r); r.disabled = ml.disabled; new MutationObserver(() => { r.disabled = ml.disabled; }).observe(ml, { attributes: true, attributeFilter: ['disabled'] }); }
+    const t = v8$('#m-tabs'); if (t && !v8$('[data-t=today]', t)) { const b = document.createElement('button'); b.dataset.t = 'today'; b.setAttribute('onclick', "mTab('today')"); b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg><span>Today</span>'; t.insertBefore(b, t.firstChild); }
+    if (window.matchMedia('(max-width:768px)').matches && !currentData) { try { layoutDir = 'TB'; } catch (e) { } }
+    setInterval(() => { const e = v8$('#empty'); if (e && e.offsetParent) v8Home(); }, 4000);
+  });
+}
 
 </script>
 </body>

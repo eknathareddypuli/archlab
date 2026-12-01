@@ -102,7 +102,14 @@ Vanilla HTML / CSS / JS, inline SVG. No framework, no bundler, no runtime depend
 
 ## Changelog
 
-### v3.7 (current)
+### v3.8
+- Header: visible "Search or run a command" bar, **⋯** menu (Privacy, study plan, lessons, calculator); platform picker collapsed to a dropdown.
+- Home: proof strip; returning-user dashboard (mastered, lessons, review due, streak, today's pick).
+- Bottom status bar: components/links, holds-to req/s, single points of failure; **Layers** panel; **Comments** pins (stored locally, never exported); **Review** report (grade, pillars, findings; copy markdown, HTML, PDF).
+- Export preview modal; presentation mode (arrow keys, Esc); roadmap stepper in the case library.
+- Component swap as option cards; interview mode timer and live rubric; mobile **Today** tab.
+
+## v3.7 (current)
 - **Fixes to the v3.6 redesign** — a fresh visit now lands on the home screen (it used to auto-draw a template over it); the mobile header fits on one row; a stray panel shadow on the right edge is gone; toolbar buttons no longer truncate in edit mode.
 - **Mermaid editor** — Export → Mermaid code: edit the code, apply it back to the canvas, copy as text or a markdown block, download `.mmd`.
 - **Capacity calculator** — users, requests, read share, peak factor, payload, retention, replication → QPS, storage, bandwidth, cache and server count, each with its formula. One click sends the peak to the load model.
