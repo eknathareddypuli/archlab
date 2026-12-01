@@ -1775,6 +1775,19 @@ body.present .header,body.present .sidebar,body.present .toolbar,body.present #c
 .ill{font-size:10px;text-transform:uppercase;letter-spacing:.08em;border:1px solid #fbbf24;color:#fbbf24;border-radius:6px;padding:1px 6px;font-style:normal}
 @media(max-width:768px){.v9-notice{bottom:64px}}
 
+/* ===== v4.0 ===== */
+.an-bar{position:fixed;left:calc(50% + 150px);transform:translateX(-50%);width:min(560px,94vw);z-index:97;background:rgba(15,19,32,.96);color:#e8ecf8;border:1px solid #2f6f55;border-radius:12px;padding:10px 14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.an-bar[hidden]{display:none}
+.an-top{display:flex;gap:10px;align-items:center;font-size:12px}.an-top b{flex:1;font-weight:600}.an-top span{opacity:.6}.an-top button{background:none;border:0;color:inherit;cursor:pointer;font-size:14px}
+.an-cap b{display:block;font-size:14px;margin-top:6px}.an-cap p{margin:3px 0 0;font-size:13px;line-height:1.5;opacity:.88}
+.an-dots{display:flex;gap:3px;margin:8px 0}.an-dots i{flex:1;height:4px;border-radius:2px;background:#3a4258;cursor:pointer}.an-dots i.d{background:#2dd4a0}.an-dots i.on{background:#fff}
+.an-ctl{display:flex;gap:6px}.an-ctl button{background:none;border:1px solid #3a4258;color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px}.an-ctl button.on{border-color:#2dd4a0}
+.an-gauge{font-size:12px;margin-top:6px;opacity:.9}.an-gauge b{color:#fbbf24;font-variant-numeric:tabular-nums}
+.an-brk{display:flex;gap:8px;align-items:center;font-size:12px;margin-top:6px}.an-brk select{flex:1;background:#0b0e18;color:inherit;border:1px solid #3a4258;border-radius:8px;padding:5px}
+.node.an-spot{filter:drop-shadow(0 0 9px #4ade80)}.node.an-hit{filter:drop-shadow(0 0 7px #4ade80)}.node.an-dead{opacity:.55;filter:drop-shadow(0 0 8px #f87171)}
+@media(max-width:768px){.an-bar{left:50%;bottom:170px!important;width:94vw}}
+@media (prefers-reduced-motion:reduce){.an-bar{transition:none}}
+
 [data-theme="light"] header { background: rgba(255,255,255,.92); }
 .lens-opt { display:inline-flex; align-items:center; gap:5px; }
 .lens-opt .ico { width:13px; height:13px; }
@@ -6170,7 +6183,7 @@ toggleExpandMode = function () { if (!expandModeActive) exitModes('expand'); _to
 //  self-contained copies. No third-party requests are ever made by this file.
 // ═══════════════════════════════════════════════════════════════════
 const OFFLINE_ONLY = false;
-const APP_VERSION = "a26d74e112";
+const APP_VERSION = "1a8275b61f";
 let swWaiting = null;
 
 function setChip(cls, text, title) {
@@ -12656,6 +12669,158 @@ setInterval(() => { try { v9Tag(); } catch (e) { } }, 1500);
     const m = document.querySelector('#hdr-menu'); if (m && !m.querySelector('[data-v9]')) { const add = (t, f) => { const b = document.createElement('button'); b.setAttribute('role', 'menuitem'); b.dataset.v9 = 1; b.textContent = t; b.onclick = f; return b; }; m.insertBefore(add('Practice hub', () => prHub()), m.firstChild); m.insertBefore(add('About and limits', () => abOpen()), m.querySelector('a')); m.insertBefore(add('Download backup', () => v9Backup()), m.querySelector('a')); }
     setTimeout(v9Notice, 1400);
   });
+}
+
+// v4.0 — animation director: auto-narrated build-up (Watch), per-step request flow with failure variant (Flow),
+// load story (ramp traffic until the first thing breaks), and animated walkthrough for any diagram or template (Explain)
+const AN = { on: false, sc: [], i: 0, paused: false, speed: 1, t: null, tm: [], gen: 0, voice: false, kind: '', title: '', down: new Set(), int: false, loop: false, save: null };
+const anSvg = () => document.querySelector('#diag-out svg');
+const anRead = txt => Math.max(3400, 1000 + String(txt || '').length * 55);
+const anNm = id => { const n = nodeById(id); return n ? String(n.label).split('\n')[0] : id; };
+const anLater = (fn, ms) => { const g = AN.gen; AN.tm.push(setTimeout(() => { if (AN.gen === g) fn(); }, Math.max(0, ms))); };
+const anS = () => 1 / (AN.speed || 1);
+
+function anVisClear() {
+  AN.tm.forEach(clearTimeout); AN.tm = []; AN.gen++; const svg = anSvg(); if (!svg) return;
+  svg.querySelectorAll('.an-dot,.an-bub,.an-x,.an-lbl').forEach(e => e.remove()); svg.querySelectorAll('.node.an-spot,.node.an-hit,.node.an-dead').forEach(n => n.classList.remove('an-spot', 'an-hit', 'an-dead'));
+}
+const anSpot = id => { const el = anSvg() && anSvg().querySelector(`.node[data-id="${CSS.escape(id)}"]`); if (el) el.classList.add('an-spot'); };
+function anBubble(id, text, ms) {
+  const svg = anSvg(), p = (window._lastPositions || {})[id]; if (!svg || !p || !text) return; svg.querySelectorAll('.an-bub[data-for="' + id + '"]').forEach(e => e.remove());
+  const t = String(text).length > 54 ? String(text).slice(0, 52) + '…' : String(text), w = Math.max(70, Math.min(300, t.length * 6.3 + 18)), g = svgEl('g', { class: 'an-bub', 'data-for': id, 'pointer-events': 'none' });
+  g.innerHTML = `<rect x="${p.x - w / 2}" y="${p.y - 56}" width="${w}" height="24" rx="7" fill="#0f1320" stroke="#4ade80" stroke-width="1"/><text x="${p.x}" y="${p.y - 40}" text-anchor="middle" font-size="11" fill="#e8ecf8" font-family="system-ui,sans-serif">${escX(t)}</text>`; svg.appendChild(g);
+  if (ms) anLater(() => g.remove(), ms);
+}
+// request wave: dots travel edge by edge in dependency order; a dead node stops them
+function anWave(o) {
+  o = o || {}; const svg = anSvg(); if (!svg || !currentData) return 0; const st = o.st || {}, dead = id => st[id] === 'dead' || st[id] === 'down', s = anS(), red = prefersReduced();
+  const ids = currentData.nodes.map(n => n.id), inn = {}, out = {}; ids.forEach(i => { inn[i] = []; out[i] = []; });
+  const E = (currentData.edges || []).map(e => ({ f: e.from != null ? e.from : e[0], t: e.to != null ? e.to : e[1], l: (e.label != null ? e.label : e[2]) || '' })).filter(e => out[e.f] && inn[e.t]); E.forEach(e => { out[e.f].push(e); inn[e.t].push(e); });
+  let src = ids.filter(i => !inn[i].length && out[i].length); if (!src.length && ids.length) src = [ids[0]];
+  const lvl = {}, q = src.slice(), list = []; src.forEach(x => lvl[x] = 0);
+  while (q.length) { const u = q.shift(); if (dead(u)) continue; out[u].forEach(e => { if (lvl[e.t] == null) { lvl[e.t] = lvl[u] + 1; q.push(e.t); } list.push(e); }); }
+  const mx = Math.max(0, ...list.map(e => lvl[e.f])), STEP = (mx > 6 ? 430 : 720) * s, D = 600 * s;
+  src.forEach(x => anLater(() => { const el = svg.querySelector(`.node[data-id="${CSS.escape(x)}"]`); if (el) el.classList.add('an-hit'); }, 0));
+  list.forEach(e => {
+    anLater(() => {
+      const path = svg.querySelector(`.edge[data-from="${CSS.escape(e.f)}"][data-to="${CSS.escape(e.t)}"] path`), tn = svg.querySelector(`.node[data-id="${CSS.escape(e.t)}"]`), arrive = () => {
+        if (!tn) return; if (dead(e.t)) { tn.classList.add('an-dead'); const p = (window._lastPositions || {})[e.t]; if (p) { const x = svgEl('g', { class: 'an-x', 'pointer-events': 'none' }); x.innerHTML = `<circle cx="${p.x}" cy="${p.y}" r="15" fill="#f87171"/><text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-size="16" fill="#fff" font-family="system-ui,sans-serif">✕</text>`; svg.appendChild(x); } } else { tn.classList.add('an-hit'); }
+      };
+      if (!path || !path.getTotalLength || red) { arrive(); return; }
+      const len = path.getTotalLength(), dot = svgEl('circle', { class: 'an-dot', r: 5, fill: '#4ade80', stroke: '#052e16', 'stroke-width': 1.5, 'pointer-events': 'none' }); svg.appendChild(dot);
+      const lab = e.l && String(e.l).length < 30 ? svgEl('text', { class: 'an-lbl', 'font-size': 10, fill: '#cfe9dc', 'pointer-events': 'none', 'font-family': 'system-ui,sans-serif' }) : null; if (lab) { lab.textContent = e.l; svg.appendChild(lab); }
+      const t0 = performance.now(), g = AN.gen; const tick = now => { if (AN.gen !== g) { dot.remove(); lab && lab.remove(); return; } const f = Math.min(1, (now - t0) / D), pt = path.getPointAtLength(len * f); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); if (lab) { lab.setAttribute('x', pt.x + 8); lab.setAttribute('y', pt.y - 8); } if (f < 1) requestAnimationFrame(tick); else { dot.remove(); lab && setTimeout(() => lab.remove(), 500 * s); arrive(); } }; requestAnimationFrame(tick);
+    }, lvl[e.f] * STEP);
+  });
+  return (mx + 1) * STEP + D + 300;
+}
+// load ramp: raise traffic on the current diagram until the first component saturates
+function anRamp(c, hint, done) {
+  const V = V33.load, A = analysisCtx(); let bp = Infinity; try { bp = loadBreakpoint(false, A); } catch (e) { }
+  const hi = isFinite(bp) ? bp * 1.3 : Math.max(1000, (hint || 1000) * 4), lo = Math.max(10, Math.min(hi / 20, (hint || 100) * 0.3)), N = 22, T = 4200 * anS(); let first = false;
+  V.on = true; V.auto = false;
+  for (let i = 0; i <= N; i++) anLater(() => {
+    const v = Math.round(lo * Math.pow(hi / lo, i / N)); V.ov = v; try { loadPaint(); } catch (e) { }
+    const g = document.getElementById('an-g'); if (g) g.textContent = v7h(v) + ' req/s';
+    if (!first && isFinite(bp) && v >= bp) { first = true; const M = loadModel(Math.round(bp * 1.02), false, A), h = M.hot[0]; if (h) { anBubble(h.id, h.name + ' is full', 2600 * anS()); anSpot(h.id); } }
+  }, (T / N) * i);
+  return { bp, ms: T + 400 };
+}
+const anFmt = bp => bp === Infinity ? 'more than 5 M req/s' : v7h(bp) + ' req/s';
+
+// ── player ──
+function anBarHtml() {
+  const s = AN.sc[AN.i]; if (!s) return '';
+  return `<div class="an-top"><b>${escX(AN.title)}</b><span>${AN.i + 1} / ${AN.sc.length}</span><button onclick="anStop()" aria-label="Close animation">✕</button></div><div class="an-cap" aria-live="polite"><b>${escX(s.title || '')}</b><p id="an-t">${escX(s.text || '')}</p></div>${s.extra || ''}<div class="an-dots">${AN.sc.map((_, j) => `<i class="${j < AN.i ? 'd' : j === AN.i ? 'on' : ''}" onclick="anGo(${j})"></i>`).join('')}</div><div class="an-ctl"><button onclick="anGo(${AN.i - 1})" aria-label="Previous">⏮</button><button onclick="anPause()" aria-label="Pause or play">${AN.paused ? '▶ Play' : '❚❚ Pause'}</button><button onclick="anGo(${AN.i + 1})" aria-label="Next">⏭</button><button onclick="anSpeed()" aria-label="Speed">${AN.speed}×</button><button class="${AN.voice ? 'on' : ''}" onclick="anVoice()" aria-pressed="${AN.voice}">🔊</button></div>`;
+}
+function anPlay(scenes, o) {
+  o = o || {}; if (AN.on) anStop(true); AN.on = true; AN.sc = scenes; AN.kind = o.kind || ''; AN.title = o.title || 'Animation'; AN.paused = false; AN.loop = !!o.loop; AN.down = new Set(); AN.onEnd = o.onEnd; AN.onStop = o.onStop;
+  AN.save = { on: V33.load.on, ov: V33.load.ov, auto: V33.load.auto };
+  let b = document.getElementById('anbar'); if (!b) { b = document.createElement('div'); b.id = 'anbar'; b.className = 'an-bar'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Animated explanation'); document.body.appendChild(b); } b.hidden = false; b.style.bottom = (CS.on ? 150 : 44) + 'px'; document.body.classList.add('an-on'); anGo(0);
+}
+function anGo(i) {
+  if (!AN.on) return; clearTimeout(AN.t); anVisClear(); try { speechSynthesis.cancel(); } catch (e) { }
+  if (i < 0) i = 0; if (i >= AN.sc.length) { if (AN.loop) i = 0; else { anEnd(); return; } }
+  AN.i = i; const s = AN.sc[i]; let extra = 0; AN.int = true; try { extra = (s.act && s.act()) || 0; } catch (e) { console.warn(e); } finally { AN.int = false; }
+  const b = document.getElementById('anbar'); if (b) b.innerHTML = anBarHtml(); if (s.after) try { s.after(); } catch (e) { }
+  if (AN.voice && s.text) { try { const u = new SpeechSynthesisUtterance((s.title ? s.title + '. ' : '') + s.text); u.rate = 1 + (AN.speed - 1) * 0.3; speechSynthesis.speak(u); } catch (e) { } }
+  const ms = Math.max(s.ms || anRead(s.text) * anS(), extra + 700); if (!AN.paused) AN.t = setTimeout(() => anGo(i + 1), ms);
+}
+function anPause() { AN.paused = !AN.paused; if (AN.paused) { clearTimeout(AN.t); try { speechSynthesis.cancel(); } catch (e) { } const b = document.getElementById('anbar'); if (b) b.innerHTML = anBarHtml(); } else anGo(AN.i); }
+function anSpeed() { AN.speed = AN.speed === 1 ? 1.5 : AN.speed === 1.5 ? 2 : 1; anGo(AN.i); }
+function anVoice() { if (!('speechSynthesis' in window)) { toast('Speech is not available in this browser', 'warn'); return; } AN.voice = !AN.voice; anGo(AN.i); }
+function anText(t) { const e = document.getElementById('an-t'); if (e) e.textContent = t; const s = AN.sc[AN.i]; if (s) s.text = t; }
+function anEnd() { const f = AN.onEnd; anStop(true); toast('Animation finished', 'ok', 1800); if (f) try { f(); } catch (e) { } }
+function anStop(quiet) {
+  if (!AN.on) return; clearTimeout(AN.t); anVisClear(); AN.on = false; document.body.classList.remove('an-on'); try { speechSynthesis.cancel(); } catch (e) { }
+  const b = document.getElementById('anbar'); if (b) { b.hidden = true; b.innerHTML = ''; }
+  if (AN.save) { const V = V33.load; if (!AN.save.on) { try { loadClear(); } catch (e) { } } V.on = AN.save.on; V.ov = AN.save.ov; V.auto = AN.save.auto; if (AN.save.on) try { loadPaint(); } catch (e) { } AN.save = null; }
+  const f = AN.onStop; AN.onStop = null; if (f && !quiet) try { f(); } catch (e) { }
+}
+document.addEventListener('keydown', e => { if (!AN.on || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return; if (e.key === 'Escape') { anStop(); e.stopPropagation(); } else if (e.key === ' ') { anPause(); e.preventDefault(); } else if (e.key === 'ArrowRight') { anGo(AN.i + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { anGo(AN.i - 1); e.preventDefault(); } }, true);
+
+// ── 1 · Watch: auto-narrated build-up of a case ──
+function anCaseWatch() {
+  const c = CS.c; if (!c) return; csAutoStop(); try { csReplayStop(); } catch (e) { } const n = c.steps.length;
+  const sc = [{ title: c.title, text: c.sum + ' Requirements: ' + (c.reqs || []).slice(0, 3).join('; ') + '.', act: () => { AN.int = true; csShow(0); return 0; } }];
+  c.steps.forEach((s, k) => sc.push({
+    title: `Step ${k + 1} of ${n} · ${s.t}`, text: s.why, ms: Math.max(anRead(s.why) * anS(), 6200 * anS()),
+    act: () => {
+      csShow(k); const B = csBuilt(c, k), add = [...B.added].slice(0, 4), t = 800 * anS(); add.forEach((id, j) => anLater(() => { anSpot(id); anBubble(id, B.why.get(id) || anNm(id), 2200 * anS()); }, t + j * 1000 * anS()));
+      const w = t + add.length * 1000 * anS() + 400; anLater(() => { try { const A = analysisCtx(); anWave({ st: {} }); } catch (e) { } }, w); return w + 3000 * anS();
+    }
+  }));
+  const t = (c.trade || [])[0] || '';
+  sc.push({ title: 'Trade-offs to mention', text: (t ? t + ' ' : '') + 'Now try Practice, Spot the flaw or Design it yourself to lock it in.', act: () => { csShow(n - 1); return 0; } });
+  anPlay(sc, { title: 'Watch · ' + c.title, kind: 'watch' });
+}
+// ── 2 · Flow: request path for the current step, with a failure variant ──
+function anFlow() {
+  if (!currentData || !currentData.nodes.length) { toast('Open a diagram or case study first', 'warn'); return; }
+  const mk = () => {
+    let A = null; try { A = analysisCtx(); } catch (e) { }
+    const opts = currentData.nodes.filter(n => A && !ACTOR_RE.test(String(n.label).trim()) && A.inn[n.id].length).map(n => `<option value="${escX(n.id)}" ${AN.down.has(n.id) ? 'selected' : ''}>${escX(anNm(n.id))}</option>`).join('');
+    const extra = `<label class="an-brk">Break a component <select id="an-brk" onchange="anBreak(this.value)" aria-label="Break a component"><option value="">None, healthy</option>${opts}</select></label>`;
+    return { title: AN.down.size ? 'With a failure' : 'Request flow', extra, ms: 9000 * anS(), act: () => { let st = {}, r = null; if (AN.down.size) { try { r = simEval(new Set(AN.down), analysisCtx()); st = r.st; } catch (e) { } } const d = anWave({ st }); anText(AN.down.size ? `${anNm([...AN.down][0])} is down. ${r ? r.avail + '% of end-to-end paths still work' : ''}${r && r.avail === 100 ? ', because a redundant copy or another path absorbs it.' : r && r.avail === 0 ? '. It is a single point of failure.' : '. Dots stop at the failure.'} Simulated from the diagram.` : 'Each dot is a request. It enters at the left, passes each component in turn, and the label says what travels on that link. Pick a component below to break it.'); return d; }, text: '' };
+  };
+  const sc = [mk()]; anPlay(sc, { title: 'Flow · ' + (CS.on && CS.c ? CS.c.title + ', step ' + (CS.k + 1) : (currentTitle || 'diagram')), kind: 'flow', loop: true }); AN.mk = mk;
+}
+function anBreak(v) { AN.down = v ? new Set([v]) : new Set(); if (AN.mk) AN.sc = [AN.mk()]; anGo(0); }
+// ── 3 · Load story ──
+function anCaseStory() {
+  const c = CS.c; if (!c) return; csAutoStop(); try { csReplayStop(); } catch (e) { } const n = c.steps.length, first = { bp: null };
+  const sc = [{ title: 'Why each step exists', text: 'Traffic rises on every design until something saturates. Watch the first component to fill, then see how the next step lifts the limit.', act: () => { csShow(0); return 0; } }];
+  c.steps.forEach((s, k) => sc.push({
+    title: `Step ${k + 1} of ${n} · ${s.t}`, text: 'Raising traffic…', extra: '<div class="an-gauge" aria-live="polite">Load <b id="an-g">…</b></div>', ms: 9800 * anS(),
+    act: () => { csShow(k); let r; anLater(() => { r = anRamp(c, s.rps); if (k === 0) first.bp = r.bp; const nx = c.steps[k + 1]; anText(`Holds to ${anFmt(r.bp)}.` + (k < n - 1 ? ` Next: ${nx.t} raises it.` : ` The final design holds ${isFinite(r.bp) && isFinite(first.bp) && first.bp > 0 ? Math.round(r.bp / first.bp) + '× more than step 1' : 'far more than step 1'}.`) + ' Simulated.'); }, 700 * anS()); return 6000 * anS(); }
+  }));
+  sc.push({ title: 'What to say in an interview', text: ((c.trade || [])[0] || 'Name the bottleneck, then the fix, then the new bottleneck.') + ' Repeat that loop and you have the design.', act: () => { csShow(n - 1); return 0; } });
+  anPlay(sc, { title: 'Load story · ' + c.title, kind: 'story' });
+}
+// ── 4 · Explain any diagram or template ──
+const AN_TIER = { edge: ['Entry layer', 'Traffic arrives here first: DNS, CDN, load balancers and gateways. They terminate connections, cache and spread load.'], security: ['Security layer', 'Identity, firewalls and key management. They decide who gets in and protect secrets.'], compute: ['Compute layer', 'Stateless services do the work. They scale by adding copies and can be replaced freely.'], data: ['Data layer', 'Databases, caches and storage hold state. They are the hardest part to scale and the most important to protect.'], obs: ['Observability', 'Logs, metrics and traces. They do not serve users but tell you when something is wrong.'] };
+function anExplain() {
+  if (!currentData || !currentData.nodes.length) { toast('Open a diagram or template first', 'warn'); return; } let A; try { A = analysisCtx(); } catch (e) { toast('Could not analyse this diagram', 'warn'); return; }
+  const N = currentData.nodes, by = {}; N.forEach(n => { const t = ACTOR_RE.test(String(n.label).trim()) ? 'actor' : A.C[n.id].tier; (by[t] = by[t] || []).push(n.id); });
+  const nm = ids => ids.slice(0, 5).map(anNm).join(', ') + (ids.length > 5 ? ' and ' + (ids.length - 5) + ' more' : '');
+  const sc = [{ title: currentTitle || 'This architecture', text: `${N.length} components and ${(currentData.edges || []).length} links. We will walk it from the user inward, then follow a request, break something, and push it until it fills.`, act: () => { (by.actor || []).forEach(anSpot); return 0; } }];
+  ['edge', 'security', 'compute', 'data', 'obs'].forEach(t => { if (by[t]) sc.push({ title: AN_TIER[t][0], text: AN_TIER[t][1] + ' Here: ' + nm(by[t]) + '.', act: () => { by[t].forEach((id, j) => anLater(() => anSpot(id), j * 250 * anS())); anBubble(by[t][0], anNm(by[t][0]), 4200 * anS()); return by[t].length * 250 * anS(); } }); });
+  sc.push({ title: 'Follow a request', text: 'Dots are requests moving through the diagram. Labels show what travels on each link.', ms: 9000 * anS(), act: () => anWave({}) });
+  let worst = null; try { N.forEach(n => { if (ACTOR_RE.test(String(n.label).trim()) || !A.inn[n.id].length) return; const r = simEval(new Set([n.id]), A); if (!worst || r.avail < worst.r.avail) worst = { n, r }; }); } catch (e) { }
+  if (worst) sc.push({ title: 'What if one piece fails?', text: worst.r.avail >= 100 ? 'Every single failure is absorbed by redundant copies or other paths. Simulated.' : `If ${anNm(worst.n.id)} fails, ${worst.r.avail}% of end-to-end paths still work.${worst.r.avail === 0 ? ' It is a single point of failure.' : ''} Simulated from the diagram.`, ms: 9000 * anS(), act: () => anWave({ st: worst.r.st }) });
+  sc.push({ title: 'How much can it take?', text: 'Raising traffic…', extra: '<div class="an-gauge" aria-live="polite">Load <b id="an-g">…</b></div>', ms: 9800 * anS(), act: () => { anLater(() => { const r = anRamp(null, 1000); anText(`Holds to ${anFmt(r.bp)}. Simulated with rounded, illustrative capacities.`); }, 600 * anS()); return 6000 * anS(); } });
+  sc.push({ title: 'Verdict', text: 'Open the review report for the grade, pillar scores and fixes.', act: () => { try { const r = rrData(); anText(`Grade ${r.grade} (${r.avg}/100) on five pillars, from a simplified model. Open the review for findings and fixes.`); } catch (e) { } return 0; }, after: () => { } });
+  anPlay(sc, { title: 'Explain · ' + (currentTitle || 'diagram'), kind: 'explain' });
+}
+
+// ── wiring ──
+{
+  const _bar = csBar; csBar = function () { _bar.apply(this, arguments); const b = document.getElementById('csbar'); if (b && !b.querySelector('.cs-anim')) { const r = document.createElement('div'); r.className = 'cs-row2 cs-anim'; r.innerHTML = `<button class="cs-t on" onclick="anCaseWatch()" title="Auto-narrated build-up of the whole case">▶ Watch</button><button class="cs-t" onclick="anFlow()" title="Animate a request through this step; break a component">Flow</button><button class="cs-t" onclick="anCaseStory()" title="Raise traffic until something breaks, step by step">Load story</button>`; b.appendChild(r); } };
+  const _sh = csShow; csShow = function () { if (AN.on && !AN.int && (AN.kind === 'watch' || AN.kind === 'story')) anStop(true); const r = _sh.apply(this, arguments); if (AN.on && AN.kind === 'flow' && !AN.int) { AN.down = new Set(); anBreak(''); } return r; };
+  const _ce = csExit; csExit = function () { anStop(true); return _ce.apply(this, arguments); };
+  const _gc = getCommands; getCommands = function () { return _gc.apply(this, arguments).concat([{ cat: 'Animate', label: 'Explain this diagram (animated)', run: () => anExplain(), need: true }, { cat: 'Animate', label: 'Request flow with failure variant', run: () => anFlow(), need: true }, { cat: 'Animate', label: 'Watch this case (auto-narrated)', run: () => { if (CS.on) anCaseWatch(); else toast('Open a case study first', 'warn'); }, need: false }, { cat: 'Animate', label: 'Load story for this case', run: () => { if (CS.on) anCaseStory(); else toast('Open a case study first', 'warn'); }, need: false }]); };
+  const _vs = v8Status; v8Status = function () { _vs.apply(this, arguments); const b = document.getElementById('v8-status'); if (b && !b.hidden && !b.querySelector('.an-btn')) { const x = document.createElement('button'); x.type = 'button'; x.className = 'an-btn'; x.textContent = '▶ Explain'; x.title = 'Animated walkthrough of this diagram'; x.onclick = anExplain; const sp = b.querySelector('.sp'); b.insertBefore(x, sp); } };
+  window.addEventListener('load', () => { const m = document.querySelector('#hdr-menu'); if (m && !m.querySelector('[data-v40]')) { const b = document.createElement('button'); b.setAttribute('role', 'menuitem'); b.dataset.v40 = 1; b.textContent = 'Explain this diagram (animated)'; b.onclick = () => { m.hidden = true; anExplain(); }; m.insertBefore(b, m.firstChild); } });
 }
 
 </script>

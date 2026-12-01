@@ -102,7 +102,14 @@ Vanilla HTML / CSS / JS, inline SVG. No framework, no bundler, no runtime depend
 
 ## Changelog
 
-### v3.9
+### v4.0 — animated explanations
+- **Watch** (every case): auto-narrated build-up. Components appear one by one with their reason, requests flow through each step, then trade-offs. Pause, step, 1x/1.5x/2x, optional voice (browser speech, offline).
+- **Flow** (every step of every case, and any diagram): requests animate hop by hop with link labels. **Break a component** to see where traffic stops and how much still works.
+- **Load story** (every case): traffic ramps on each step's design until the first component fills, then the next step lifts the limit. Shows "holds to X req/s" per step.
+- **Explain this diagram** (any template or your own): tier-by-tier tour (entry, security, compute, data, observability), request flow, worst single failure, load ramp, and a review grade. Status bar button, ⋯ menu and Ctrl K.
+- All animations are rendered from the diagram data at runtime (no media files), respect reduced-motion, and are labelled simulated.
+
+## v3.9
 - **10 new case studies (44 total):** job scheduler, object store, payment gateway and ledger, Kafka-style log, multi-region active-active and DR, internal developer platform, feature flags and A/B, leaderboard, email delivery, config and service discovery. Each has steps, drills, quiz, replay, API, data model, why-not, sources, spot-the-flaw.
 - **8 more internals lessons (16):** B-tree, Kafka log, TCP/TLS cost, connection pooling, CDN hit/miss, MVCC, replication lag, cache stampede.
 - **Practice hub:** failure drills (answers computed from the diagram engine), estimation drills, trade-off cards, printable cheat sheets (latency, CAP/PACELC, HTTP, database picker).
